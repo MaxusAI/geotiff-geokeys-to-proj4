@@ -11,87 +11,87 @@ export const PCSKeys: PCSKeysMappings = [
   {
     "ProjStdParallel1GeoKey": {
       "u": 1,
-      "p": "/"
+      "p": "F"
     },
     "ProjStdParallel2GeoKey": {
       "u": 1,
-      "p": "B"
+      "p": "%"
     },
     "ProjCenterLongGeoKey": {
       "u": 1,
-      "p": "%"
+      "p": "&"
     },
     "ProjCenterLatGeoKey": {
       "u": 1,
-      "p": "V"
+      "p": "}"
     },
     "ProjCenterEastingGeoKey": {
       "u": 2,
-      "p": "#"
+      "p": "!"
     },
     "ProjCenterNorthingGeoKey": {
       "u": 2,
-      "p": "`"
+      "p": "B"
     },
     "ProjScaleAtCenterGeoKey": {
       "u": 3,
-      "p": "$"
+      "p": "/"
     }
   },
   {
     "ProjNatOriginLongGeoKey": {
       "u": 1,
-      "p": "%"
+      "p": "&"
     },
     "ProjNatOriginLatGeoKey": {
       "u": 1,
-      "p": "V"
+      "p": "}"
     },
     "ProjFalseOriginEastingGeoKey": {
       "u": 2,
-      "p": "#"
+      "p": "!"
     },
     "ProjFalseOriginNorthingGeoKey": {
       "u": 2,
-      "p": "`"
+      "p": "B"
     },
     "ProjScaleAtNatOriginGeoKey": {
       "u": 3,
-      "p": "$"
+      "p": "/"
     },
     "ProjStdParallelGeoKey": {
       "u": 1,
-      "p": "/"
+      "p": "F"
     }
   },
   {
     "ProjFalseOriginLongGeoKey": {
       "u": 1,
-      "p": "%"
+      "p": "&"
     },
     "ProjFalseOriginLatGeoKey": {
       "u": 1,
-      "p": "V"
+      "p": "}"
     },
     "ProjFalseEastingGeoKey": {
       "u": 2,
-      "p": "#"
+      "p": "!"
     },
     "ProjFalseNorthingGeoKey": {
       "u": 2,
-      "p": "`"
+      "p": "B"
     },
     "ProjOriginLongGeoKey": {
       "u": 1,
-      "p": "%"
+      "p": "&"
     },
     "ProjOriginLatGeoKey": {
       "u": 1,
-      "p": "V"
+      "p": "}"
     },
     "ProjScaleAtOriginGeoKey": {
       "u": 3,
-      "p": "$"
+      "p": "/"
     }
   }
 ]
