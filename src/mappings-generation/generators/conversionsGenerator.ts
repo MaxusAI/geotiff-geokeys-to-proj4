@@ -23,6 +23,13 @@ interface Row extends WithEpsgId {
 /** Parameters of every coordinate operation that has any, conversions and transformations alike, by operation code */
 export const operationParameters: Record<string, OperationParameter[] | undefined> = {};
 
+/**
+ * Polar Stereographic (variant C) conversions, by code. EPSG puts their false origin on the standard parallel, so
+ * Proj4's +y_0 depends on the ellipsoid, which only a CRS names. The CRS generator writes them for EPSG CRS with +y_0
+ * adjusted; the ProjectionGeoKey mapping leaves them out, since a user-defined ellipsoid isn't known here.
+ */
+export const variantCConversions: Record<string, string | undefined> = {};
+
 const angularUnitsSubstrings = ["lat", "lon", "alpha", "gamma"];
 
 export const conversionsGenerator = mappingGenerator<Row, string>({
@@ -120,6 +127,13 @@ export const conversionsGenerator = mappingGenerator<Row, string>({
       params["+lat_0"] = Math.sign(latTs) * 90;
     }
 
-    return method + " " + objToProj4(params);
+    const proj4 = method + " " + objToProj4(params);
+
+    if (row.method === 9830) {
+      variantCConversions[row.id] = proj4;
+      return;
+    }
+
+    return proj4;
   },
 });
