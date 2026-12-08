@@ -8,14 +8,20 @@ import { toDeg } from "@/mappings-generation/generators/utils/toDeg";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
 import { objToProj4 } from "@/shared/utils/proj4";
 
+/** A coordinate operation's parameter: its EPSG code, its value and the EPSG code of its unit */
+export interface OperationParameter {
+  f1: number;
+  f2: number | null;
+  f3: number | null;
+}
+
 interface Row extends WithEpsgId {
   method: number;
-  params: {
-    f1: number;
-    f2: number | null;
-    f3: number | null;
-  }[];
+  params: OperationParameter[];
 }
+
+/** Parameters of every coordinate operation that has any, conversions and transformations alike, by operation code */
+export const operationParameters: Record<string, OperationParameter[] | undefined> = {};
 
 const angularUnitsSubstrings = ["lat", "lon", "alpha", "gamma"];
 
@@ -53,6 +59,7 @@ export const conversionsGenerator = mappingGenerator<Row, string>({
   dependencies: [unitsGenerator],
 
   onEach: (row) => {
+    operationParameters[row.id] = row.params;
     const method = Methods[row.method];
 
     if (!method) {

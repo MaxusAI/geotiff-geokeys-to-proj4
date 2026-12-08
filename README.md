@@ -37,7 +37,7 @@ and [proj4js](https://github.com/proj4js/proj4js).
 
 1. Can be transpiled down to ES3 *(any browser from year 2000)*.
 
-1. Sizes at ≈252 KB (≈120 KB gzipped). Compare that to `gdal-js` weighing in at ≈10 MB and `gdal` weighingin  at ≈73 MB.
+1. Sizes at ≈262 KB (≈125 KB gzipped). Compare that to `gdal-js` weighing in at ≈10 MB and `gdal` weighingin  at ≈73 MB.
 
 ## Installation
 
@@ -276,7 +276,9 @@ the updates.
 ### What data sources are used?
 
 1. **Main source:** [official EPSG database](https://epsg.org). The EPSG Geodetic Parameter Dataset is owned by IOGP
-   and used under its [terms of use](https://epsg.org/terms-of-use.html).
+   and used under its [terms of use](https://epsg.org/terms-of-use.html). Generated values are changed only as those
+   terms permit: units are converted, Coordinate Frame rotations are written as Position Vector ones, and the steps of
+   a chain of transformations are summed.
 
 1. [Community data](EPSG/data/AdditionalCRS.js).
 
