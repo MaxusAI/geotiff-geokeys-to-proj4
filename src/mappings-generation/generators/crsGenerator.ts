@@ -269,8 +269,15 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
       uom[axis] = multiplier.m;
     }
 
-    if (orientation && isOrientationValid) {
-      projStr += " +axis=" + orientation;
+    // Proj4's +axis takes three letters (PROJ refuses two: "Invalid value for axis"), so 2D CS get "u". GDAL reads
+    // GeoTIFF coordinates in the "traditional GIS order" (OAMS_TRADITIONAL_GIS_ORDER): it swaps north, east axes to
+    // east, north, and keeps any other order (westing, southing, for example) as EPSG gives it. So "neu" means the same
+    // as "enu", Proj4's default, and both are left out, as PROJ leaves them out. Anything else that isn't three letters
+    // is skipped.
+    const proj4Axis = orientation.length === 2 ? orientation + "u" : orientation;
+
+    if (isOrientationValid && proj4Axis.length === 3 && proj4Axis !== "enu" && proj4Axis !== "neu") {
+      projStr += " +axis=" + proj4Axis;
     }
 
     if (!isAngle && uom.x == uom.y && uom.x) {
