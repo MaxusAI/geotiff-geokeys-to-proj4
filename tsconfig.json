@@ -24,5 +24,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "tests", "docs", "docs/.vitepress/**/*", "vite.config.ts", "eslint.config.mjs"]
+  "include": ["src", "tests", "tools", "docs", "docs/.vitepress/**/*", "vite.config.ts", "eslint.config.mjs"]
 }

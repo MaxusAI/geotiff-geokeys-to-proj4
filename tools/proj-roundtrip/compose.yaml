@@ -1,0 +1,52 @@
+# The PROJ round trip in containers (see README.md). From the repository's root:
+#
+#   HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose -f tools/proj-roundtrip/compose.yaml run --build --rm roundtrip
+#   docker compose -f tools/proj-roundtrip/compose.yaml down --volumes
+#
+# The round trip writes into the working tree (src/sql/EPSG, src/lib/mappings, the known misses, node_modules) as
+# HOST_UID:HOST_GID, and its results into tools/proj-roundtrip/out.
+name: g2p-proj-roundtrip
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: epsg
+      POSTGRES_DB: epsg
+      # A throwaway database on this project's own network, with no port published, so it needs no password
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "epsg", "-d", "epsg"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  roundtrip:
+    build:
+      context: .
+      args:
+        PROJ_VERSION: ${PROJ_VERSION:-9.9.0}
+        PROJ_DATA_REF: ${PROJ_DATA_REF:-4f4929049efe67d9f3a3ea3bfed7c243020d1c23}
+        NODE_VERSION: ${NODE_VERSION:-24}
+    image: g2p-proj-roundtrip:proj-${PROJ_VERSION:-9.9.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: epsg
+      PGDATABASE: epsg
+      # A zip downloaded from epsg.org, named here and put in EPSG_DIR (default: tools/proj-roundtrip/input)
+      EPSG_ZIP: ${EPSG_ZIP:-}
+      EPSG_INPUT: /input
+      PROJ_EPSG: ${PROJ_EPSG:-auto}
+      PROJ4JS_VERSION: ${PROJ4JS_VERSION:-}
+      MISSES: ${MISSES:-keep}
+    volumes:
+      - ../..:/repo
+      - ${EPSG_DIR:-./input}:/input:ro
+    command: ["tools/proj-roundtrip/roundtrip.sh"]
