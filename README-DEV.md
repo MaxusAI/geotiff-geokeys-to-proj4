@@ -58,3 +58,9 @@ only one benchmark as to quickly preview the performance changes.
 `src/lib/__tests__/shifts.test.ts` holds a dozen CRS to where [PROJ](https://proj.org/) (what pyproj, GDAL and QGIS
 use) puts two points of each, one CRS for each way the datum shift is chosen. The points come with the CRS, so the test
 doesn't need PROJ. If a CRS stops landing within 1 cm, the rule its description names has changed.
+
+`tools/proj-roundtrip` compares every current EPSG projected and 2D geographic CRS that PROJ places, opt-in and in
+containers: EPSG's PostgreSQL scripts into PostgreSQL and the mappings, the same scripts into PROJ's proj.db (with
+PROJ's own import script, so a new EPSG release can be checked before PROJ has it), where PROJ places each CRS, and the
+library against it. Its CI workflow runs it on a push to master or a pull request that changes the EPSG scripts, the
+generator, the library, the dependencies or the tool, and on demand. See its README.

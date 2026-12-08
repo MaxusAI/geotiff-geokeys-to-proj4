@@ -1,0 +1,89 @@
+# Runs the PROJ round trip (tools/proj-roundtrip) in its containers: the mappings regenerated from the EPSG scripts in
+# src/sql/EPSG, PROJ's proj.db built from the same scripts, PROJ's placements of every CRS, and the library held to
+# them through proj4js and through PROJ. The summary shows on the run's page; the results and regenerated files are
+# kept as an artifact.
+
+name: PROJ round trip
+
+on:
+  workflow_dispatch:
+    inputs:
+      proj_epsg:
+        description: "auto: import EPSG scripts newer than PROJ's data, else as-is; import; as-is: PROJ's own data"
+        type: choice
+        options: [auto, import, as-is]
+        default: auto
+      proj_version:
+        description: "PROJ release (image ghcr.io/osgeo/proj); empty for compose.yaml's"
+        default: ""
+      proj_data_ref:
+        description: "PROJ commit, branch or tag for data/sql and build_db.py; empty for compose.yaml's"
+        default: ""
+      proj4js:
+        description: "proj4js version for the tests, e.g. latest; empty for package-lock.json's"
+        default: ""
+      misses:
+        description: "keep: test against the committed known misses; write: rewrite them afterwards"
+        type: choice
+        options: [keep, write]
+        default: keep
+  push:
+    branches: [master]
+    paths:
+      - src/sql/EPSG/**
+      - src/cli/**
+      - src/mappings-generation/**
+      - src/lib/**
+      - src/shared/**
+      - package.json
+      - package-lock.json
+      - tools/proj-roundtrip/**
+      - .github/workflows/proj-roundtrip.yml
+  pull_request:
+    paths:
+      - src/sql/EPSG/**
+      - src/cli/**
+      - src/mappings-generation/**
+      - src/lib/**
+      - src/shared/**
+      - package.json
+      - package-lock.json
+      - tools/proj-roundtrip/**
+      - .github/workflows/proj-roundtrip.yml
+
+permissions:
+  contents: read
+
+jobs:
+  roundtrip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      COMPOSE_FILE: tools/proj-roundtrip/compose.yaml
+      PROJ_EPSG: ${{ inputs.proj_epsg }}
+      PROJ_VERSION: ${{ inputs.proj_version }}
+      PROJ_DATA_REF: ${{ inputs.proj_data_ref }}
+      PROJ4JS_VERSION: ${{ inputs.proj4js }}
+      MISSES: ${{ inputs.misses }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Round trip
+        run: HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --build --rm roundtrip
+      - name: Summary
+        if: always()
+        run: cat tools/proj-roundtrip/out/summary.md >>"$GITHUB_STEP_SUMMARY" || true
+      - name: Results and regenerated files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proj-roundtrip
+          path: |
+            tools/proj-roundtrip/out/*.md
+            tools/proj-roundtrip/out/*.txt
+            tools/proj-roundtrip/out/*.json
+            tools/proj-roundtrip/out/proj-db/build_db.log
+            src/lib/mappings/
+            tools/proj-roundtrip/known-misses.json
+      - name: Stop PostgreSQL
+        if: always()
+        run: docker compose down --volumes

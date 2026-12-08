@@ -1,0 +1,3 @@
+# EPSG zips downloaded from epsg.org stay out of git
+input/*
+!input/.gitkeep

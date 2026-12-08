@@ -1,0 +1,112 @@
+# PROJ round trip
+
+Checks a version of the EPSG dataset end to end: the library's mappings and PROJ's database are both built from the
+same EPSG scripts, and the library is then held to where PROJ puts every current EPSG projected and 2D geographic CRS.
+It is opt-in: `npm test` holds only a dozen CRS to PROJ (`src/lib/__tests__/shifts.test.ts`), and this compares them
+all.
+
+```text
+EPSG PostgreSQL scripts ─┬─> PostgreSQL ─> npm run gen:lib ─> src/lib/mappings ─────────────┐
+                         │                                                                   ├─> report, known misses
+                         └─> PROJ's build_db.py ─> proj.db ─> build-fixture.ts ─> fixture ──┘
+```
+
+| step | what it does |
+|---|---|
+| `epsg` | takes the scripts in `src/sql/EPSG`, or replaces them with those in `EPSG_ZIP` |
+| `deps` | `npm ci`, then proj4js at `PROJ4JS_VERSION` if that is set |
+| `generate` | imports the scripts into PostgreSQL and generates the mappings (`npm run gen:lib`) |
+| `projdb` | builds PROJ's `proj.db` as PROJ's build does; when the scripts are newer than PROJ's data, it first imports them with PROJ's own `scripts/build_db.py` |
+| `fixture` | records where PROJ places two points of every CRS (`build-fixture.ts`), with no grids and no network |
+| `report` | how far the library lands from PROJ through proj4js (`report.ts`), and how PROJ reads the library's strings (`proj-reads.ts`) |
+| `test` | compares the placements with `known-misses.json` (a new miss, a CRS that stops being supported, a known miss that got worse, better or fixed, and a listed one PROJ no longer places fail), then runs `npm test` |
+
+PROJ's `build_db.py` is the script PROJ's maintainers run for each EPSG release. On EPSG v13.108 it gives exactly the
+data PROJ committed for that version (PROJ commit 4f49290). So a new EPSG release can be checked before PROJ takes it
+in.
+
+## Running it
+
+Docker with Compose is all it needs. From the repository's root:
+
+```bash
+HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose -f tools/proj-roundtrip/compose.yaml run --build --rm roundtrip
+```
+
+```bash
+docker compose -f tools/proj-roundtrip/compose.yaml down --volumes
+```
+
+The second command stops the throwaway PostgreSQL. The container installs Linux packages into the working tree's
+`node_modules`; on macOS or Windows, run `npm ci` again afterwards. The round trip leaves its results in
+`tools/proj-roundtrip/out` (`summary.md` first) and the regenerated files in the working tree. It writes as
+`HOST_UID:HOST_GID`, so they stay yours.
+
+The first run builds the image (PROJ's `ghcr.io/osgeo/proj` image, plus Node, Python, sqlite3 and CMake). Without
+Docker, on a 28-core machine, a whole run took about 4 minutes, plus 3 for importing EPSG scripts into PROJ's data; a
+small CI runner takes longer.
+
+## Checking a new EPSG release
+
+1. Download the PostgreSQL scripts from https://epsg.org/download-dataset.html (it needs an account), and put the zip
+   in `tools/proj-roundtrip/input`.
+2. Run the round trip with `EPSG_ZIP` naming it:
+
+   ```bash
+   EPSG_ZIP=EPSG-v13_109-PostgreSQL.zip HOST_UID=$(id -u) HOST_GID=$(id -g) \
+     docker compose -f tools/proj-roundtrip/compose.yaml run --build --rm roundtrip
+   ```
+
+3. Read `out/summary.md`. New CRS that land more than 1 cm from PROJ, and known misses that got worse, are listed
+   there and fail the round trip, as do CRS that stop being supported, known misses that got better or fixed, and
+   listed CRS that PROJ no longer places (because EPSG deprecated them, for example).
+4. If the result is right, run it again with `MISSES=write` to bring `known-misses.json` up to date. Then
+   commit the scripts, the mappings and the known misses together. The fixture stays in `out`, with the results.
+
+## Options
+
+Set them in the environment of the `docker compose` command.
+
+| variable | default | |
+|---|---|---|
+| `EPSG_ZIP` | none | zip of EPSG's PostgreSQL scripts, in `EPSG_DIR` |
+| `EPSG_DIR` | `./input` | folder holding the zip, relative to `compose.yaml` |
+| `PROJ_EPSG` | `auto` | `import`: PROJ reads the same scripts; `as-is`: PROJ's data as it is at `PROJ_DATA_REF`; `auto`: `import` when the scripts are newer than PROJ's data, otherwise `as-is` |
+| `PROJ_VERSION` | `9.9.0` | PROJ release, as tagged on `ghcr.io/osgeo/proj` |
+| `PROJ_DATA_REF` | `4f49290…` | PROJ commit, branch or tag whose `data/sql` and `build_db.py` are used; `master` for PROJ's latest |
+| `PROJ4JS_VERSION` | `package-lock.json`'s | proj4js version the tests and the report use, for example `latest` |
+| `MISSES` | `keep` | `write` rewrites `known-misses.json` after the first comparison, then compares again |
+| `NODE_VERSION` | `24` | Node image the image takes Node from; 24 as in the repository's workflows (see below) |
+
+`PROJ_VERSION` and `PROJ_DATA_REF` are build arguments, so the next run with `--build` rebuilds the image when they
+change. PROJ reads a database built from newer data as long as its layout's major version is the same.
+
+`auto` doesn't import an EPSG version older than the one at `PROJ_DATA_REF`: PROJ's own additions can refer to newer
+EPSG records, and PROJ's validation then fails (v13.103 into the default `PROJ_DATA_REF` does). It holds the library
+to PROJ's newer data instead, so CRS added to EPSG since show as not supported. To hold
+an older version to PROJ's data of its time, set `PROJ_DATA_REF` to a PROJ commit from then.
+
+The compressed mappings depend on the Node version that generates them: the encoder leaves out code points that
+Node's Unicode tables call unassigned, and each Node major version can know a newer Unicode (Node 20 has 16.0, Node 24
+has 17.0). Decoding doesn't depend on it, and the uncompressed mappings come out the same. When only the compressed
+files change, the summary says so; mappings generated with another Node then differ in encoding only.
+
+## Without Docker
+
+`roundtrip.sh` runs anywhere with Node and npm, PROJ's command-line tools, Python 3, sqlite3, CMake and unzip, and a
+PostgreSQL server it may create a schema in. The header of `roundtrip.sh` lists its environment variables. For
+example:
+
+```bash
+PROJ_SRC=/path/to/PROJ PROJ_BIN=/path/to/proj/bin PGHOST=localhost PGUSER=me tools/proj-roundtrip/roundtrip.sh
+```
+
+The steps can also be run one at a time, for example `roundtrip.sh projdb fixture report`.
+
+## In CI
+
+`.github/workflows/proj-roundtrip.yml` runs the round trip on a push to master or a pull request that changes the EPSG
+scripts, the generator, the library, the dependencies or these tools, and on demand with the options above. The summary
+shows on the run's page, and the results and regenerated files are kept as an artifact.
+
+The EPSG dataset is owned by IOGP and used under its terms of use (https://epsg.org/terms-of-use.html).
