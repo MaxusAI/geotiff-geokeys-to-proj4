@@ -7,8 +7,8 @@ all.
 
 ```text
 EPSG PostgreSQL scripts ─┬─> PostgreSQL ─> npm run gen:lib ─> src/lib/mappings ─────────────┐
-                         │                                                                   ├─> report, known misses
-                         └─> PROJ's build_db.py ─> proj.db ─> build-fixture.ts ─> fixture ──┘
+                         │                                                                   ├─> report, known misses,
+                         └─> PROJ's build_db.py ─> proj.db ─> build-fixture.ts ─> fixture ──┘   KNOWN_ISSUES.md
 ```
 
 | step | what it does |
@@ -20,6 +20,7 @@ EPSG PostgreSQL scripts ─┬─> PostgreSQL ─> npm run gen:lib ─> src/lib/
 | `fixture` | records where PROJ places two points of every CRS (`build-fixture.ts`), with no grids and no network |
 | `report` | how far the library lands from PROJ through proj4js (`report.ts`), and how PROJ reads the library's strings (`proj-reads.ts`) |
 | `test` | compares the placements with `known-misses.json` (a new miss, a CRS that stops being supported, a known miss that got worse, better or fixed, and a listed one PROJ no longer places fail), then runs `npm test` |
+| `issues` | asks PROJ about each CRS that misses or isn't supported (which operation it uses at each point and its method, where the point is on the CRS's own datum and where PROJ puts it read back, and PROJ's own string for the CRS), writes why it misses and what a user can do (`known-issues.ts`, `out/KNOWN_ISSUES.md`), and fails when `KNOWN_ISSUES.md` differs |
 
 PROJ's `build_db.py` is the script PROJ's maintainers run for each EPSG release. On EPSG v13.108 it gives exactly the
 data PROJ committed for that version (PROJ commit 4f49290). So a new EPSG release can be checked before PROJ takes it
@@ -60,8 +61,9 @@ small CI runner takes longer.
 3. Read `out/summary.md`. New CRS that land more than 1 cm from PROJ, and known misses that got worse, are listed
    there and fail the round trip, as do CRS that stop being supported, known misses that got better or fixed, and
    listed CRS that PROJ no longer places (because EPSG deprecated them, for example).
-4. If the result is right, run it again with `MISSES=write` to bring `known-misses.json` up to date. Then
-   commit the scripts, the mappings and the known misses together. The fixture stays in `out`, with the results.
+4. If the result is right, run it again with `MISSES=write` to bring `known-misses.json` and `KNOWN_ISSUES.md` up to
+   date. Then commit the scripts, the mappings, the known misses and `KNOWN_ISSUES.md` together. The fixture stays in
+   `out`, with the results.
 
 ## Options
 
@@ -75,7 +77,7 @@ Set them in the environment of the `docker compose` command.
 | `PROJ_VERSION` | `9.9.0` | PROJ release, as tagged on `ghcr.io/osgeo/proj` |
 | `PROJ_DATA_REF` | `4f49290…` | PROJ commit, branch or tag whose `data/sql` and `build_db.py` are used; `master` for PROJ's latest |
 | `PROJ4JS_VERSION` | `package-lock.json`'s | proj4js version the tests and the report use, for example `latest` |
-| `MISSES` | `keep` | `write` rewrites `known-misses.json` after the first comparison, then compares again |
+| `MISSES` | `keep` | `write` rewrites `known-misses.json` after the first comparison, then compares again, and replaces `KNOWN_ISSUES.md` with the `issues` step's output |
 | `NODE_VERSION` | `24` | Node image the image takes Node from; 24 as in the repository's workflows (see below) |
 
 `PROJ_VERSION` and `PROJ_DATA_REF` are build arguments, so the next run with `--build` rebuilds the image when they

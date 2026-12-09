@@ -12,6 +12,8 @@
 #   test      the placements against known-misses.json (a new miss, a CRS that stops being supported, a known miss
 #             that got worse, better or fixed, and a listed one PROJ no longer places fail), and npm test; with
 #             MISSES=write, the known misses are then rewritten and compared again
+#   issues    why each CRS that misses does, asking PROJ about it (known-issues.ts), into OUT/KNOWN_ISSUES.md, which
+#             KNOWN_ISSUES.md has to match; MISSES=write replaces KNOWN_ISSUES.md with it
 #
 # It runs in the container of compose.yaml, or anywhere with the same tools: Node and npm, PROJ's command-line tools,
 # python3, sqlite3, cmake, unzip, and a PostgreSQL server it may create a schema in.
@@ -29,12 +31,13 @@
 #                    the PostgreSQL server; the schema SCHEMA (default proj_roundtrip) is dropped and created again
 #   OUT              results folder (default: tools/proj-roundtrip/out)
 #   FIXTURE          PROJ's placements (default: OUT/fixture.json); the fixture step writes it, and report (which test
-#                    runs first when it isn't a step of this run) reads it
+#                    and issues run first when it isn't a step of this run) reads it
 #
 # Usage: roundtrip.sh [step ...]   (default: every step, in the order above)
 #
 # Results: OUT/summary.md, and each step's output beside it, with the fixture. The regenerated files (src/sql/EPSG,
-# src/lib/mappings and, with MISSES=write, the known misses) are left in the working tree, to be reviewed and committed.
+# src/lib/mappings and, with MISSES=write, the known misses and KNOWN_ISSUES.md) are left in the working tree, to be
+# reviewed and committed.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -44,7 +47,7 @@ epsg_dir="$repo/src/sql/EPSG"
 export FIXTURE="${FIXTURE:-$out/fixture.json}"
 cd "$repo"
 
-[ $# -gt 0 ] || set -- epsg deps generate projdb fixture report test
+[ $# -gt 0 ] || set -- epsg deps generate projdb fixture report test issues
 export PROJ_DATA="$out/proj-db" PROJ_NETWORK=OFF
 
 step_epsg() {
@@ -210,6 +213,28 @@ step_test() {
   return "$rc"
 }
 
+# Explains each miss: what PROJ does there, and so what a user can do (needs PROJ, as the fixture step does). Then
+# KNOWN_ISSUES.md has to match, until MISSES=write replaces it.
+step_issues() {
+  # This run's placements and PROJ's reading of the library's strings: an earlier run's would be stale
+  if [ -z "${status[report]:-}" ]; then
+    npx tsx "$here/report.ts" --json "$out/placements.json" >/dev/null
+    npx tsx "$here/proj-reads.ts" --json "$out/proj-reads.json" >/dev/null
+  fi
+
+  npx tsx "$here/known-issues.ts" "$out/placements.json" "$out/proj-reads.json" "$out/KNOWN_ISSUES.md"
+
+  if [ "${MISSES:-keep}" = "write" ]; then
+    cp "$out/KNOWN_ISSUES.md" "$repo/KNOWN_ISSUES.md"
+    echo "KNOWN_ISSUES.md written"
+  elif cmp -s "$out/KNOWN_ISSUES.md" "$repo/KNOWN_ISSUES.md"; then
+    echo "KNOWN_ISSUES.md is up to date"
+  else
+    echo "KNOWN_ISSUES.md is out of date: the round trip fails; MISSES=write replaces it with $out/KNOWN_ISSUES.md"
+    return 1
+  fi
+}
+
 # Writes a section of the summary: a step's output file, filtered by a command
 section() {
   local title="$1" file="$out/$2.txt" step="$2"
@@ -239,9 +264,10 @@ summary() {
     section "Through proj4js, and PROJ reading the library's strings" report cat
     section "Against the known misses" misses cat
     section "Tests" test grep -E '^ *(Test Files|Tests)|^Against|^The known misses|FAIL|✗|×'
+    section "Why the misses miss" issues cat
     if git rev-parse --git-dir >/dev/null 2>&1; then
       printf '\n## Changed files\n\n```text\n'
-      git status --porcelain -- src tools/proj-roundtrip/known-misses.json | head -60
+      git status --porcelain -- src tools/proj-roundtrip/known-misses.json KNOWN_ISSUES.md | head -60
       printf '```\n'
       if [ -n "$(git status --porcelain -- src/lib/mappings/compressed)" ] &&
         [ -z "$(git status --porcelain -- src/lib/mappings/uncompressed)" ]; then

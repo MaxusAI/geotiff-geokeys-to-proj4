@@ -3,8 +3,8 @@
 #   HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose -f tools/proj-roundtrip/compose.yaml run --build --rm roundtrip
 #   docker compose -f tools/proj-roundtrip/compose.yaml down --volumes
 #
-# The round trip writes into the working tree (src/sql/EPSG, src/lib/mappings, the known misses, node_modules) as
-# HOST_UID:HOST_GID, and its results into tools/proj-roundtrip/out.
+# The round trip writes into the working tree (src/sql/EPSG, src/lib/mappings, the known misses, KNOWN_ISSUES.md,
+# node_modules) as HOST_UID:HOST_GID, and its results into tools/proj-roundtrip/out.
 name: g2p-proj-roundtrip
 
 services:

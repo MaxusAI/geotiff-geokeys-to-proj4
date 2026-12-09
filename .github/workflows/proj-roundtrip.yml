@@ -38,6 +38,7 @@ on:
       - package.json
       - package-lock.json
       - tools/proj-roundtrip/**
+      - KNOWN_ISSUES.md
       - .github/workflows/proj-roundtrip.yml
   pull_request:
     paths:
@@ -49,6 +50,7 @@ on:
       - package.json
       - package-lock.json
       - tools/proj-roundtrip/**
+      - KNOWN_ISSUES.md
       - .github/workflows/proj-roundtrip.yml
 
 permissions:
