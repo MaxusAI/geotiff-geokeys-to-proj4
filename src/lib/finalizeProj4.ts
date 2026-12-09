@@ -1,4 +1,5 @@
 import type { GeoKeys } from "@/shared/types/GeoKeys";
+import { PROJ4_DECIMALS } from "@/lib/const";
 import { toFixed } from "@/shared/utils/math";
 
 /**
@@ -54,7 +55,7 @@ export function finalizeProj4(obj: Record<string, string | undefined>, geoKeys: 
   // Prettify numbers
   for (const key in obj) {
     const value = obj[key];
-    const float = toFixed(Number(value || "-"));
+    const float = toFixed(Number(value || "-"), PROJ4_DECIMALS);
 
     if (!isNaN(float)) {
       obj[key] = float + "";

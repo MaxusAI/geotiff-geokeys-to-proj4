@@ -221,3 +221,21 @@ Simple data structures, such as string-string mappings, may be encoded with just
 Of course, a decoder will present an overhead which is outweighed by the gains.
 
 This saves tens of kilobytes.
+
+### Refer to conversions instead of repeating them
+
+A projected CRS's string starts with its conversion, which the `ProjectionGeoKey` mapping already holds. After the
+generators' backup (so the uncompressed mappings keep full strings), `referenceConversions()` replaces that part
+with `+c=<offset>`: the conversion's code minus the CRS's code. Offsets repeat across families of CRS (e.g. the UTM
+zones on one datum), so the compressor folds them into a few dictionary entries, where absolute codes would stay
+distinct. `decompressCrs()` puts the conversion back.
+
+This saves about 35 KB gzipped.
+
+### Round numbers as the output does
+
+`finalizeProj4()` rounds the output's numbers to `PROJ4_DECIMALS` places, so `roundProj4()` rounds the mappings the same
+way while generating. Digits that never reach the user aren't stored, and values like `172.99999999999983` become `173`,
+which then repeat across CRS.
+
+This saves about 4 KB gzipped.

@@ -104,6 +104,9 @@ for (const letter of "nsewud") {
   ORIENTATION_LETTERS[letter] = true;
 }
 
+/** The EPSG conversion each CRS's Proj4 string starts with, by CRS code, for `referenceConversions()` */
+export const crsConversions: Record<string, number | undefined> = {};
+
 export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
   name: "CRS",
   before: ['import type { CRSObj } from "@/mappings-generation/types/CRSObj"'],
@@ -113,6 +116,9 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
     "Maps EPSG CRS to their Proj4 definitions. Should be a base for Proj4 string.",
     "",
     "Corresponding geokeys are `GeographicTypeGeoKey` and `ProjectedCSTypeGeoKey`.",
+    "",
+    "In the compressed mapping, a CRS that starts with a conversion refers to it with `+c`:",
+    "read entries with `decompressCrs()`.",
   ],
 
   query: `
@@ -143,6 +149,7 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
     // Due to sorting, compound CRS come last
     if (row.type === "compound") {
       const horizontalCRS = fetchedCRS[row.compound_horizontal_crs!];
+      crsConversions[row.id] = crsConversions[row.compound_horizontal_crs!];
       const z = verticalCsGenerator.state[row.vertical_cs!];
 
       if (z === undefined) {
@@ -166,6 +173,10 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
 
     const variantC = variantCConversions[row.conversion!];
     let conversion = conversionsGenerator.state[row.conversion!] ?? variantC;
+
+    if (conversionsGenerator.state[row.conversion!]) {
+      crsConversions[row.id] = row.conversion!;
+    }
 
     if (!conversion) {
       if (row.type === "projected") {
