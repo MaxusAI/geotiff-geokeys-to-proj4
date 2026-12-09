@@ -1,4 +1,5 @@
 import { decompressProj4 } from "@/mappings-generation/compression/decompressProj4";
+import { decompressCrs } from "@/lib/decompressCrs";
 import { CRS } from "@/lib/mappings/compressed/CRS";
 import { GeogEllipsoidGeoKey } from "@/lib/mappings/compressed/GeogEllipsoidGeoKey";
 import { GeogGeodeticDatumGeoKey } from "@/lib/mappings/compressed/GeogGeodeticDatumGeoKey";
@@ -20,6 +21,7 @@ interface Fixture {
   epsgIndex: string;
   compressed: string;
   uncompressed: string;
+  decompress?: (str: string) => string;
 }
 
 class FileFixtures {
@@ -70,11 +72,21 @@ function getFiles() {
 
     switch (typeof value) {
       case "string":
-        crsFixtures.fixtures.push({ epsgIndex: key, compressed: value, uncompressed: origValue as string });
+        crsFixtures.fixtures.push({
+          epsgIndex: key,
+          compressed: value,
+          uncompressed: origValue as string,
+          decompress: (str) => decompressCrs(key, str),
+        });
         break;
 
       case "object":
-        crsFixtures.fixtures.push({ epsgIndex: key, compressed: value.p, uncompressed: (origValue as CRSObj).p });
+        crsFixtures.fixtures.push({
+          epsgIndex: key,
+          compressed: value.p,
+          uncompressed: (origValue as CRSObj).p,
+          decompress: (str) => decompressCrs(key, str),
+        });
         break;
     }
   }
@@ -118,7 +130,7 @@ describe.each(getFiles())(`File "$name" compressed correctly`, (file) => {
   });
 
   test.each(file.fixtures)(`EPSG index "$epsgIndex" compressed correctly`, (fixture) => {
-    const decompressed = normalizeProj4String(decompressProj4(fixture.compressed));
+    const decompressed = normalizeProj4String((fixture.decompress ?? decompressProj4)(fixture.compressed));
     const original = normalizeProj4String(fixture.uncompressed);
     expect(decompressed).toEqual(original);
   });

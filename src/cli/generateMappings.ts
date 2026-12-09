@@ -10,6 +10,8 @@ import { compressMappings } from "@/mappings-generation/compression/compressMapp
 import { writePredefinedMappings } from "@/mappings-generation/writers/writePredefinedMappings";
 import { writeCompressionDict } from "@/mappings-generation/writers/writeCompressionDict";
 import { dedupeProj4 } from "@/mappings-generation/transformations/dedupeProj4";
+import { roundProj4 } from "@/mappings-generation/transformations/roundProj4";
+import { referenceConversions } from "@/mappings-generation/transformations/referenceConversions";
 
 const generators: Generator<any>[] = [
   conversionsGenerator,
@@ -24,7 +26,9 @@ const generators: Generator<any>[] = [
 export async function generateMappings() {
   await Promise.all(generators.map((gen) => gen.generate()));
   dedupeProj4();
+  roundProj4();
   generators.forEach((gen) => gen.backup());
+  referenceConversions();
   const dict = compressMappings();
   await Promise.all(generators.map((gen) => gen.write()).concat(writeCompressionDict(dict), writePredefinedMappings()));
 }

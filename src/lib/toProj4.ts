@@ -14,6 +14,7 @@ import type { CRSObj } from "@/mappings-generation/types/CRSObj";
 import type { CoordinateUnits } from "@/shared/types/CoordinateUnits";
 import { objToProj4, proj4ToObj } from "@/shared/utils/proj4";
 import { decompressProj4 } from "@/mappings-generation/compression/decompressProj4";
+import { decompressCrs } from "@/lib/decompressCrs";
 import { KEYS_ORDER, USER_DEFINED } from "@/lib/const";
 import { convertCoordinates } from "@/lib/convertCoordinates";
 import type { CoordinateConversionParameters, SourceCoordinate } from "@/lib/types/coordinates";
@@ -73,9 +74,9 @@ export function toProj4(geoKeys: GeoKeys) {
     // Numbers are multipliers from vertical CRS
     if (crs !== undefined && typeof crs !== "number") {
       if (typeof crs === "string") {
-        proj = decompressProj4(crs);
+        proj = decompressCrs(crsKey, crs);
       } else {
-        proj = decompressProj4(crs.p);
+        proj = decompressCrs(crsKey, crs.p);
         x = crs.x;
         y = crs.y;
         z = crs.z ?? z;

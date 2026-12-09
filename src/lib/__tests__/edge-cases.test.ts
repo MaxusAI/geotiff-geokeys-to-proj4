@@ -20,6 +20,15 @@ describe("Proj4 syntax", () => {
     expect(missing).toEqual([]);
   });
 
+  // The compressed CRS mapping refers to conversions with +c, which toProj4() must always expand
+  test("no string keeps a conversion reference", () => {
+    const unexpanded = strings
+      .filter(([, proj4]) => /(^| )\+c=/.test(proj4))
+      .map(([code, proj4]) => `EPSG:${code}: ${proj4}`);
+
+    expect(unexpanded).toEqual([]);
+  });
+
   // PROJ refuses any other count ("Invalid number of elements in TOWGS84Parameters")
   test("every +towgs84 has 3 or 7 numbers", () => {
     const invalid = strings
