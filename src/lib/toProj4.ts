@@ -139,9 +139,10 @@ export function toProj4(geoKeys: GeoKeys) {
         keyValue = decompressProj4(keyValue);
       }
 
+      // The newer key, when its value is known, is the one that counts
       if (keyValue !== undefined) {
         proj += " " + keyValue;
-        continue;
+        break;
       }
     }
   }
