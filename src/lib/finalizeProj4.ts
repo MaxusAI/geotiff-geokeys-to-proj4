@@ -35,15 +35,16 @@ export function finalizeProj4(obj: Record<string, string | undefined>, geoKeys: 
     }
   }
 
-  // Laborde Oblique Mercator: PROJ and proj4js take the longitude of the projection's centre as +lon_0 (proj4js ignores
-  // +lonc there) and PROJ takes the azimuth as +azi (proj4js reads either)
+  // Laborde Oblique Mercator: PROJ and proj4js take the longitude of the projection's centre as +lon_0 (proj4js
+  // ignores +lonc there), and PROJ takes the azimuth as +azi (proj4js reads either). A +lon_0 already there, from a
+  // user-defined ProjCenterLongGeoKey, stays.
   if (proj === "labrd") {
     for (const [from, to] of [
       ["+lonc", "+lon_0"],
       ["+alpha", "+azi"],
     ]) {
       if (obj[from] !== undefined) {
-        obj[to] = obj[from];
+        obj[to] ??= obj[from];
         delete obj[from];
       }
     }
