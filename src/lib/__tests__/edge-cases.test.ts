@@ -20,6 +20,20 @@ describe("Proj4 syntax", () => {
     expect(missing).toEqual([]);
   });
 
+  // PROJ takes a parameter written without a value as a flag; proj4js reads one that should have a value as `true`,
+  // which made Mercator's and Cylindrical Equal Area's +lat_ts 1 degree
+  test("only flags are written without a value", () => {
+    const flags = ["+no_defs", "+no_uoff", "+hyperbolic", "+guam", "+R_A", "+south", "+approx", "+over", "+wktext"];
+    const bare = strings.flatMap(([code, proj4]) =>
+      proj4
+        .split(" ")
+        .filter((token) => !token.includes("=") && !flags.includes(token))
+        .map((token) => `EPSG:${code}: ${token} in ${proj4}`),
+    );
+
+    expect(bare).toEqual([]);
+  });
+
   // The compressed CRS mapping refers to conversions with +c, which toProj4() must always expand
   test("no string keeps a conversion reference", () => {
     const unexpanded = strings
