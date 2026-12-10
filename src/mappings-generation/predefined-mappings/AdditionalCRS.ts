@@ -288,16 +288,16 @@ export const AdditionalCRS: Record<string, string | undefined> = {
   "102115": "+proj=utm +zone=5 +ellps=clrk66 +units=m",
   // NAD 1927 Michigan GeoRef Feet US
   "102120":
-    "+proj=omerc +lat_0=45.30916666666666 +lonc=-86 +alpha=337.255555555556 +k=0.9996 +x_0=2546731.495961392 +y_0=-4354009.816002033 +ellps=clrk66 +datum=NAD27 +to_meter=0.3048006096012192",
+    "+proj=omerc +no_uoff +lat_0=45.30916666666666 +lonc=-86 +alpha=337.25556 +k=0.9996 +x_0=2546731.495961392 +y_0=-4354009.816002033 +ellps=clrk66 +datum=NAD27 +to_meter=0.3048006096012192",
   // NAD 1983 Michigan GeoRef Feet US
   "102121":
-    "+proj=omerc +lat_0=45.30916666666666 +lonc=-86 +alpha=337.255555555556 +k=0.9996 +x_0=2546731.495961392 +y_0=-4354009.816002033 +ellps=GRS80 +datum=NAD83 +to_meter=0.3048006096012192",
+    "+proj=omerc +no_uoff +lat_0=45.30916666666666 +lonc=-86 +alpha=337.25556 +k=0.9996 +x_0=2546731.495961392 +y_0=-4354009.816002033 +ellps=GRS80 +datum=NAD83 +to_meter=0.3048006096012192",
   // NAD 1927 Michigan GeoRef Meters
   "102122":
-    "+proj=omerc +lat_0=45.30916666666666 +lonc=-86 +alpha=337.255555555556 +k=0.9996 +x_0=2546731.496 +y_0=-4354009.816 +ellps=clrk66 +datum=NAD27 +units=m",
+    "+proj=omerc +no_uoff +lat_0=45.30916666666666 +lonc=-86 +alpha=337.25556 +k=0.9996 +x_0=2546731.496 +y_0=-4354009.816 +ellps=clrk66 +datum=NAD27 +units=m",
   // NAD 1983 Michigan GeoRef Meters
   "102123":
-    "+proj=omerc +lat_0=45.30916666666666 +lonc=-86 +alpha=337.255555555556 +k=0.9996 +x_0=2546731.496 +y_0=-4354009.816 +ellps=GRS80 +datum=NAD83 +units=m",
+    "+proj=omerc +no_uoff +lat_0=45.30916666666666 +lonc=-86 +alpha=337.25556 +k=0.9996 +x_0=2546731.496 +y_0=-4354009.816 +ellps=GRS80 +datum=NAD83 +units=m",
   // NGO 1948 UTM Zone 32N
   "102132": "+proj=utm +zone=32 +a=6377492.018 +b=6356173.508712696 +units=m",
   // NGO 1948 UTM Zone 33N
@@ -671,7 +671,7 @@ export const AdditionalCRS: Record<string, string | undefined> = {
     "+proj=tmerc +lat_0=30 +lon_0=-87.5 +k=0.999933 +x_0=600000.0000000001 +y_0=0 +ellps=GRS80 +datum=NAD83 +to_meter=0.3048006096012192",
   // NAD 1983 StatePlane Alaska 1 FIPS 5001 Feet
   "102631":
-    "+proj=omerc +lat_0=57 +lonc=-133.6666666666667 +alpha=-36.86989764583333 +k=0.9999 +x_0=4999999.999999999 +y_0=-4999999.999999999 +ellps=GRS80 +datum=NAD83 +to_meter=0.3048006096012192",
+    "+proj=omerc +no_uoff +lat_0=57 +lonc=-133.6666666666667 +alpha=-36.86989764583333 +k=0.9999 +x_0=4999999.999999999 +y_0=-4999999.999999999 +ellps=GRS80 +datum=NAD83 +to_meter=0.3048006096012192",
   // NAD 1983 StatePlane Alaska 2 FIPS 5002 Feet
   "102632":
     "+proj=tmerc +lat_0=54 +lon_0=-142 +k=0.999900 +x_0=500000.0000000002 +y_0=0 +ellps=GRS80 +datum=NAD83 +to_meter=0.3048006096012192",
