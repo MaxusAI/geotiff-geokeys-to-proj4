@@ -139,6 +139,11 @@ export function toProj4(geoKeys: GeoKeys) {
         keyValue = decompressProj4(keyValue);
       }
 
+      // The prime meridians' mapping holds their longitudes in degrees, not Proj4 strings
+      if (typeof keyValue === "number") {
+        keyValue = "+pm=" + keyValue;
+      }
+
       // The newer key, when its value is known, is the one that counts
       if (keyValue !== undefined) {
         proj += " " + keyValue;
