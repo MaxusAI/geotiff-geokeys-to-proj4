@@ -8,7 +8,6 @@
  *   proj.db, through the sqlite3 command-line tool);
  * - where each point is on the CRS's own geographic CRS, before any datum shift, which tells the projection's part of
  *   the distance from the datum shift's;
- * - where PROJ puts each point when it reads it back from the CRS to WGS 84, as a GeoTIFF reader does;
  * - PROJ's own Proj4 string for the CRS, to see whether proj4js gets it right.
  * Where PROJ lands when it reads the library's string (proj-reads.ts) tells a string PROJ agrees with, so that only
  * proj4js is off, from one that is off for both.
@@ -27,7 +26,7 @@ import { cpus } from "node:os";
 import { delimiter, join } from "node:path";
 import proj4 from "proj4";
 import { toProj4 } from "@/lib/toProj4";
-import { fixture, metres, type Placement } from "./compare";
+import { fixture, fixturePoints, metres, type FixturePoint, type Placement } from "./compare";
 
 const BIN = process.env.PROJ_BIN ?? "";
 const WORKERS = Number(process.env.WORKERS ?? Math.max(1, cpus().length - 1));
@@ -41,9 +40,15 @@ if (!placementsFile || !readsFile || !outFile) {
 }
 
 const placements: Record<string, Placement> = JSON.parse(readFileSync(placementsFile, "utf8"));
-/** Where PROJ lands when it reads the library's string: the worst distance from its own placement, by EPSG code */
+/** Where PROJ lands reading the library's string: the worst distance from where it reads the point back, by code */
 const reads: Record<string, { metres: number | null }> = JSON.parse(readFileSync(readsFile, "utf8"));
 const rows = new Map(fixture.rows.map((row) => [String(row[0]), row]));
+
+// The causes are judged from where PROJ reads each point back, which a fixture made before that was recorded lacks
+if (!fixture.point) {
+  console.error("The fixture has no points read back by PROJ: rebuild it with the fixture step");
+  process.exit(2);
+}
 const db = (process.env.PROJ_DATA ?? "")
   .split(delimiter)
   .map((d) => join(d, "proj.db"))
@@ -136,30 +141,6 @@ function cleanOperation(name: string) {
   return name.replace(/ as a fallback due to lack of more appropriate operations$/, "").trim();
 }
 
-/** The operation PROJ uses from WGS 84 to the CRS at a point */
-async function operationAt(code: string, lon: number, lat: number) {
-  const { err } = await tool("cs2cs", ["EPSG:4326", `EPSG:${code}`], `${lat} ${lon}\n`, { PROJ_DEBUG: "2" });
-  // The last one named: PROJ tries the best first, and moves on when it needs a grid that isn't there
-  const used = [...err.matchAll(/^Using coordinate operation (.+)$/gm)].pop()?.[1];
-
-  if (used) {
-    return cleanOperation(used);
-  }
-
-  // PROJ names none when it has a single operation, which cs2cs applies anywhere: projinfo lists it, with no area
-  const { out } = await tool("projinfo", [
-    "-s",
-    "EPSG:4326",
-    "-t",
-    `EPSG:${code}`,
-    "--spatial-test",
-    "intersects",
-    "--summary",
-  ]);
-  const lines = out.split("\n").filter((l) => /^[^,]+, /.test(l) && !l.startsWith("Candidate"));
-  return lines.length === 1 ? /^[^,]+, (.+?), (?:unknown accuracy|[\d.]+ m)/.exec(lines[0])?.[1] : undefined;
-}
-
 /** Whether GDAL swaps the axes to read a GeoTIFF (as in build-fixture.ts) */
 function isNorthEast([a, b]: Axis[]) {
   if (a?.direction === "north" && b?.direction === "east") {
@@ -174,6 +155,35 @@ function isNorthEast([a, b]: Axis[]) {
   );
 }
 
+/**
+ * The operation PROJ uses from the CRS to WGS 84 at a fixture point, as a GeoTIFF reader goes (PROJ can pick another
+ * one the other way). The fixture's x and y are in the CRS's own units, as cs2cs reads them; only their order is
+ * GeoTIFF's.
+ */
+async function operationAt(code: string, info: CrsInfo, { x, y }: FixturePoint) {
+  const input = isNorthEast(info.axes) ? `${y} ${x}\n` : `${x} ${y}\n`;
+  const { err } = await tool("cs2cs", [`EPSG:${code}`, "EPSG:4326"], input, { PROJ_DEBUG: "2" });
+  // The last one named: PROJ tries the best first, and moves on when it needs a grid that isn't there
+  const used = [...err.matchAll(/^Using coordinate operation (.+)$/gm)].pop()?.[1];
+
+  if (used) {
+    return cleanOperation(used);
+  }
+
+  // PROJ names none when it has a single operation, which cs2cs applies anywhere: projinfo lists it, with no area
+  const { out } = await tool("projinfo", [
+    "-s",
+    `EPSG:${code}`,
+    "-t",
+    "EPSG:4326",
+    "--spatial-test",
+    "intersects",
+    "--summary",
+  ]);
+  const lines = out.split("\n").filter((l) => /^[^,]+, /.test(l) && !l.startsWith("Candidate"));
+  return lines.length === 1 ? /^[^,]+, (.+?), (?:unknown accuracy|[\d.]+ m)/.exec(lines[0])?.[1] : undefined;
+}
+
 /** Reads cs2cs's output lines as [longitude, latitude], or undefined where it gave none */
 function lonLat(out: string, latFirst: boolean) {
   return out
@@ -185,20 +195,9 @@ function lonLat(out: string, latFirst: boolean) {
     });
 }
 
-/**
- * Where PROJ puts the fixture's points when it reads them back from the CRS to WGS 84, as a GeoTIFF reader does. The
- * fixture's x and y are in the CRS's own units, as cs2cs reads them; only their order is GeoTIFF's.
- */
-async function placeBack(code: string, info: CrsInfo, points: number[][]) {
-  const swap = isNorthEast(info.axes);
-  const input = points.map(([, , x, y]) => (swap ? `${y} ${x}\n` : `${x} ${y}\n`)).join("");
-  const { out } = await tool("cs2cs", ["-f", "%.10f", `EPSG:${code}`, "EPSG:4326"], input);
-  return lonLat(out, true);
-}
-
 /** Where PROJ puts points on the CRS's own geographic CRS, in degrees from its prime meridian */
-async function placeOnGeographic(info: CrsInfo, points: number[][]) {
-  const input = points.map(([lon, lat]) => `${lat} ${lon}\n`).join("");
+async function placeOnGeographic(info: CrsInfo, points: FixturePoint[]) {
+  const input = points.map(({ lon, lat }) => `${lat} ${lon}\n`).join("");
   const { out } = await tool("cs2cs", ["-f", "%.10f", "EPSG:4326", `EPSG:${info.base}`], input);
   return lonLat(out, info.latFirst);
 }
@@ -210,7 +209,7 @@ async function placeOnGeographic(info: CrsInfo, points: number[][]) {
 async function projectionWithProjString(
   code: string,
   info: CrsInfo,
-  points: number[][],
+  points: FixturePoint[],
   onDatum: (number[] | undefined)[],
 ): Promise<number | "no string" | "fails"> {
   const { out } = await tool("projinfo", ["-q", "-o", "PROJ", `EPSG:${code}`]);
@@ -229,7 +228,7 @@ async function projectionWithProjString(
 
   try {
     return Math.max(
-      ...points.map(([, , x, y], i) => {
+      ...points.map(({ x, y }, i) => {
         const datumPoint = onDatum[i];
 
         if (!datumPoint) {
@@ -340,8 +339,9 @@ async function towgs84Of(operation: string) {
   const sign = /Coordinate Frame/.test(method) ? -1 : 1;
   const params = [v[0], v[1], v[2], (sign * v[3]) / ARCSEC, (sign * v[4]) / ARCSEC, (sign * v[5]) / ARCSEC, v[6] * 1e6];
 
-  // PROJ names the operation from WGS 84 to the CRS: "Inverse of" a transformation to WGS 84 is the +towgs84 itself
-  return transformations[0].startsWith("Inverse of ") ? params : params.map((x) => -x);
+  // PROJ names the operation from the CRS to WGS 84: a transformation EPSG gives from the CRS's datum to WGS 84 is the
+  // +towgs84 as it is, and one EPSG gives from WGS 84, which PROJ runs as "Inverse of" it, is its negation
+  return transformations[0].startsWith("Inverse of ") ? params.map((x) => -x) : params;
 }
 
 /** Whether a +towgs84 value carries the given parameters */
@@ -367,26 +367,14 @@ const CARRIED =
 //---------------------------//
 
 const CAUSES = {
-  measurement: {
-    title: "Only the round trip's own measurement floor",
-    fixable: "Not needed: the library agrees with PROJ",
-    remedy: "Nothing",
-    text: [
-      "Read from the CRS to WGS 84, as a GeoTIFF reader does, the library lands within 1 cm of PROJ. The round trip",
-      "made its points the other way, from WGS 84 to the CRS, and PROJ itself, sent back, lands as far from where it",
-      "started: its Helmert transformations with rotations don't reverse exactly, a translation doesn't once the height",
-      "is dropped (PROJ keeps it at zero in each direction), and at some points it picks another transformation on the",
-      "way back.",
-    ],
-  },
   proj4js: {
     title: "proj4js computes the string differently from PROJ",
     fixable: "In proj4js, or in the library's string (see the last column)",
     remedy: "Use PROJ for these CRSs; report them to proj4js",
     text: [
-      "PROJ, reading the library's string, lands within 1 cm of its own placement; proj4js, reading the same string,",
-      "doesn't. The last column is how far proj4js puts the projection, without any datum shift, from PROJ's when it",
-      "reads PROJ's own Proj4 string for the CRS instead.",
+      "PROJ, reading the library's string, lands within 1 cm of where it reads the point back from the EPSG code;",
+      "proj4js, reading the same string, doesn't. The last column is how far proj4js puts the projection, without any",
+      "datum shift, from PROJ's when it reads PROJ's own Proj4 string for the CRS instead.",
     ],
   },
   projection: {
@@ -552,7 +540,9 @@ async function causeAt(atCentre: boolean, op: string | undefined, centreOp: stri
         .split(" + ")
         .some(
           (part) =>
-            !part.startsWith("Inverse of ") && (methods.get(part.trim())?.length ?? 0) > 0 && !/^Ballpark /.test(part),
+            part.startsWith("Inverse of ") &&
+            (methods.get(part.replace(/^Inverse of /, "").trim())?.length ?? 0) > 0 &&
+            !/Ballpark /.test(part),
         );
       return { cause: (reversed ? "notReversed" : "notBuilt") as Cause };
     }
@@ -595,12 +585,7 @@ async function explain(code: string, p: Placement): Promise<Issue> {
     return base;
   }
 
-  const points: number[][] = [];
-
-  for (let i = 0; i < values.length; i += 4) {
-    points.push(values.slice(i, i + 4));
-  }
-
+  const points = fixturePoints(values);
   const geokeys =
     kind === "p"
       ? { GTModelTypeGeoKey: 1, GTRasterTypeGeoKey: 1, ProjectedCSTypeGeoKey: Number(code) }
@@ -610,28 +595,23 @@ async function explain(code: string, p: Placement): Promise<Issue> {
   const shift = /\+towgs84=\S+/.exec(str)?.[0] ?? "";
   // The CRS's own geographic CRS: its ellipsoid and prime meridian, without the datum shift
   const own = `+proj=longlat ${(str.match(/\+(ellps|a|b|R|rf|f|pm)=\S+/g) ?? []).join(" ")} +no_defs`;
-  const [onDatum, back] = await Promise.all([placeOnGeographic(info, points), placeBack(code, info, points)]);
+  const onDatum = await placeOnGeographic(info, points);
 
-  // Each point: how far the library is from PROJ, from PROJ reading the point back, and in the projection alone
-  const parts = points.map(([lon, lat, x, y], i) => {
+  // Each point: how far the library is from where PROJ reads the point back from the CRS (as compare.ts measures), and
+  // how far in the projection alone
+  const parts = points.map(({ x, y, readLon, readLat }, i) => {
     const point = result.convertCoordinates({ x, y });
     const [l, b] = proj4(str, WGS84).forward([point.x, point.y], true);
-    const backPoint = back[i];
     const datumPoint = onDatum[i];
     const [pl, pb] = proj4(str.replace(/ \+towgs84=\S+/, ""), own).forward([point.x, point.y], true);
     return {
-      total: metres(lat, l - lon, b - lat),
-      fromBack: backPoint ? metres(lat, l - backPoint[0], b - backPoint[1]) : undefined,
+      total: metres(readLat, l - readLon, b - readLat),
       projection: datumPoint ? metres(datumPoint[1], pl - datumPoint[0], pb - datumPoint[1]) : undefined,
     };
   });
 
-  const [atCentre, atOther] = await Promise.all(points.map(([lon, lat]) => operationAt(code, lon, lat)));
+  const [atCentre, atOther] = await Promise.all(points.map((point) => operationAt(code, info, point)));
   const issue: Issue = { ...base, atCentre, atOther };
-
-  if (parts.every((part) => part.fromBack !== undefined && part.fromBack <= 0.01)) {
-    return { ...issue, cause: "measurement" };
-  }
 
   const read = reads[code]?.metres;
 
@@ -647,9 +627,8 @@ async function explain(code: string, p: Placement): Promise<Issue> {
     };
   }
 
-  // Off at the centre, where the library takes PROJ's choice, in both directions (PROJ can pick another transformation
-  // reading a point back): explained there; otherwise at the other point
-  const centreOff = parts[0].total > 0.01 && (parts[0].fromBack ?? Infinity) > 0.01;
+  // Off at the centre, where the library takes PROJ's choice: explained there; otherwise at the other point
+  const centreOff = parts[0].total > 0.01;
   const found = await causeAt(centreOff, centreOff ? atCentre : atOther, atCentre, shift);
   return { ...issue, ...found };
 }
@@ -684,9 +663,9 @@ function distance(m: number | string | null | undefined) {
 }
 
 /**
- * An operation PROJ names from WGS 84 to the CRS, as read from the CRS to WGS 84: without its projection, PROJ's own
- * prime-meridian steps, conversions between geographic and geocentric coordinates, and "Inverse of"; its steps in that
- * order with those that run backwards marked "(reversed)"; and its "ballpark" as "no shift"
+ * An operation PROJ names from the CRS to WGS 84, without its projection, PROJ's own prime-meridian steps and
+ * conversions between geographic and geocentric coordinates: its steps in that order, those PROJ runs against the
+ * direction EPSG gives them marked "(reversed)", and its "ballpark" as "no shift"
  */
 function operationName(op: string | undefined, kind: "g" | "p") {
   if (!op) {
@@ -695,20 +674,18 @@ function operationName(op: string | undefined, kind: "g" | "p") {
 
   let parts = op.split(" + ");
 
+  // The projection comes first, inverted, from the CRS's coordinates to its geographic CRS
   if (kind === "p") {
-    parts = parts.slice(0, -1);
+    parts = parts.slice(1);
   }
 
-  if (parts.some((part) => /^(Inverse of )?Ballpark /.test(part))) {
+  if (parts.some((part) => /Ballpark /.test(part))) {
     return "no shift (ballpark)";
   }
 
-  // From the CRS to WGS 84: PROJ's inverses run that way, the other steps backwards. Conversions between geographic and
-  // geocentric coordinates in a chain are left out.
   return parts
     .filter((part) => !/altered to use prime meridian/.test(part) && !/^(Inverse of )?Conversion from /.test(part))
-    .map((part) => (part.startsWith("Inverse of ") ? part.replace(/^Inverse of /, "") : `${part} (reversed)`))
-    .reverse()
+    .map((part) => (part.startsWith("Inverse of ") ? `${part.replace(/^Inverse of /, "")} (reversed)` : part))
     .join(" + ");
 }
 
@@ -779,6 +756,12 @@ async function main() {
       " and no grid files.",
     ...epsgVersions(),
     "",
+    "The library and PROJ are both read the way a GeoTIFF reader goes, from the CRS to WGS 84: the reference is where",
+    "PROJ itself reads each point back, not where the round trip started it. The two directions don't meet exactly",
+    "(PROJ drops the height at each datum shift, its Helmert transformations with rotations don't reverse exactly, and",
+    "it can pick another transformation on the way back), and measured against the starting point the library would",
+    "carry PROJ's own asymmetry.",
+    "",
     "| | CRSs |",
     "|---|---|",
     `| Within 1 cm of PROJ | ${count(within)} |`,
@@ -806,7 +789,7 @@ async function main() {
 
   lines.push(
     "",
-    "The tables show the operations PROJ uses from WGS 84 to the CRS, written from the CRS to WGS 84 and without the",
+    "The tables show the operations PROJ uses from the CRS to WGS 84, as a GeoTIFF reader goes, without the",
     'projection and the conversions between geographic and geocentric coordinates: "(reversed)" marks a step run',
     'against the direction EPSG gives it, and "no shift (ballpark)" is PROJ\'s fallback where no transformation applies.',
     "",
@@ -851,7 +834,7 @@ async function main() {
           `| ${i.code} | ${cell(i.name)} | ${cell(i.method ?? "")} | ${distance(i.metres)} | ${distance(i.withProjString)} |`,
         ),
       );
-    } else if (cause === "measurement" || cause === "fails") {
+    } else if (cause === "fails") {
       lines.push("| EPSG | Name | Off by |", "|---|---|---|");
       list.forEach((i) => lines.push(`| ${i.code} | ${cell(i.name)} | ${distance(i.metres)} |`));
     } else if (cause === "method" || cause === "notConverted") {

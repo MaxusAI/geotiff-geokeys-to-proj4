@@ -6,7 +6,12 @@
  * its largest area of use (the centre, and a quarter of the way from the south-west corner; where the area isn't a
  * rectangle, they can fall outside it), asks PROJ where they are from the EPSG code alone (`cs2cs EPSG:4326
  * EPSG:<code>`, which picks PROJ's best transformation to WGS 84 at each point), and records the result in the CRS's
- * own units, in the order a GeoTIFF stores model coordinates.
+ * own units, in the order a GeoTIFF stores model coordinates. Then it reads those coordinates back to WGS 84 with PROJ
+ * (`cs2cs EPSG:<code> EPSG:4326`) and records where PROJ puts them: that is the direction a GeoTIFF reader goes, and
+ * the one the library is held to. The two directions don't meet exactly: PROJ drops the height at each datum shift, its
+ * Helmert transformations with rotations don't reverse exactly, and it can pick another transformation on the way
+ * back, so the point read back can be centimetres, and at a few points tens or hundreds of metres, from where it
+ * started.
  *
  * That order is the one GDAL reads GeoTIFFs in ("traditional GIS order", OAMS_TRADITIONAL_GIS_ORDER): it swaps a CRS
  * whose EPSG axes are north, east, so X is the easting or the longitude, and keeps any other order as EPSG gives it (so
@@ -54,7 +59,7 @@ interface BBox {
   east_longitude: number;
 }
 
-/** Fixture row: code, kind, then longitude, latitude, x, y for each point */
+/** Fixture row: code, kind, then for each point longitude, latitude, x, y, and the longitude and latitude read back */
 type Row = [number, "g" | "p", ...number[]];
 
 async function tool(name: string, args: string[], input?: string) {
@@ -163,6 +168,7 @@ async function place(code: string): Promise<Row | string> {
 
   const row: Row = [Number(code), kind === "projected" ? "p" : "g"];
   const swap = isNorthEast(axes);
+  const placed: number[][] = [];
 
   for (let i = 0; i < points.length; i++) {
     const values = output[i].split(/\s+/).slice(0, 2).map(Number);
@@ -180,7 +186,22 @@ async function place(code: string): Promise<Row | string> {
 
     const [x, y] = swap ? [second, first] : [first, second];
     const digits = kind === "geographic" ? 10 : 5; // 1e-10 degree or 1e-5 unit: far below the 1 cm checked
-    row.push(points[i][0], points[i][1], round(x, digits), round(y, digits));
+    placed.push([round(x, digits), round(y, digits)]);
+  }
+
+  // Read back from the CRS to WGS 84. cs2cs reads a geographic CRS's input in its own unit (writing degrees), so the
+  // recorded values go in as they are, in the CRS's axis order.
+  const back = placed.map(([x, y]) => (swap ? `${y} ${x}\n` : `${x} ${y}\n`)).join("");
+  const read = (await tool("cs2cs", ["-f", "%.10f", `EPSG:${code}`, "EPSG:4326"], back)).trim().split("\n");
+
+  for (let i = 0; i < points.length; i++) {
+    const [readLat, readLon] = (read[i] ?? "").split(/\s+/).map(Number);
+
+    if (!Number.isFinite(readLat) || !Number.isFinite(readLon)) {
+      return "PROJ cannot read its sample points back";
+    }
+
+    row.push(points[i][0], points[i][1], ...placed[i], round(readLon, 10), round(readLat, 10));
   }
 
   return row;
@@ -254,13 +275,15 @@ async function main() {
   const fixture = {
     about: [
       "Where PROJ places two points of each current EPSG projected and 2D geographic CRS, from the EPSG code alone.",
-      "Each row: EPSG code, kind (g geographic, p projected), then for each point its longitude and latitude (WGS 84)",
-      "and its x and y in the CRS's own units, x first as a GeoTIFF stores it. Made by build-fixture.ts.",
+      "Each row: EPSG code, kind (g geographic, p projected), then for each point its longitude and latitude (WGS 84),",
+      "its x and y in the CRS's own units, x first as a GeoTIFF stores it, and the longitude and latitude PROJ reads",
+      "back from those (the direction a GeoTIFF reader goes). Made by build-fixture.ts.",
       "Derived from the EPSG Geodetic Parameter Dataset, owned by IOGP, under its terms of use:",
       "https://epsg.org/terms-of-use.html",
     ],
     ...meta,
     grids: "none (PROJ_NETWORK=OFF, no grid files)",
+    point: ["longitude", "latitude", "x", "y", "longitude read back", "latitude read back"],
     created: new Date().toISOString().slice(0, 10),
     listed: codes.length,
     dropped,
