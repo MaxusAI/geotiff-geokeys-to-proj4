@@ -827,8 +827,8 @@ async function main() {
     const c = CAUSES[cause];
     lines.push("", `## ${c.title}`, "", ...c.text);
 
-    if (cause === "projection") {
-      // The method most of them share
+    // The method most of them share; the table names it when there is one
+    if (cause === "projection" && list.length > 1) {
       const tally = new Map<string, number>();
       list.forEach((i) => tally.set(i.method ?? "?", (tally.get(i.method ?? "?") ?? 0) + 1));
       const [top, n] = [...tally].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))[0];
