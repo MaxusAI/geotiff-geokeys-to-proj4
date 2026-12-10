@@ -107,6 +107,9 @@ for (const letter of "nsewud") {
 /** The EPSG conversion each CRS's Proj4 string starts with, by CRS code, for `referenceConversions()` */
 export const crsConversions: Record<string, number | undefined> = {};
 
+/** Codes of the geographic 3D CRS */
+const geographic3d = new Set<string>();
+
 export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
   name: "CRS",
   before: ['import type { CRSObj } from "@/mappings-generation/types/CRSObj"'],
@@ -288,6 +291,10 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
     const isGeographic3d = row.type === "geographic 3D";
     const isGeocentric = row.type === "geocentric";
 
+    if (isGeographic3d) {
+      geographic3d.add(String(row.id));
+    }
+
     if (!isGeographic3d && !isGeocentric) {
       delete uomNames.z;
     }
@@ -362,9 +369,16 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
     for (const key in crs) {
       let value = crs[key];
 
-      // If every coordinate multiplier is 1 then leave string only
+      // If every coordinate multiplier is 1 then leave string only. A geographic 3D CRS keeps its height's, so that
+      // VerticalGeoKey can name it: GeoTIFF 1.1 allows that for heights above the ellipsoid (Requirement 14.4), and
+      // GDAL writes a geographic 3D CRS so.
 
-      if (typeof value === "object" && value.x === 1 && value.y === 1 && (value.z === undefined || value.z === 1)) {
+      if (
+        typeof value === "object" &&
+        value.x === 1 &&
+        value.y === 1 &&
+        (value.z === undefined || (value.z === 1 && !geographic3d.has(key)))
+      ) {
         value = value.p;
       }
 
