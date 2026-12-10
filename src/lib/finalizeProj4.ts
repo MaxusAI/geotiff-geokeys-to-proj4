@@ -86,6 +86,12 @@ export function finalizeProj4(obj: Record<string, string | undefined>, geoKeys: 
     delete obj["+approx"];
   }
 
+  // proj4js's Swiss Oblique Mercator takes the ellipsoid's shape from +rf alone and gives NaN without it, while the
+  // library writes +a and +b: +rf is added from them. PROJ then takes +rf over +b; the two agree to 1e-10 m.
+  if (proj === "somerc" && obj["+rf"] === undefined && a !== undefined && b !== undefined && a !== b) {
+    obj["+rf"] = String(Number(a) / (Number(a) - Number(b)));
+  }
+
   // Prettify numbers
   for (const key in obj) {
     const value = obj[key];
