@@ -70,3 +70,15 @@ export const MethodParameters: Record<string, string | undefined> = {
   // "8830": "", // The longitude of the western limit of the first zone of a Transverse Mercator zoned grid system.
   // "8831": "" // The longitude width of a zone of a Transverse Mercator zoned grid system
 };
+
+/**
+ * Parameters a method maps to another Proj4 parameter than MethodParameters gives, by method code, as PROJ writes them
+ */
+export const MethodParameterOverrides: Record<string, Record<string, string | undefined> | undefined> = {
+  // Lambert Conic Conformal (1SP variant B): the natural origin's latitude is the standard parallel, and the false
+  // origin's (8821) stays +lat_0
+  "1102": { "8801": "lat_1" },
+
+  // Local Orthographic: the projection centre's longitude is the central meridian, not Hotine's +lonc
+  "1130": { "8812": "lon_0" },
+};

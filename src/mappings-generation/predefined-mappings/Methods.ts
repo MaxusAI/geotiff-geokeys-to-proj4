@@ -48,4 +48,11 @@ export const Methods: Record<string, string | undefined> = {
   "9831": "+proj=aeqd +guam",
   "1041": "+proj=krovak +lat_0=49.5 +alpha=30.2881397527778 +k=0.9999",
   "9803": "+proj=lcc",
+  // Krovak Modified, east-north or not (the axes come from the CRS). EPSG gives its polynomial's coefficients and
+  // evaluation point as parameters; PROJ and proj4js fix them, at the values all EPSG's conversions use.
+  "1042": "+proj=mod_krovak",
+  "1043": "+proj=mod_krovak",
+  "1102": "+proj=lcc", // Lambert Conic Conformal (1SP variant B), see MethodParameterOverrides
+  "1125": "+proj=aeqd",
+  "1130": "+proj=ortho", // Local Orthographic, see MethodParameterOverrides
 };
