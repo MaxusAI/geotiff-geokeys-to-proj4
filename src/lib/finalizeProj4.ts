@@ -32,6 +32,20 @@ export function finalizeProj4(obj: Record<string, string | undefined>, geoKeys: 
     }
   }
 
+  // Laborde Oblique Mercator: PROJ and proj4js take the longitude of the projection's centre as +lon_0 (proj4js ignores
+  // +lonc there) and PROJ takes the azimuth as +azi (proj4js reads either)
+  if (proj === "labrd") {
+    for (const [from, to] of [
+      ["+lonc", "+lon_0"],
+      ["+alpha", "+azi"],
+    ]) {
+      if (obj[from] !== undefined) {
+        obj[to] = obj[from];
+        delete obj[from];
+      }
+    }
+  }
+
   // Lambert Conic Conformal (1SP) has one standard parallel, at the latitude of natural origin. PROJ needs it as
   // +lat_1 (without it, PROJ refuses the string). proj4js assumes it already. The condition also covers Lambert Conic
   // Near-Conformal, which is written as lcc too, and user-defined geokeys.
