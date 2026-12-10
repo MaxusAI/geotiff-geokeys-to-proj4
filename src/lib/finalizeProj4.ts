@@ -15,6 +15,15 @@ export function finalizeProj4(obj: Record<string, string | undefined>, geoKeys: 
 
   // Some geokeys should be mapped to different Proj4 parameters than specified in PCSKeys
 
+  // Hotine Oblique Mercator: PROJ and proj4js take the longitude of the projection's centre as +lonc and ignore
+  // +lon_0, which only user-defined geokeys give (no EPSG string has one): ProjCenterLongGeoKey, or the natural or
+  // false origin's longitude, which libgeotiff reads as the centre too. Like the other geokeys, it overrides the EPSG
+  // conversion's.
+  if (proj === "omerc" && obj["+lon_0"] !== undefined) {
+    obj["+lonc"] = obj["+lon_0"];
+    delete obj["+lon_0"];
+  }
+
   // Cylindrical Equal Area's latitude of true scale: EPSG and GDAL give it as the latitude of the 1st standard
   // parallel (+lat_1). Without one, it is the equator, written out: proj4js has no default for it on a sphere.
   if (proj === "cea") {
