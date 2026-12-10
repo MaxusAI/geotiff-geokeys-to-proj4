@@ -20,9 +20,16 @@ export function finalizeProj4(obj: Record<string, string | undefined>, geoKeys: 
     delete obj["+lat_1"];
   }
 
+  // Mercator's latitude of true scale: EPSG's Mercator (variant B) gives it as the latitude of the 1st standard parallel
+  // (+lat_1), user-defined geokeys as the latitude of natural origin (+lat_0), and a predefined string as +lat_ts
   if (proj === "merc") {
-    obj["+lat_ts"] = obj["+lat_0"];
+    const latTs = obj["+lat_1"] ?? obj["+lat_0"] ?? obj["+lat_ts"];
+    delete obj["+lat_1"];
     delete obj["+lat_0"];
+
+    if (latTs !== undefined) {
+      obj["+lat_ts"] = latTs;
+    }
   }
 
   // Lambert Conic Conformal (1SP) has one standard parallel, at the latitude of natural origin. PROJ needs it as
