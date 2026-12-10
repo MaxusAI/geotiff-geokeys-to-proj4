@@ -11,7 +11,7 @@ export function getCsUomInfo(uom: string) {
     "ydind": unitsGenerator.state["9084"]!.m, // Indian yard
     "ftcla": 0.3047972654,
     "ydcl": unitsGenerator.state["9037"]!.m, // Clarke's yard
-    "chbnb": unitsGenerator.state["9042"]!.m,
+    "chbnb": unitsGenerator.state["9062"]!.m, // British chain (Benoit 1895 B)
     "chse": 20.1167651215526,
     "chse(t)": 20.116756,
     "ftgc": 0.304799710181509,
