@@ -197,6 +197,13 @@ Check the [source code](https://github.com/matafokka/geotiff-3d-dem-viewer) for 
 
 ## Known issues
 
+### Some CRSs land more than 1 cm from PROJ
+
+[KNOWN_ISSUES.md](KNOWN_ISSUES.md) lists the current EPSG projected and 2D geographic CRSs that this library, read by
+proj4js, puts more than 1 cm from PROJ (what pyproj, GDAL and QGIS use) at the two points the PROJ round trip tests, and
+those it doesn't support: why, whether the library could fix it, and what you can do. The round trip
+(`tools/proj-roundtrip`) writes it.
+
 ### Arbitrary geokeys precedence
 
 There's seemingly no document that mentions which geokeys should take precedence over which.
