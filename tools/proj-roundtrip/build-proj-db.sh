@@ -63,7 +63,10 @@ if [ -n "$epsg" ]; then
   label="$ref with EPSG v$version imported"
 
   echo "Checking the imported data with PROJ's extra validation"
-  build ON "$work/validation.db"
+  if ! build ON "$work/validation.db"; then
+    echo "PROJ's validation rejects EPSG v$version imported into PROJ's data at $ref (error above)" >&2
+    exit 1
+  fi
 fi
 
 build OFF "$out/proj.db.new"

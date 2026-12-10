@@ -16,7 +16,7 @@ EPSG PostgreSQL scripts ─┬─> PostgreSQL ─> npm run gen:lib ─> src/lib/
 | `epsg` | takes the scripts in `src/sql/EPSG`, or replaces them with those in `EPSG_ZIP` |
 | `deps` | `npm ci`, then proj4js at `PROJ4JS_VERSION` if that is set |
 | `generate` | imports the scripts into PostgreSQL and generates the mappings (`npm run gen:lib`) |
-| `projdb` | builds PROJ's `proj.db` as PROJ's build does; when the scripts are newer than PROJ's data, it first imports them with PROJ's own `scripts/build_db.py` |
+| `projdb` | builds PROJ's `proj.db` as PROJ's build does; when the scripts are newer than PROJ's data, it first imports them with PROJ's own `scripts/build_db.py`, and if PROJ rejects them, it uses PROJ's data as it is ([see below](#when-proj-cant-take-an-epsg-version-in)) |
 | `fixture` | records where PROJ places two points of every CRS (`build-fixture.ts`), with no grids and no network |
 | `report` | how far the library lands from PROJ through proj4js (`report.ts`), and how PROJ reads the library's strings (`proj-reads.ts`) |
 | `test` | compares the placements with `known-misses.json` (a new miss, a CRS that stops being supported, a known miss that got worse, better or fixed, and a listed one PROJ no longer places fail), then runs `npm test` |
@@ -73,7 +73,7 @@ Set them in the environment of the `docker compose` command.
 |---|---|---|
 | `EPSG_ZIP` | none | zip of EPSG's PostgreSQL scripts, in `EPSG_DIR` |
 | `EPSG_DIR` | `./input` | folder holding the zip, relative to `compose.yaml` |
-| `PROJ_EPSG` | `auto` | `import`: PROJ reads the same scripts; `as-is`: PROJ's data as it is at `PROJ_DATA_REF`; `auto`: `import` when the scripts are newer than PROJ's data, otherwise `as-is` |
+| `PROJ_EPSG` | `auto` | `import`: PROJ reads the same scripts, and the round trip stops if PROJ rejects them; `as-is`: PROJ's data as it is at `PROJ_DATA_REF`; `auto`: `import` when the scripts are newer than PROJ's data, otherwise `as-is`, and `as-is` too when PROJ rejects the import |
 | `PROJ_VERSION` | `9.9.0` | PROJ release, as tagged on `ghcr.io/osgeo/proj` |
 | `PROJ_DATA_REF` | `4f49290…` | PROJ commit, branch or tag whose `data/sql` and `build_db.py` are used; `master` for PROJ's latest |
 | `PROJ4JS_VERSION` | `package-lock.json`'s | proj4js version the tests and the report use, for example `latest` |
@@ -87,6 +87,20 @@ change. PROJ reads a database built from newer data as long as its layout's majo
 EPSG records, and PROJ's validation then fails (v13.103 into the default `PROJ_DATA_REF` does). It holds the library
 to PROJ's newer data instead, so CRS added to EPSG since show as not supported. To hold
 an older version to PROJ's data of its time, set `PROJ_DATA_REF` to a PROJ commit from then.
+
+## When PROJ can't take an EPSG version in
+
+PROJ checks the EPSG data it imports, and a new EPSG release can fail those checks until PROJ adapts to it. EPSG
+v13.109 does: it adds the Helmert transformation EPSG:26016 under the same name as the concatenated operation
+EPSG:12172, `ITRF2020 to ETRS89-CHE [CHTRS95] (1)`. Both are current, and PROJ requires current operations to have
+different names. PROJ's development data (the default `PROJ_DATA_REF`) and its 9.9.1 release candidate have v13.108;
+PROJ 9.9.0, the latest release, ships v13.102.
+
+With `PROJ_EPSG=auto`, the round trip then holds the library to PROJ's own data instead, and goes on. The `projdb`
+step says so, the summary shows PROJ's error, a GitHub Actions run shows a warning, and `KNOWN_ISSUES.md` names both
+EPSG versions. CRSs added to EPSG after PROJ's version aren't measured, and one EPSG has changed since is measured
+against PROJ's older definition. `PROJ_EPSG=import` stops at the error instead. Once PROJ has taken the version in,
+setting `PROJ_DATA_REF` to that commit compares the same version again.
 
 The compressed mappings depend on the Node version that generates them: the encoder leaves out code points that
 Node's Unicode tables call unassigned, and each Node major version can know a newer Unicode (Node 20 has 16.0, Node 24

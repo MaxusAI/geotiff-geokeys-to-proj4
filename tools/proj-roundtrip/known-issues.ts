@@ -21,7 +21,7 @@
  *          <placements.json from report.ts> <proj-reads.json from proj-reads.ts> <output .md>
  */
 
-import { execFile } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { delimiter, join } from "node:path";
@@ -714,6 +714,33 @@ function operationName(op: string | undefined, kind: "g" | "p") {
 
 const cell = (s: string) => s.replace(/\|/g, "\\|");
 
+/**
+ * The library's EPSG version against PROJ's, for the header: when PROJ can't take the library's version in yet, the
+ * round trip holds the library to PROJ's older data (see the README's "When PROJ can't take an EPSG version in"), and
+ * CRSs EPSG added since then aren't measured.
+ */
+function epsgVersions(): string[] {
+  const script = join(import.meta.dirname, "..", "..", "src", "sql", "EPSG", "PostgreSQL_Data_Script.sql");
+  const ours =
+    "v" +
+    execFileSync("bash", [join(import.meta.dirname, "epsg-version.sh"), script], { encoding: "utf8" }).split(" ")[0];
+  const theirs = fixture.epsg;
+  const order = ours.localeCompare(theirs, "en", { numeric: true });
+
+  if (order === 0) {
+    return ["The library's mappings come from the same EPSG version."];
+  }
+
+  if (order < 0) {
+    return [`The library's mappings come from EPSG ${ours}, older than PROJ's data.`];
+  }
+
+  return [
+    `The library's mappings come from EPSG ${ours}, which PROJ's data doesn't have yet, so CRSs added to EPSG after`,
+    `${theirs} aren't measured (see [the round trip's README](tools/proj-roundtrip/README.md#when-proj-cant-take-an-epsg-version-in)).`,
+  ];
+}
+
 async function main() {
   await preflight();
   const codes = Object.keys(placements)
@@ -746,7 +773,10 @@ async function main() {
     `and QGIS), and which CRSs the library doesn't support. Measured for the ${count(all.length)} current EPSG projected and 2D`,
     "geographic CRSs PROJ can place, at two points of the bounding box of each one's largest area of use (its centre,",
     "and a quarter of the way from its south-west corner), against",
-    `PROJ ${/Rel\. ([^\s,]+)/.exec(fixture.proj)?.[1] ?? fixture.proj} with EPSG ${fixture.epsg} and no grid files.`,
+    `PROJ ${/Rel\. ([^\s,]+)/.exec(fixture.proj)?.[1] ?? fixture.proj} with EPSG ${fixture.epsg}` +
+      (fixture.projDb ? ` (PROJ's data at ${fixture.projDb})` : "") +
+      " and no grid files.",
+    ...epsgVersions(),
     "",
     "| | CRSs |",
     "|---|---|",

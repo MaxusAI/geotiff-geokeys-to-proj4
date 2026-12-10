@@ -252,6 +252,17 @@ proj4js, puts more than 1 cm from PROJ (what pyproj, GDAL and QGIS use) at the t
 those it doesn't support: why, whether the library could fix it, and what you can do. The round trip
 (`tools/proj-roundtrip`) writes it.
 
+### Your PROJ may have an older EPSG dataset
+
+The mappings come from the EPSG dataset in `src/sql/EPSG`, v13.109 at the moment. PROJ, and so pyproj, GDAL and QGIS,
+carries its own copy of the dataset, which can be older: PROJ 9.9.0 ships v13.102, which lacks 1,478 current EPSG CRSs
+this library knows (EPSG:10878, for example), and PROJ 9.9.1's release candidate (10 December 2026) has v13.108. PROJ can't take v13.109 in yet: two current operations in it share a name, which PROJ's checks don't allow.
+Where your PROJ lacks a CRS, or has an older definition of it, the library and PROJ can disagree.
+[KNOWN_ISSUES.md](KNOWN_ISSUES.md) names the versions the round trip compared.
+
+To see which version your PROJ has, query its `proj.db`: `SELECT value FROM metadata WHERE key = 'EPSG.VERSION'`. With
+pyproj: `pyproj.database.get_database_metadata("EPSG.VERSION")`.
+
 ### Arbitrary geokeys precedence
 
 There's seemingly no document that mentions which geokeys should take precedence over which.

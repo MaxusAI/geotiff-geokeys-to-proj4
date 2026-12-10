@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       proj_epsg:
-        description: "auto: import EPSG scripts newer than PROJ's data, else as-is; import; as-is: PROJ's own data"
+        description: "auto: import EPSG scripts newer than PROJ's data, else (or if PROJ rejects them) as-is; import; as-is: PROJ's own data"
         type: choice
         options: [auto, import, as-is]
         default: auto

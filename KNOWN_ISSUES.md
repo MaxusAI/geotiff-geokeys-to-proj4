@@ -6,7 +6,9 @@ Where the library's Proj4 strings, read by proj4js, land more than 1 cm from PRO
 and QGIS), and which CRSs the library doesn't support. Measured for the 7,491 current EPSG projected and 2D
 geographic CRSs PROJ can place, at two points of the bounding box of each one's largest area of use (its centre,
 and a quarter of the way from its south-west corner), against
-PROJ 9.9.0 with EPSG v13.108 and no grid files.
+PROJ 9.9.0 with EPSG v13.108 (PROJ's data at 4f49290) and no grid files.
+The library's mappings come from EPSG v13.109, which PROJ's data doesn't have yet, so CRSs added to EPSG after
+v13.108 aren't measured (see [the round trip's README](tools/proj-roundtrip/README.md#when-proj-cant-take-an-epsg-version-in)).
 
 | | CRSs |
 |---|---|

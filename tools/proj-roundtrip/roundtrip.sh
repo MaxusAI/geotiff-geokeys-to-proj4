@@ -5,7 +5,8 @@
 #   deps      npm ci, then proj4js at PROJ4JS_VERSION if that is set
 #   generate  the mappings, from the scripts imported into PostgreSQL (npm run gen:lib)
 #   projdb    PROJ's proj.db: from the same scripts imported with PROJ's build_db.py when they are newer than PROJ's
-#             data (PROJ_EPSG=auto, the default), otherwise from PROJ's data as it is
+#             data (PROJ_EPSG=auto, the default), otherwise from PROJ's data as it is, as also when PROJ rejects the
+#             import
 #   fixture   where PROJ places every current EPSG projected and 2D geographic CRS (build-fixture.ts)
 #   report    how far the library lands from PROJ through proj4js (report.ts), and how PROJ itself reads the
 #             library's proj4 strings (proj-reads.ts)
@@ -23,7 +24,8 @@
 #                    EPSG_INPUT (default: none, so the scripts in src/sql/EPSG are used)
 #   PROJ_SRC         PROJ source holding data/sql, data/sql_filelist.cmake and scripts/build_db.py, and a REF file
 #                    naming the commit (the container has it in /opt/proj-src)
-#   PROJ_EPSG        auto (default: import scripts newer than PROJ's data, otherwise as-is), import or as-is
+#   PROJ_EPSG        auto (default: import scripts newer than PROJ's data, otherwise as-is, or as-is after PROJ rejects
+#                    the import), import (fails if PROJ rejects it) or as-is
 #   PROJ_BIN         folder of PROJ's projinfo, cs2cs and proj, when they aren't on PATH
 #   PROJ4JS_VERSION  proj4js version to test with, for example latest (default: the one in package-lock.json)
 #   MISSES           keep (default) or write
@@ -93,7 +95,7 @@ step_generate() {
 }
 
 step_projdb() {
-  local src="${PROJ_SRC:?set PROJ_SRC}" mode="${PROJ_EPSG:-auto}" ours theirs
+  local src="${PROJ_SRC:?set PROJ_SRC}" mode="${PROJ_EPSG:-auto}" ours theirs auto=0 note
   ours="$("$here/epsg-version.sh" "$epsg_dir/PostgreSQL_Data_Script.sql" | cut -d' ' -f1)"
   theirs="$(sed -nE "s/.*'EPSG\.VERSION', *'v?([^']*)'.*/\1/p" "$src/data/sql/metadata.sql")"
   echo "EPSG v$ours in the library's scripts, v$theirs in PROJ's data at $(cat "$src/REF" 2>/dev/null || echo "$src")"
@@ -102,6 +104,7 @@ step_projdb() {
     # Import only a newer version: PROJ's own additions can refer to EPSG records an older version lacks
     if [ "$ours" != "$theirs" ] && [ "$(printf '%s\n' "$ours" "$theirs" | sort -V | tail -1)" = "$ours" ]; then
       mode=import
+      auto=1
     else
       mode=as-is
     fi
@@ -109,7 +112,18 @@ step_projdb() {
   fi
 
   case "$mode" in
-    import) "$here/build-proj-db.sh" --import "$epsg_dir" "$src" "$out/proj-db" ;;
+    import)
+      if ! "$here/build-proj-db.sh" --import "$epsg_dir" "$src" "$out/proj-db"; then
+        [ "$auto" -eq 1 ] || return 1
+        # PROJ's checks can reject an EPSG release until PROJ adapts to it (v13.109: two current operations share a
+        # name), so the library is held to PROJ's own data instead, and KNOWN_ISSUES.md names both versions
+        note="PROJ can't take EPSG v$ours in (above), so the library is held to PROJ's own data, EPSG v$theirs:"
+        note+=" CRSs added to EPSG since aren't measured"
+        echo "$note"
+        [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=PROJ round trip::$note"
+        "$here/build-proj-db.sh" "$src" "$out/proj-db"
+      fi
+      ;;
     as-is) "$here/build-proj-db.sh" "$src" "$out/proj-db" ;;
     *) echo "PROJ_EPSG must be auto, import or as-is" >&2 && return 1 ;;
   esac
@@ -259,7 +273,7 @@ summary() {
     done
     section "EPSG scripts" epsg tail -1
     section "proj4js" deps tail -1
-    section "proj.db" projdb grep -E '^(EPSG v|PROJ_EPSG|Importing|proj\.db:)'
+    section "proj.db" projdb grep -E "^(EPSG v|PROJ_EPSG|Importing|proj\.db:|PROJ's validation|PROJ can't|build_db\.py)|rror"
     section "PROJ's placements" fixture grep -E '^(Fixture:|Placed differently:|Gone:|[0-9]+ codes listed)'
     section "Through proj4js, and PROJ reading the library's strings" report cat
     section "Against the known misses" misses cat
