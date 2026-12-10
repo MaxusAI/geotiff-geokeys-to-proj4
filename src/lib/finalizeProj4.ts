@@ -86,9 +86,27 @@ export function finalizeProj4(obj: Record<string, string | undefined>, geoKeys: 
     delete obj["+approx"];
   }
 
+  // Hotine Oblique Mercator (variant A or B) with an azimuth and a rectified grid angle of 90 degrees is the Swiss
+  // Oblique Mercator, and PROJ writes it so, the centre's longitude as +lon_0: omerc itself, PROJ's and proj4js's, is
+  // centimetres off somerc there. Without a grid angle, PROJ and proj4js take the azimuth's.
+  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/conversion.cpp#L3974-L4033
+  const isRightAngle = (value: string | undefined) => Math.abs(Number(value) - 90) < 1e-4;
+
+  if (proj === "omerc" && isRightAngle(obj["+alpha"]) && (obj["+gamma"] === undefined || isRightAngle(obj["+gamma"]))) {
+    obj["+proj"] = "somerc";
+
+    if (obj["+lonc"] !== undefined) {
+      obj["+lon_0"] = obj["+lonc"];
+    }
+
+    for (const key of ["+lonc", "+alpha", "+gamma", "+no_uoff"]) {
+      delete obj[key];
+    }
+  }
+
   // proj4js's Swiss Oblique Mercator takes the ellipsoid's shape from +rf alone and gives NaN without it, while the
   // library writes +a and +b: +rf is added from them. PROJ then takes +rf over +b; the two agree to 1e-10 m.
-  if (proj === "somerc" && obj["+rf"] === undefined && a !== undefined && b !== undefined && a !== b) {
+  if (obj["+proj"] === "somerc" && obj["+rf"] === undefined && a !== undefined && b !== undefined && a !== b) {
     obj["+rf"] = String(Number(a) / (Number(a) - Number(b)));
   }
 
