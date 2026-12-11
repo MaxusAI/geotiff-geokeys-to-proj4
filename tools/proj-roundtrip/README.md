@@ -20,7 +20,7 @@ EPSG PostgreSQL scripts ─┬─> PostgreSQL ─> npm run gen:lib ─> src/lib/
 | `fixture` | records where PROJ places two points of every CRS, and where it reads them back to WGS 84 (`build-fixture.ts`), with no grids and no network |
 | `report` | how far the library lands from PROJ through proj4js (`report.ts`), and how PROJ reads the library's strings (`proj-reads.ts`) |
 | `test` | compares the placements with `known-misses.json` (a new miss, a CRS that stops being supported, a known miss that got worse, better or fixed, and a listed one PROJ no longer places fail), then runs `npm test` |
-| `issues` | asks PROJ about each CRS that misses or isn't supported (which operation it uses at each point, reading from the CRS, and its method, where the point is on the CRS's own datum, and PROJ's own string for the CRS), writes why it misses and what a user can do (`known-issues.ts`, `out/KNOWN_ISSUES.md`), and fails when `KNOWN_ISSUES.md` differs |
+| `issues` | asks PROJ about each CRS that misses or isn't supported (which operation it uses at each point, reading from the CRS, and its method, where the point is on the CRS's own datum, and PROJ's own string for the CRS), writes why it misses and what a user can do (`known-issues.ts`, `out/KNOWN_ISSUES.md`), and fails when `KNOWN_ISSUES.md` differs; then writes the versions the run used (`tested-with.ts`) into `COMPATIBILITY.md`'s tested-with block and the README's badges, which have to match too |
 
 PROJ's `build_db.py` is the script PROJ's maintainers run for each EPSG release. On EPSG v13.108 it gives exactly the
 data PROJ committed for that version (PROJ commit 4f49290). So a new EPSG release can be checked before PROJ takes it
@@ -134,6 +134,12 @@ step says so, the summary shows PROJ's error, a GitHub Actions run shows a warni
 EPSG versions. CRSs added to EPSG after PROJ's version aren't measured, and one EPSG has changed since is measured
 against PROJ's older definition. `PROJ_EPSG=import` stops at the error instead. Once PROJ has taken the version in,
 setting `PROJ_DATA_REF` to that commit compares the same version again.
+
+On `master`, `src/sql/EPSG` holds the EPSG version PROJ's data has (`PROJ_DATA_REF`), so the round trip compares the
+library and PROJ on the same EPSG data and this doesn't happen there. A newer EPSG version waits on the `epsg-next`
+branch, where this fallback applies, until PROJ takes it in; then `PROJ_DATA_REF` moves to PROJ's commit that has it,
+and the version goes to `master`. `epsg-next` takes `master` in with a merge; its round trip then writes its own
+`KNOWN_ISSUES.md`, tested-with block and badges (`MISSES=write`), which say that it falls back.
 
 ## Without Docker
 
