@@ -15,14 +15,39 @@ export function finalizeProj4(obj: Record<string, string | undefined>, geoKeys: 
 
   // Some geokeys should be mapped to different Proj4 parameters than specified in PCSKeys
 
+  // Cylindrical Equal Area's latitude of true scale: EPSG and GDAL give it as the latitude of the 1st standard
+  // parallel (+lat_1). Without one, it is the equator, written out: proj4js has no default for it on a sphere.
   if (proj === "cea") {
-    obj["+lat_ts"] = obj["+lat_1"];
+    obj["+lat_ts"] = obj["+lat_1"] ?? obj["+lat_ts"] ?? "0";
     delete obj["+lat_1"];
   }
 
+  // Mercator's latitude of true scale: EPSG's Mercator (variant B) gives it as the latitude of the 1st standard
+  // parallel (+lat_1), user-defined geokeys as the latitude of natural origin (+lat_0), and a predefined string as
+  // +lat_ts
   if (proj === "merc") {
-    obj["+lat_ts"] = obj["+lat_0"];
+    const latTs = obj["+lat_1"] ?? obj["+lat_0"] ?? obj["+lat_ts"];
+    delete obj["+lat_1"];
     delete obj["+lat_0"];
+
+    if (latTs !== undefined) {
+      obj["+lat_ts"] = latTs;
+    }
+  }
+
+  // Laborde Oblique Mercator: PROJ and proj4js take the longitude of the projection's centre as +lon_0 (proj4js
+  // ignores +lonc there), and PROJ takes the azimuth as +azi (proj4js reads either). A +lon_0 already there, from a
+  // user-defined ProjCenterLongGeoKey, stays.
+  if (proj === "labrd") {
+    for (const [from, to] of [
+      ["+lonc", "+lon_0"],
+      ["+alpha", "+azi"],
+    ]) {
+      if (obj[from] !== undefined) {
+        obj[to] ??= obj[from];
+        delete obj[from];
+      }
+    }
   }
 
   // Lambert Conic Conformal (1SP) has one standard parallel, at the latitude of natural origin. PROJ needs it as

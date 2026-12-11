@@ -7,7 +7,7 @@ export const Methods: Record<string, string | undefined> = {
   "9805": "+proj=merc",
   "1044": "+proj=merc",
   "1026": "+proj=merc +ellps=sphere",
-  "9812": "+proj=omerc",
+  "9812": "+proj=omerc +no_uoff", // Hotine (variant A): false easting and northing at the natural origin
   "9818": "+proj=poly",
   "9815": "+proj=omerc",
   "9808": "+proj=tmerc +k_0=1",

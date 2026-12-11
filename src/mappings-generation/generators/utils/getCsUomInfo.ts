@@ -8,10 +8,10 @@ export function getCsUomInfo(uom: string) {
   const multipliers: Record<string, number> = {
     "ft": 0.3048,
     "ftus": 0.3048006096,
-    "ydind": 0.3047995,
+    "ydind": unitsGenerator.state["9084"]!.m, // Indian yard
     "ftcla": 0.3047972654,
-    "ydcl": 3.3047972654,
-    "chbnb": unitsGenerator.state["9042"]!.m,
+    "ydcl": unitsGenerator.state["9037"]!.m, // Clarke's yard
+    "chbnb": unitsGenerator.state["9062"]!.m, // British chain (Benoit 1895 B)
     "chse": 20.1167651215526,
     "chse(t)": 20.116756,
     "ftgc": 0.304799710181509,
