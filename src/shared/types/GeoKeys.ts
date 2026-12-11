@@ -51,6 +51,8 @@ export interface GeoKeys {
   ProjScaleAtCenterGeoKey?: number;
   ProjAzimuthAngleGeoKey?: number;
   ProjStraightVertPoleLongGeoKey?: number;
+  /** Not in GeoTIFF 1.1: libgeotiff's key (3096), which GDAL writes for Hotine Oblique Mercator */
+  ProjRectifiedGridAngleGeoKey?: number;
   VerticalGeoKey?: number;
   VerticalCSTypeGeoKey?: number;
   VerticalUnitsGeoKey?: number;

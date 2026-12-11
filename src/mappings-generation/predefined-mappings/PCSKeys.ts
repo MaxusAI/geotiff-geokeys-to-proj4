@@ -69,6 +69,18 @@ export const PCSKeys: PCSKeysMappings = [
       u: 3,
       p: "+k_0",
     },
+
+    // Oblique projections. The azimuth is in degrees, as GDAL writes it and libgeotiff reads it: GeoTIFF 1.1 gives it
+    // the unit of GeogAzimuthUnitsGeoKey, which neither writes nor reads. Without a rectified grid angle, PROJ and
+    // proj4js take it equal to the azimuth, where libgeotiff takes 90 degrees; GDAL always writes it.
+    ProjAzimuthAngleGeoKey: {
+      u: 3,
+      p: "+alpha",
+    },
+    ProjRectifiedGridAngleGeoKey: {
+      u: 1,
+      p: "+gamma",
+    },
   },
 
   // Natural origin keys

@@ -167,6 +167,110 @@ describe("User-defined geokeys", () => {
     },
   );
 
+  // GDAL writes a Hotine Oblique Mercator or Laborde CRS that has no EPSG code with its centre, azimuth and (for
+  // Hotine) rectified grid angle as keys. These are the keys of four EPSG CRSs, which EPSG gives in degrees, minutes
+  // and seconds, held to where PROJ puts those CRSs' points.
+  const points = (code: number) => cases.find(([c]) => c === code)!.slice(2) as Point[];
+  const michigan = {
+    GeographicTypeGeoKey: 4269,
+    ProjCoordTransGeoKey: 3,
+    ProjCenterLatGeoKey: 45 + 18 / 60 + 33 / 3600,
+    ProjCenterLongGeoKey: -86,
+    ProjAzimuthAngleGeoKey: 337.25556,
+    ProjRectifiedGridAngleGeoKey: 337.25556,
+    ProjScaleAtCenterGeoKey: 0.9996,
+    ProjFalseEastingGeoKey: 2546731.496,
+    ProjFalseNorthingGeoKey: -4354009.816,
+  };
+  const peninsula = {
+    GeographicTypeGeoKey: 4742,
+    ProjCoordTransGeoKey: 3,
+    ProjCenterLatGeoKey: 4,
+    ProjCenterLongGeoKey: 102 + 15 / 60,
+    ProjAzimuthAngleGeoKey: 323 + 1 / 60 + 32.86728 / 3600,
+    ProjRectifiedGridAngleGeoKey: 323 + 7 / 60 + 48.3685 / 3600,
+    ProjScaleAtCenterGeoKey: 0.99984,
+    ProjFalseEastingGeoKey: 804671,
+    ProjFalseNorthingGeoKey: 0,
+  };
+  const laborde = {
+    GeographicTypeGeoKey: 4297,
+    ProjCoordTransGeoKey: 4,
+    ProjCenterLatGeoKey: -18.9,
+    ProjCenterLongGeoKey: 46 + 26 / 60 + 14.025 / 3600,
+    ProjAzimuthAngleGeoKey: 18.9,
+    ProjScaleAtCenterGeoKey: 0.9995,
+    ProjFalseEastingGeoKey: 400000,
+    ProjFalseNorthingGeoKey: 800000,
+  };
+  const grads = (degrees: number) => (degrees * 10) / 9;
+
+  test.each([
+    ["Hotine Oblique Mercator (variant A), CT_ObliqueMercator, as EPSG:3078", michigan, points(3078)],
+    [
+      "Hotine Oblique Mercator (variant A) with a rectified grid angle other than its azimuth, as EPSG:3375",
+      peninsula,
+      [
+        [101.92, 4.47, 436306.08841, 494492.74517],
+        [99.97, 2.8, 219014.30011, 310530.36432],
+      ] as Point[],
+    ],
+    [
+      "the same in grads, but the azimuth, which GDAL writes in degrees",
+      {
+        ...peninsula,
+        GeogAngularUnitsGeoKey: 9105,
+        ProjCenterLatGeoKey: grads(peninsula.ProjCenterLatGeoKey),
+        ProjCenterLongGeoKey: grads(peninsula.ProjCenterLongGeoKey),
+        ProjRectifiedGridAngleGeoKey: grads(peninsula.ProjRectifiedGridAngleGeoKey),
+      },
+      [
+        [101.92, 4.47, 436306.08841, 494492.74517],
+        [99.97, 2.8, 219014.30011, 310530.36432],
+      ] as Point[],
+    ],
+    [
+      "Hotine Oblique Mercator (variant B), libgeotiff's code 9815, as EPSG:2056",
+      {
+        GeographicTypeGeoKey: 4150,
+        ProjCoordTransGeoKey: 9815,
+        ProjCenterLatGeoKey: 46 + 57 / 60 + 8.66 / 3600,
+        ProjCenterLongGeoKey: 7 + 26 / 60 + 22.5 / 3600,
+        ProjAzimuthAngleGeoKey: 90,
+        ProjRectifiedGridAngleGeoKey: 90,
+        ProjScaleAtCenterGeoKey: 1,
+        ProjFalseEastingGeoKey: 2600000,
+        ProjFalseNorthingGeoKey: 1200000,
+      },
+      [
+        [8.225, 46.81, 2660019.11186, 1184616.16784],
+        [7.0875, 46.31, 2572949.75197, 1128793.76491],
+      ] as Point[],
+    ],
+    ["Laborde Oblique Mercator, CT_ObliqueMercator_Laborde, as EPSG:8441", laborde, points(8441)],
+  ])("%s lands within 1 cm of PROJ", (_, geoKeys, pts) => {
+    expect(worst({ ...userDefined, ...geoKeys }, pts)).toBeLessThan(0.01);
+  });
+
+  // libgeotiff takes 90 degrees for a missing rectified grid angle. PROJ and proj4js take the azimuth, as EPSG:3078's
+  // is.
+  test("Hotine without a rectified grid angle takes the azimuth's", () => {
+    expect(worst({ ...userDefined, ...michigan, ProjRectifiedGridAngleGeoKey: undefined }, points(3078))).toBeLessThan(
+      0.01,
+    );
+  });
+
+  test("Laborde's azimuth is +azi, the only name PROJ reads", () => {
+    expect(toProj4({ ...userDefined, ...laborde }).proj4).toContain(" +azi=18.9 ");
+  });
+
+  test("Hotine keeps a user-defined ProjCenterLongGeoKey over its EPSG conversion's centre", () => {
+    const proj = toProj4({ ...userDefined, ProjectionGeoKey: 12150, ProjCenterLongGeoKey: -80 }).proj4;
+
+    expect(proj).toContain("+lonc=-80 ");
+    expect(proj).not.toContain("+lon_0");
+  });
+
   test("Laborde keeps a user-defined ProjCenterLongGeoKey over its EPSG conversion's centre", () => {
     const proj = toProj4({ ...userDefined, ProjectionGeoKey: 8440, ProjCenterLongGeoKey: 47 }).proj4;
 

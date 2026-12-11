@@ -8,7 +8,7 @@
 export const ProjCoordTransGeoKey: Record<string, string | undefined> = {
   "1": "+proj=tmerc", // CT_TransverseMercator
   // "2": "", // CT_TransvMercator_Modified_Alaska
-  "3": "+proj=omerc", // CT_ObliqueMercator
+  "3": "+proj=omerc +no_uoff", // CT_ObliqueMercator: Hotine Oblique Mercator (variant A), as GDAL reads it
   "4": "+proj=labrd", // CT_ObliqueMercator_Laborde (source: https://www.bluemarblegeo.com/knowledgebase/GeoCalcPBW/Content/ClassDef/Projection/Projections/Laborde.html)
   // "5": "", // CT_ObliqueMercator_Rosenmund
   "6": "+proj=omerc +ellps=sphere", // CT_ObliqueMercator_Spherical. Assumed to be oblique mercator but using spherical ellipsoid.
@@ -34,4 +34,5 @@ export const ProjCoordTransGeoKey: Record<string, string | undefined> = {
   "26": "+proj=nzmg", // CT_NewZealandMapGrid
   "27": "+proj=tmerc +k_0=1", // CT_TransvMercator_SouthOriented
   "28": "+proj=cea", // Can't find this one in GeoTIFF docs, but it's CEA: https://download.osgeo.org/geotiff/samples/gdal_eg/cea.txt
+  "9815": "+proj=omerc", // CT_HotineObliqueMercatorAzimuthCenter: libgeotiff's code, which GDAL writes for variant B
 };
