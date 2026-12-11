@@ -27,6 +27,9 @@ on:
         type: choice
         options: [keep, write]
         default: keep
+  # Weekly too, for proj4js's new releases and main branch (the proj4js job below)
+  schedule:
+    - cron: "17 4 * * 1"
   push:
     branches: [master]
     paths:
@@ -76,7 +79,7 @@ jobs:
         run: cat tools/proj-roundtrip/out/summary.md >>"$GITHUB_STEP_SUMMARY" || true
       - name: Results and regenerated files
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: proj-roundtrip
           path: |
@@ -89,3 +92,48 @@ jobs:
       - name: Stop PostgreSQL
         if: always()
         run: docker compose down --volumes
+
+  # The library with other proj4js versions, on the round trip's placements: npm's latest release and proj4js's main
+  # branch (the round trip above uses the version in package-lock.json, which the known misses are measured with). Only
+  # CRSs placed worse than the known misses fail (MISSES=regressions), and main is reported without failing the run.
+  # The known misses come with the round trip's artifact, so a manual run with misses=write compares with the ones it
+  # wrote.
+  proj4js:
+    needs: roundtrip
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    continue-on-error: ${{ matrix.proj4js == 'main' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        proj4js: [latest, main]
+    env:
+      OUT: ${{ github.workspace }}/tools/proj-roundtrip/out-proj4js
+      FIXTURE: ${{ github.workspace }}/tools/proj-roundtrip/out/fixture.json
+      MISSES: regressions
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: The round trip's placements and mappings
+        uses: actions/download-artifact@v8
+        with:
+          name: proj-roundtrip
+      - name: proj4js ${{ matrix.proj4js }}
+        run: |
+          test -f "$FIXTURE" || { echo "::error::The round trip left no fixture"; exit 1; }
+          case "${{ matrix.proj4js }}" in
+            main) export PROJ4JS_VERSION=github:proj4js/proj4js#main ;;
+            *) export PROJ4JS_VERSION="${{ matrix.proj4js }}" ;;
+          esac
+          bash tools/proj-roundtrip/roundtrip.sh deps test
+      # main doesn't fail the run, so its failures show as a warning on the run's page
+      - name: Warn about main
+        if: failure() && matrix.proj4js == 'main'
+        run: echo "::warning title=proj4js main::proj4js main fails the round trip's checks; see the proj4js (main) summary"
+      - name: Summary
+        if: always()
+        run: |
+          { echo "# proj4js ${{ matrix.proj4js }}"; sed -n '/^## proj4js/,$p' "$OUT/summary.md"; } >>"$GITHUB_STEP_SUMMARY" || true

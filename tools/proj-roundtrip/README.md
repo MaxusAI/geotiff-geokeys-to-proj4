@@ -76,8 +76,8 @@ Set them in the environment of the `docker compose` command.
 | `PROJ_EPSG` | `auto` | `import`: PROJ reads the same scripts, and the round trip stops if PROJ rejects them; `as-is`: PROJ's data as it is at `PROJ_DATA_REF`; `auto`: `import` when the scripts are newer than PROJ's data, otherwise `as-is`, and `as-is` too when PROJ rejects the import |
 | `PROJ_VERSION` | `9.9.0` | PROJ release, as tagged on `ghcr.io/osgeo/proj` |
 | `PROJ_DATA_REF` | `4f49290…` | PROJ commit, branch or tag whose `data/sql` and `build_db.py` are used; `master` for PROJ's latest |
-| `PROJ4JS_VERSION` | `package-lock.json`'s | proj4js version the tests and the report use, for example `latest` |
-| `MISSES` | `keep` | `write` rewrites `known-misses.json` after the first comparison, then compares again, and replaces `KNOWN_ISSUES.md` with the `issues` step's output |
+| `PROJ4JS_VERSION` | `package-lock.json`'s | proj4js version the tests and the report use, for example `latest`, or an npm spec such as `github:proj4js/proj4js#main` |
+| `MISSES` | `keep` | `write` rewrites `known-misses.json` after the first comparison, then compares again, and replaces `KNOWN_ISSUES.md` with the `issues` step's output; `regressions` fails only on new misses and known misses that got worse, and reports the rest, for a proj4js other than the one the known misses are measured with |
 | `NODE_VERSION` | `24` | Node image the image takes Node from; 24 as in the repository's workflows (see below) |
 
 `PROJ_VERSION` and `PROJ_DATA_REF` are build arguments, so the next run with `--build` rebuilds the image when they
@@ -92,6 +92,21 @@ The compressed mappings depend on the Node version that generates them: the enco
 Node's Unicode tables call unassigned, and each Node major version can know a newer Unicode (Node 20 has 16.0, Node 24
 has 17.0). Decoding doesn't depend on it, and the uncompressed mappings come out the same. When only the compressed
 files change, the summary says so; mappings generated with another Node then differ in encoding only.
+
+## Other proj4js and geotiff.js versions
+
+The known misses are measured with the proj4js in `package-lock.json`. To hold the library to the same placements with
+another proj4js, run only the `deps` and `test` steps on an earlier run's fixture. They need only Node:
+
+```bash
+MISSES=regressions PROJ4JS_VERSION=latest FIXTURE=tools/proj-roundtrip/out/fixture.json OUT=/tmp/proj4js-latest \
+  bash tools/proj-roundtrip/roundtrip.sh deps test
+```
+
+The workflow does that after each round trip, and weekly, with npm's latest proj4js and proj4js's main branch; main is
+reported without failing the run. The README's "Tested versions" has the older proj4js releases, measured this way.
+The geotiff.js workflow (`.github/workflows/geotiff-js.yml`) runs the geotiff.js test with geotiff.js 2.1.0 and npm's
+latest release.
 
 ## When PROJ can't take an EPSG version in
 
