@@ -1,5 +1,10 @@
 # geotiff-geokeys-to-proj4
 
+> **This is MaxusAI's working fork of [matafokka/geotiff-geokeys-to-proj4](https://github.com/matafokka/geotiff-geokeys-to-proj4).**
+> We use it to try our pull requests to that library together, checked against PROJ, before each one goes upstream on
+> its own, and we'll delete it once they're all there. To use the library, use the original repository, or install
+> `geotiff-geokeys-to-proj4` from npm, which is published from it.
+
 <!-- badges: written by tools/proj-roundtrip from its last run; don't edit them by hand -->
 
 [![PROJ round trip](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/proj-roundtrip.yml/badge.svg?branch=master)](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/proj-roundtrip.yml)
@@ -48,7 +53,7 @@ and [proj4js](https://github.com/proj4js/proj4js).
 
 1. Can be transpiled down to ES3 *(any browser from year 2000)*.
 
-1. Sizes at ≈286 KB (≈118 KB gzipped). Compare that to `gdal-js` weighing in at ≈10 MB and `gdal` weighingin  at ≈73 MB.
+1. Sizes at ≈296 KB (≈121 KB gzipped). Compare that to `gdal-js` weighing in at ≈10 MB and `gdal` weighingin  at ≈73 MB.
 
 ## Installation
 

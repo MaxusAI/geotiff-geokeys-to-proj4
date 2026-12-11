@@ -20,6 +20,7 @@ export function decompressCrs(crsCode: number | string, str: string) {
   }
 
   const offset = params.splice(refIndex, 1)[0][1];
-  const conversion = decompressProj4(ProjectionGeoKey[Number(crsCode) + Number(offset)]!);
+  const referenced = ProjectionGeoKey[Number(crsCode) + Number(offset)]!;
+  const conversion = decompressProj4(typeof referenced === "object" ? referenced.p : referenced);
   return keyValuesToProj4([...proj4ToKeyValues(conversion), ...params]);
 }
