@@ -18,15 +18,14 @@ carry PROJ's own asymmetry.
 
 | | CRSs |
 |---|---|
-| Within 1 cm of PROJ | 7,278 |
-| More than 1 cm off | 211 |
+| Within 1 cm of PROJ | 7,279 |
+| More than 1 cm off | 210 |
 | Not supported | 2 |
 
 ## Why, and what you can do
 
 | Cause | CRSs | Can the library fix it? | What you can do |
 |---|---|---|---|
-| [proj4js computes the string differently from PROJ](#proj4js-computes-the-string-differently-from-proj) | 1 | In proj4js, or in the library's string (see the last column) | Use PROJ for these CRSs; report them to proj4js |
 | [The string's projection differs from PROJ's](#the-strings-projection-differs-from-projs) | 1 | Yes, in the library's string | Use PROJ for these CRSs |
 | [PROJ uses a method `+towgs84` can't carry exactly](#proj-uses-a-method-towgs84-cant-carry-exactly) | 11 | Not exactly: no `+towgs84` reproduces it, though one fitted to a small area can come close | Use PROJ, or give your data's region a `+towgs84` fitted to it |
 | [PROJ uses a Molodensky-Badekas transformation the library doesn't convert](#proj-uses-a-molodensky-badekas-transformation-the-library-doesnt-convert) | 28 | Only if the EPSG terms of use allow converting it (see the text) | Give your data's region the converted `+towgs84`, or use PROJ |
@@ -46,16 +45,6 @@ round trip runs PROJ without grids on purpose, so its answers don't depend on wh
 
 Who this affects: software that reads GeoTIFFs through this library with proj4js, such as web maps. GDAL, QGIS and
 pyproj read the EPSG code with PROJ itself, so they are the reference here, not affected.
-
-## proj4js computes the string differently from PROJ
-
-PROJ, reading the library's string, lands within 1 cm of where it reads the point back from the EPSG code;
-proj4js, reading the same string, doesn't. The last column is how far proj4js puts the projection, without any
-datum shift, from PROJ's when it reads PROJ's own Proj4 string for the CRS instead.
-
-| EPSG | Name | Method | Off by | Projection, proj4js with PROJ's string |
-|---|---|---|---|---|
-| 23700 | HD72 / EOV | Hotine Oblique Mercator (variant B) | 6.5 cm | under 1 mm |
 
 ## The string's projection differs from PROJ's
 
