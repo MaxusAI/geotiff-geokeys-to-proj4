@@ -104,9 +104,9 @@ MISSES=regressions PROJ4JS_VERSION=latest FIXTURE=tools/proj-roundtrip/out/fixtu
 ```
 
 The workflow does that after each round trip, and weekly, with npm's latest proj4js and proj4js's main branch; main is
-reported without failing the run. The README's "Tested versions" has the older proj4js releases, measured this way.
-The geotiff.js workflow (`.github/workflows/geotiff-js.yml`) runs the geotiff.js test with geotiff.js 2.1.0 and npm's
-latest release.
+reported without failing the run. [COMPATIBILITY.md](../../COMPATIBILITY.md) has the older proj4js releases, measured
+this way. The geotiff.js workflow (`.github/workflows/geotiff-js.yml`) runs the geotiff.js test with geotiff.js 2.1.0
+and npm's latest release.
 
 ## When PROJ can't take an EPSG version in
 
