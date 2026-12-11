@@ -10,7 +10,9 @@ import { datumMeridians, datumsGenerator } from "@/mappings-generation/generator
 import { verticalCsGenerator } from "@/mappings-generation/generators/verticalCsGenerator";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
 import { conversionsGenerator, variantCConversions } from "@/mappings-generation/generators/conversionsGenerator";
+import proj4 from "proj4";
 import {
+  type ToCrs,
   boxOfCrs,
   chooseShift,
   primeMeridian,
@@ -221,7 +223,34 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
     const datumCode = row.datum ?? row.base_datum;
     const box = boxOfCrs(row.id);
     const from2D = row.type === "projected" || row.type === "geographic 2D";
-    const shift = datumCode !== null && box ? chooseShift(datumCode, box, from2D) : undefined;
+    // A projected CRS is read in its own coordinates: PROJ tests the point there, without any datum shift
+    let toCrs: ToCrs | undefined;
+
+    if (row.type === "projected") {
+      const geographic: Record<string, string | undefined> = { "+proj": "longlat" };
+
+      for (const key of ["+ellps", "+a", "+b", "+rf", "+R", "+datum"]) {
+        if (conversionKeys[key] !== undefined) {
+          geographic[key] = conversionKeys[key];
+        }
+      }
+
+      const projected = { ...conversionKeys };
+      delete projected["+towgs84"];
+      delete projected["+axis"];
+
+      try {
+        const converter = proj4(objToProj4(geographic), objToProj4(projected));
+        toCrs = (lon, lat) => {
+          const [x, y] = converter.forward([lon, lat]);
+          return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : undefined;
+        };
+      } catch {
+        toCrs = undefined;
+      }
+    }
+
+    const shift = datumCode !== null && box ? chooseShift(datumCode, box, from2D, toCrs) : undefined;
 
     if (shift?.towgs84) {
       conversionKeys["+towgs84"] = shift.towgs84;

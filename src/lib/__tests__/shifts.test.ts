@@ -5,7 +5,8 @@
 // the centre only, one CRS for each way PROJ passes over an offshore transformation, and one whose transformation
 // rotates longitude by another amount than its prime meridian. They are held to the starting point, not to where PROJ
 // reads it back as the round trip now is (tools/proj-roundtrip/README.md, "Which way it measures"); for these, the two
-// are less than 3.5 mm apart.
+// are less than 3.5 mm apart. The last centre, EPSG:3069, is where PROJ reads its point back, as PROJ chooses another
+// transformation reading from the CRS.
 
 import proj4 from "proj4";
 import { describe, expect, test } from "vitest";
@@ -121,6 +122,12 @@ const atCentre: [number, string, Point][] = [
     26759,
     "the Gulf of Mexico's offshore transformations don't replace the onshore one",
     [-82.235, 27.935, 424075.72319, 1308979.90981],
+  ],
+  [
+    3069,
+    "reading from the CRS, PROJ tests the centre in the CRS's own coordinates and takes NAD27 to WGS 84 (6) there",
+    // Where PROJ reads the point back, which is 1.4 m from where it started
+    [-89.5650000967, 44.8999872743, 534352.03233, 471716.99356],
   ],
 ];
 
