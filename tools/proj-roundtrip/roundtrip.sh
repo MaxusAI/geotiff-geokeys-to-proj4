@@ -14,7 +14,8 @@
 #             that got worse, better or fixed, and a listed one PROJ no longer places fail), and npm test; with
 #             MISSES=write, the known misses are then rewritten and compared again
 #   issues    why each CRS that misses does, asking PROJ about it (known-issues.ts), into OUT/KNOWN_ISSUES.md, which
-#             KNOWN_ISSUES.md has to match; MISSES=write replaces KNOWN_ISSUES.md with it
+#             KNOWN_ISSUES.md has to match; and the versions the run used (tested-with.ts), which COMPATIBILITY.md's
+#             tested-with block and the README's badges have to match; MISSES=write replaces all three
 #
 # It runs in the container of compose.yaml, or anywhere with the same tools: Node and npm, PROJ's command-line tools,
 # python3, sqlite3, cmake, unzip, and a PostgreSQL server it may create a schema in.
@@ -254,6 +255,7 @@ step_issues() {
     npx tsx "$here/proj-reads.ts" --json "$out/proj-reads.json" >/dev/null
   fi
 
+  local rc=0
   npx tsx "$here/known-issues.ts" "$out/placements.json" "$out/proj-reads.json" "$out/KNOWN_ISSUES.md"
 
   if [ "${MISSES:-keep}" = "write" ]; then
@@ -263,8 +265,15 @@ step_issues() {
     echo "KNOWN_ISSUES.md is up to date"
   else
     echo "KNOWN_ISSUES.md is out of date: the round trip fails; MISSES=write replaces it with $out/KNOWN_ISSUES.md"
-    return 1
+    rc=1
   fi
+
+  # The versions this run held the library to PROJ with: COMPATIBILITY.md's tested-with block and the README's badges
+  local write=()
+  [ "${MISSES:-keep}" != "write" ] || write=(--write)
+  npx tsx "$here/tested-with.ts" "$out/placements.json" "$out/tested-with.md" "$repo/COMPATIBILITY.md" \
+    "$repo/README.md" "${write[@]}" || rc=1
+  return "$rc"
 }
 
 # Writes a section of the summary: a step's output file, filtered by a command

@@ -7,11 +7,27 @@ PROJ with the tested versions.
 
 ## Tested versions
 
-| | Tested with | |
-|---|---|---|
-| proj4js | 2.23.0, npm's latest release, and proj4js's main branch (weekly) | Older versions put more CRSs more than 1 cm from PROJ ([below](#older-proj4js-versions)) |
-| geotiff.js | 2.1.0, 3.0.5, and npm's latest release (weekly) | Older versions aren't tested: their writer can't create two of the test's files |
-| EPSG dataset | v13.109, in the mappings | Your PROJ may have an older one ([below](#your-proj-may-have-an-older-epsg-dataset)) |
+The round trip writes this from its last run, and CI fails when it no longer matches:
+
+<!-- tested-with: written by tools/proj-roundtrip from its last run; don't edit it by hand -->
+
+| | Version |
+|---|---|
+| EPSG dataset, in the mappings | v13.108 |
+| PROJ, the reference | 9.9.0, reading EPSG v13.108 (PROJ's data at 4f49290), with no grid files |
+| proj4js | 2.23.0 |
+| geotiff.js | 3.0.5 |
+
+With these, 7,282 of the 7,491 current EPSG projected and 2D geographic CRSs PROJ
+places land within 1 cm of PROJ, read back as a GeoTIFF is read; [KNOWN_ISSUES.md](KNOWN_ISSUES.md) explains the
+other 209.
+
+<!-- /tested-with -->
+
+Beyond those, CI also runs the library with npm's latest proj4js and proj4js's main branch, and the geotiff.js test with
+geotiff.js 2.1.0 and npm's latest, weekly. Older proj4js versions put more CRSs more than 1 cm from PROJ
+([below](#older-proj4js-versions)); older geotiff.js versions aren't tested, as their writer can't create two of the
+test's files.
 
 ## Older proj4js versions
 
@@ -35,12 +51,15 @@ Orthographic and Laborde), and a seventh (Azimuthal Equidistant) before 2.16.
 
 ## Your PROJ may have an older EPSG dataset
 
-The mappings come from the EPSG dataset in `src/sql/EPSG`, v13.109 at the moment. PROJ, and so pyproj, GDAL and QGIS,
-carries its own copy of the dataset, which can be older: PROJ 9.9.0 ships v13.102, which lacks 1,478 current EPSG CRSs
-this library knows (EPSG:10878, for example), and PROJ 9.9.1's release candidate (10 December 2026) has v13.108. PROJ
-can't take v13.109 in yet: two current operations in it share a name, which PROJ's checks don't allow. Where your PROJ
-lacks a CRS, or has an older definition of it, the library and PROJ can disagree. [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
-names the versions the round trip compared.
+The mappings come from the EPSG version that PROJ's maintainers have taken into PROJ's data, v13.108 at the moment (on
+PROJ's development branch, and in PROJ 9.9.1's release candidate of 10 December 2026), so the round trip compares the
+library and PROJ on the same EPSG data. A newer EPSG version waits on the `epsg-next` branch until PROJ takes it in:
+v13.109 does, as two current operations in it share a name, which PROJ's checks don't allow. It changes none of the
+library's strings.
+
+PROJ, and so pyproj, GDAL and QGIS, carries its own copy of the dataset, and a released PROJ can be older: PROJ 9.9.0
+ships v13.102, which lacks 1,478 current EPSG CRSs this library knows (EPSG:10878, for example), and pyproj's wheels can
+be older still. Where your PROJ lacks a CRS, or has an older definition of it, the library and PROJ can disagree.
 
 To see which version your PROJ has, query its `proj.db`: `SELECT value FROM metadata WHERE key = 'EPSG.VERSION'`. With
 pyproj: `pyproj.database.get_database_metadata("EPSG.VERSION")`.
@@ -52,4 +71,5 @@ latest proj4js and proj4js's main branch, and the geotiff.js workflow runs the g
 npm's latest. A version that places CRSs worse than the known misses, or fails the geotiff.js test, fails its run;
 proj4js's main shows as a warning instead. [The round trip's
 README](tools/proj-roundtrip/README.md#other-proj4js-and-geotiffjs-versions) says how to run another version. The older
-proj4js results above were measured once, on master 107aa53 on 11 December 2026.
+proj4js results above were measured once, on master 107aa53 on 11 December 2026. The tested-with block above, and the
+README's badges, change only when the round trip passes with other versions.
