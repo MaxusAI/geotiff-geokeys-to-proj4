@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       proj_epsg:
-        description: "auto: import EPSG scripts newer than PROJ's data, else as-is; import; as-is: PROJ's own data"
+        description: "auto: import EPSG scripts newer than PROJ's data, else (or if PROJ rejects them) as-is; import; as-is: PROJ's own data"
         type: choice
         options: [auto, import, as-is]
         default: auto
@@ -83,7 +83,7 @@ jobs:
             tools/proj-roundtrip/out/*.md
             tools/proj-roundtrip/out/*.txt
             tools/proj-roundtrip/out/*.json
-            tools/proj-roundtrip/out/proj-db/build_db.log
+            tools/proj-roundtrip/out/proj-db/build_db*.log
             src/lib/mappings/
             tools/proj-roundtrip/known-misses.json
       - name: Stop PostgreSQL

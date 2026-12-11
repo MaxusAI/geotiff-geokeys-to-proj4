@@ -15,6 +15,8 @@ import { toProj4 } from "@/lib/toProj4";
 interface Fixture {
   proj: string;
   epsg: string;
+  /** The PROJ data the proj.db was built from: a PROJ commit, and the EPSG version imported into it, if any */
+  projDb?: string;
   rows: (string | number)[][];
 }
 
