@@ -47,7 +47,7 @@ services:
       PROJ4JS_VERSION: ${PROJ4JS_VERSION:-}
       MISSES: ${MISSES:-keep}
       # Set in GitHub Actions, where the round trip then also reports a fallback to PROJ's own data as a warning
-      GITHUB_ACTIONS: ${GITHUB_ACTIONS:-}
+      ROUNDTRIP_WARNINGS: ${GITHUB_ACTIONS:-}
     volumes:
       - ../..:/repo
       - ${EPSG_DIR:-./input}:/input:ro

@@ -88,6 +88,11 @@ EPSG records, and PROJ's validation then fails (v13.103 into the default `PROJ_D
 to PROJ's newer data instead, so CRS added to EPSG since show as not supported. To hold
 an older version to PROJ's data of its time, set `PROJ_DATA_REF` to a PROJ commit from then.
 
+The compressed mappings depend on the Node version that generates them: the encoder leaves out code points that
+Node's Unicode tables call unassigned, and each Node major version can know a newer Unicode (Node 20 has 16.0, Node 24
+has 17.0). Decoding doesn't depend on it, and the uncompressed mappings come out the same. When only the compressed
+files change, the summary says so; mappings generated with another Node then differ in encoding only.
+
 ## When PROJ can't take an EPSG version in
 
 PROJ checks the EPSG data it imports, and a new EPSG release can fail those checks until PROJ adapts to it. EPSG
@@ -101,11 +106,6 @@ step says so, the summary shows PROJ's error, a GitHub Actions run shows a warni
 EPSG versions. CRSs added to EPSG after PROJ's version aren't measured, and one EPSG has changed since is measured
 against PROJ's older definition. `PROJ_EPSG=import` stops at the error instead. Once PROJ has taken the version in,
 setting `PROJ_DATA_REF` to that commit compares the same version again.
-
-The compressed mappings depend on the Node version that generates them: the encoder leaves out code points that
-Node's Unicode tables call unassigned, and each Node major version can know a newer Unicode (Node 20 has 16.0, Node 24
-has 17.0). Decoding doesn't depend on it, and the uncompressed mappings come out the same. When only the compressed
-files change, the summary says so; mappings generated with another Node then differ in encoding only.
 
 ## Without Docker
 

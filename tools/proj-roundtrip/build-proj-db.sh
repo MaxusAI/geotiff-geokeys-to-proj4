@@ -13,6 +13,9 @@
 #
 # The output folder ends up holding proj.db only, with no grids, to be used as PROJ_DATA. build_db.log there has
 # build_db.py's output (it lists the EPSG operations PROJ doesn't import).
+#
+# Exit status: 3 when PROJ's validation rejects the imported data (PROJ hasn't adapted to that EPSG version yet), 1 for
+# any other failure. A failed build leaves no proj.db behind.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,6 +28,8 @@ fi
 
 src="$(cd "${1:?PROJ source folder}" && pwd)"
 out="$(mkdir -p "${2:?output folder}" && cd "$2" && pwd)"
+# An earlier build's database must not outlive a failed one
+rm -f "$out/proj.db"
 ref="$(cat "$src/REF" 2>/dev/null || echo unknown)"
 [[ "$ref" =~ ^[0-9a-f]{40}$ ]] && ref="${ref:0:7}"
 label="$ref"
@@ -65,7 +70,7 @@ if [ -n "$epsg" ]; then
   echo "Checking the imported data with PROJ's extra validation"
   if ! build ON "$work/validation.db"; then
     echo "PROJ's validation rejects EPSG v$version imported into PROJ's data at $ref (error above)" >&2
-    exit 1
+    exit 3
   fi
 fi
 

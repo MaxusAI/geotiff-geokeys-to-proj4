@@ -83,7 +83,7 @@ jobs:
             tools/proj-roundtrip/out/*.md
             tools/proj-roundtrip/out/*.txt
             tools/proj-roundtrip/out/*.json
-            tools/proj-roundtrip/out/proj-db/build_db.log
+            tools/proj-roundtrip/out/proj-db/build_db*.log
             src/lib/mappings/
             tools/proj-roundtrip/known-misses.json
       - name: Stop PostgreSQL

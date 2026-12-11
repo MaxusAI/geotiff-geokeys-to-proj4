@@ -29,6 +29,7 @@
 #   PROJ_BIN         folder of PROJ's projinfo, cs2cs and proj, when they aren't on PATH
 #   PROJ4JS_VERSION  proj4js version to test with, for example latest (default: the one in package-lock.json)
 #   MISSES           keep (default) or write
+#   ROUNDTRIP_WARNINGS  set (to anything) to also print a fallback to PROJ's own data as a GitHub Actions warning
 #   PGHOST, PGPORT, PGUSER, PGDATABASE, PGPASSWORD
 #                    the PostgreSQL server; the schema SCHEMA (default proj_roundtrip) is dropped and created again
 #   OUT              results folder (default: tools/proj-roundtrip/out)
@@ -95,7 +96,7 @@ step_generate() {
 }
 
 step_projdb() {
-  local src="${PROJ_SRC:?set PROJ_SRC}" mode="${PROJ_EPSG:-auto}" ours theirs auto=0 note
+  local src="${PROJ_SRC:?set PROJ_SRC}" mode="${PROJ_EPSG:-auto}" ours theirs auto=0 note rc=0
   ours="$("$here/epsg-version.sh" "$epsg_dir/PostgreSQL_Data_Script.sql" | cut -d' ' -f1)"
   theirs="$(sed -nE "s/.*'EPSG\.VERSION', *'v?([^']*)'.*/\1/p" "$src/data/sql/metadata.sql")"
   echo "EPSG v$ours in the library's scripts, v$theirs in PROJ's data at $(cat "$src/REF" 2>/dev/null || echo "$src")"
@@ -113,16 +114,19 @@ step_projdb() {
 
   case "$mode" in
     import)
-      if ! "$here/build-proj-db.sh" --import "$epsg_dir" "$src" "$out/proj-db"; then
-        [ "$auto" -eq 1 ] || return 1
-        # PROJ's checks can reject an EPSG release until PROJ adapts to it (v13.109: two current operations share a
-        # name), so the library is held to PROJ's own data instead, and KNOWN_ISSUES.md names both versions
-        note="PROJ can't take EPSG v$ours in (above), so the library is held to PROJ's own data, EPSG v$theirs:"
-        note+=" CRSs added to EPSG since aren't measured"
-        echo "$note"
-        [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=PROJ round trip::$note"
-        "$here/build-proj-db.sh" "$src" "$out/proj-db"
-      fi
+      "$here/build-proj-db.sh" --import "$epsg_dir" "$src" "$out/proj-db" || rc=$?
+      [ "$rc" -ne 0 ] || return 0
+      # Only PROJ's validation rejecting the data (status 3) falls back, and only in auto mode
+      [ "$rc" -eq 3 ] && [ "$auto" -eq 1 ] || return "$rc"
+      # PROJ's checks can reject an EPSG release until PROJ adapts to it (v13.109: two current operations share a
+      # name), so the library is held to PROJ's own data instead, and KNOWN_ISSUES.md names both versions. The
+      # rejected import's log is kept apart, so that build_db.log never describes a database that wasn't built.
+      mv -f "$out/proj-db/build_db.log" "$out/proj-db/build_db.rejected.log"
+      note="PROJ can't take EPSG v$ours in (above), so the library is held to PROJ's own data, EPSG v$theirs:"
+      note+=" CRSs added to EPSG since aren't measured"
+      echo "$note"
+      [ -z "${ROUNDTRIP_WARNINGS:-}" ] || echo "::warning title=PROJ round trip::$note"
+      "$here/build-proj-db.sh" "$src" "$out/proj-db"
       ;;
     as-is) "$here/build-proj-db.sh" "$src" "$out/proj-db" ;;
     *) echo "PROJ_EPSG must be auto, import or as-is" >&2 && return 1 ;;
