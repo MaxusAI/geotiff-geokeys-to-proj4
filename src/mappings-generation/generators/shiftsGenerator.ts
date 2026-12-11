@@ -27,7 +27,8 @@ import { toDeg } from "@/mappings-generation/generators/utils/toDeg";
 // 3. At the centre, the first candidate whose area contains it is taken, unless a later one is more accurate, or as
 //    accurate with a smaller area. An offshore one doesn't replace another: one whose area's description (not its
 //    shorter name) says "- offshore", as PROJ reads it. If none contains the centre, PROJ uses no shift there
-//    ("ballpark"), and neither does the string.
+//    ("ballpark"), and neither does the string. For a projected CRS the centre is tested where a GeoTIFF gives it, in
+//    the CRS's own coordinates, against each area's bounds there, as PROJ tests a point read from the CRS.
 //
 // Values are written as EPSG gives them, changed only as the EPSG Dataset Terms of Use permit (Table 1): units are
 // converted to metres, arc-seconds and parts per million, Coordinate Frame rotations have their signs reversed to
@@ -60,8 +61,11 @@ import { toDeg } from "@/mappings-generation/generators/utils/toDeg";
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L140-L160
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L119-L127
 // - The choice at a point (pj_get_suggested_operation; the generator leaves out its special cases for unknown area
-//   names, NAD83 HARN, GDA94 and GDA2020), and what counts as offshore, read from the area's description:
+//   names, NAD83 HARN, GDA94 and GDA2020), each area's bounds in the coordinates of the CRS a point is read from (21
+//   points along each edge), and what counts as offshore, read from the area's description:
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/trans.cpp#L47-L175
+//   https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L54-L101
+//   https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L129-L137
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/coord_operation.cpp#L88
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L4585-L4586
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/scripts/build_db.py#L138
@@ -661,6 +665,48 @@ export interface Choice {
   pm?: number;
 }
 
+/** Where a CRS puts a point given in degrees from Greenwich, or undefined where it can't */
+export type ToCrs = (lon: number, lat: number) => [number, number] | undefined;
+
+/**
+ * A box's bounds in a CRS's coordinates, as PROJ computes them to test a point given in that CRS: 21 points along each
+ * edge, a box across the antimeridian split in two, and the whole world unbounded.
+ * https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L54-L101
+ */
+function boundsIn(toCrs: ToCrs, box: Box) {
+  const parts =
+    box.e < box.w
+      ? [
+          { ...box, e: 180 },
+          { ...box, w: -180 },
+        ]
+      : [box];
+
+  return parts.map((b) => {
+    if (b.w === -180 && b.e === 180 && b.s === -90 && b.n === 90) {
+      return [-Infinity, -Infinity, Infinity, Infinity];
+    }
+
+    const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+
+    for (let j = 0; j <= 20; j++) {
+      const lon = b.w + (j * (b.e - b.w)) / 20;
+      const lat = b.s + (j * (b.n - b.s)) / 20;
+
+      for (const p of [toCrs(lon, b.s), toCrs(lon, b.n), toCrs(b.w, lat), toCrs(b.e, lat)]) {
+        if (p) {
+          bounds[0] = Math.min(bounds[0], p[0]);
+          bounds[1] = Math.min(bounds[1], p[1]);
+          bounds[2] = Math.max(bounds[2], p[0]);
+          bounds[3] = Math.max(bounds[3], p[1]);
+        }
+      }
+    }
+
+    return bounds;
+  });
+}
+
 /**
  * Chooses a datum's shift to WGS 84 for an area, as PROJ would at the area's centre.
  *
@@ -668,10 +714,12 @@ export interface Choice {
  * @param box Area of use of the CRS (or of the datum)
  * @param from2D Whether the CRS is projected or geographic 2D (or it's a datum): then geocentric and geographic 3D
  * transformations count only when no geographic 2D one overlaps the area, as PROJ looks for them only then
+ * @param toCrs For a projected CRS, where it puts a point: the centre is then tested in the CRS's own coordinates, as
+ * PROJ tests a point read from it
  * @returns The shift, with no "+towgs84" value if PROJ shifts nothing there; or `undefined` if the EPSG dataset has no
  * transformation for this datum
  */
-export function chooseShift(datum: number, box: Box, from2D = true): Choice | undefined {
+export function chooseShift(datum: number, box: Box, from2D = true, toCrs?: ToCrs): Choice | undefined {
   const overlapping = (shiftsOfDatum[datum] ?? [])
     .map((shift) => ({ shift, overlap: intersect(shift.box, box) }))
     .filter((c) => c.overlap)
@@ -735,8 +783,17 @@ export function chooseShift(datum: number, box: Box, from2D = true): Choice | un
   const [lon, lat] = centre(box);
   let best: (typeof candidates)[number] | undefined;
 
+  // Reading a GeoTIFF, PROJ tests the point in the CRS's own coordinates against each area's bounds there
+  const point = toCrs?.(lon, lat);
+  const isInside = (shiftBox: Box) =>
+    toCrs && point
+      ? boundsIn(toCrs, shiftBox).some(
+          ([x0, y0, x1, y1]) => point[0] >= x0 && point[0] <= x1 && point[1] >= y0 && point[1] <= y1,
+        )
+      : contains(shiftBox, lon, lat);
+
   for (const c of candidates) {
-    if (!contains(c.shift.box, lon, lat)) {
+    if (!isInside(c.shift.box)) {
       continue;
     }
 
