@@ -201,7 +201,7 @@ const fixtures: Fixture[] = [
     GTModelTypeGeoKey: 1,
     ProjectedCSTypeGeoKey: 2985,
     oldProj4:
-      "+proj=stere +lat_0=-90 +lon_0=140 +lat_ts=-67 +x_0=300000 +y_0=-2299363.487830601 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +no_defs",
+      "+proj=stere +lat_0=-90 +lon_0=140 +lat_ts=-67 +x_0=300000 +y_0=-2299363.487830595 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=365,194,166 +no_defs",
     extProj4:
       "+proj=stere +lat_0=-90 +lon_0=140 +lat_ts=-67 +x_0=300000 +y_0=-2299363.487830601 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +no_defs",
   },
