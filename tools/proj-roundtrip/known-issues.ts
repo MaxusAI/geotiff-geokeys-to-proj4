@@ -712,7 +712,8 @@ function operationName(op: string | undefined, kind: "g" | "p") {
     .join(" + ");
 }
 
-const cell = (s: string) => s.replace(/\|/g, "\\|");
+/** Text for a table cell: "|" would end the cell, and "[" or "]" starts a Markdown link (EPSG names such as "[OSNet v2009]") */
+const cell = (s: string) => s.replace(/[|[\]]/g, "\\$&");
 
 /**
  * The library's EPSG version against PROJ's, for the header: when PROJ can't take the library's version in yet, the

@@ -237,8 +237,8 @@ shift.
 | 9492 | SRGI2013 / UTM zone 52S | 24 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
 | 9493 | SRGI2013 / UTM zone 53S | 27 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
 | 9494 | SRGI2013 / UTM zone 54S | 30 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 10993 | Xrail84 | 40 m | ETRS89-GBR [OSNet v2009] to Xrail84 (1) (reversed) + ETRS89-GBR [OSNet v2009] to WGS 84 (1) | the same |
-| 10995 | Xrail84 / London Survey Grid TM | 40 m | ETRS89-GBR [OSNet v2009] to Xrail84 (1) (reversed) + ETRS89-GBR [OSNet v2009] to WGS 84 (1) | the same |
+| 10993 | Xrail84 | 40 m | ETRS89-GBR \[OSNet v2009\] to Xrail84 (1) (reversed) + ETRS89-GBR \[OSNet v2009\] to WGS 84 (1) | the same |
+| 10995 | Xrail84 / London Survey Grid TM | 40 m | ETRS89-GBR \[OSNet v2009\] to Xrail84 (1) (reversed) + ETRS89-GBR \[OSNet v2009\] to WGS 84 (1) | the same |
 
 ## The library's datum shift differs from PROJ's at the centre
 
