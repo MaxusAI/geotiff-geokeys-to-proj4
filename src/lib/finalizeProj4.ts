@@ -105,7 +105,11 @@ export function finalizeProj4(
   // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/conversion.cpp#L3974-L4033
   const isRightAngle = (value: string | undefined) => Math.abs(Number(value) - 90) < 1e-4;
 
-  if (proj === "omerc" && isRightAngle(projObj["+alpha"]) && (projObj["+gamma"] === undefined || isRightAngle(projObj["+gamma"]))) {
+  if (
+    proj === "omerc" &&
+    isRightAngle(projObj["+alpha"]) &&
+    (projObj["+gamma"] === undefined || isRightAngle(projObj["+gamma"]))
+  ) {
     projObj["+proj"] = "somerc";
 
     if (projObj["+lonc"] !== undefined) {

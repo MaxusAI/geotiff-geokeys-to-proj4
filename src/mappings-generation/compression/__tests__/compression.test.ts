@@ -75,7 +75,12 @@ function getFiles() {
   }
 
   const withP: WithProjMapping[] = [
-    { name: "CRS", compressed: CRS, uncompressed: UncompressedCRS, decompress: (key) => (str) => decompressCrs(key, str) },
+    {
+      name: "CRS",
+      compressed: CRS,
+      uncompressed: UncompressedCRS,
+      decompress: (key) => (str) => decompressCrs(key, str),
+    },
     { name: "ProjectionGeoKey", compressed: ProjectionGeoKey, uncompressed: UncompressedProjectionGeoKey },
   ];
 
