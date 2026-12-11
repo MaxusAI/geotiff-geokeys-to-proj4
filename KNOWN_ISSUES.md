@@ -18,8 +18,8 @@ carry PROJ's own asymmetry.
 
 | | CRSs |
 |---|---|
-| Within 1 cm of PROJ | 7,279 |
-| More than 1 cm off | 210 |
+| Within 1 cm of PROJ | 7,282 |
+| More than 1 cm off | 207 |
 | Not supported | 2 |
 
 ## Why, and what you can do
@@ -30,7 +30,6 @@ carry PROJ's own asymmetry.
 | [PROJ uses a method `+towgs84` can't carry exactly](#proj-uses-a-method-towgs84-cant-carry-exactly) | 11 | Not exactly: no `+towgs84` reproduces it, though one fitted to a small area can come close | Use PROJ, or give your data's region a `+towgs84` fitted to it |
 | [PROJ uses a Molodensky-Badekas transformation the library doesn't convert](#proj-uses-a-molodensky-badekas-transformation-the-library-doesnt-convert) | 28 | Only if the EPSG terms of use allow converting it (see the text) | Give your data's region the converted `+towgs84`, or use PROJ |
 | [PROJ runs a transformation with rotations backwards, which the library leaves out](#proj-runs-a-transformation-with-rotations-backwards-which-the-library-leaves-out) | 23 | Only if the EPSG terms of use allow reversing it (see the text) | Give your data's region its own `+towgs84`, or use PROJ |
-| [The library's datum shift differs from PROJ's at the centre](#the-librarys-datum-shift-differs-from-projs-at-the-centre) | 3 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
 | [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 82 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
 | [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 42 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
 | [The library applies no datum shift, PROJ does](#the-library-applies-no-datum-shift-proj-does) | 20 | Only by departing from PROJ's choice at the centre | Give your data's region its own `+towgs84`, or use PROJ |
@@ -150,18 +149,6 @@ shift.
 | 9494 | SRGI2013 / UTM zone 54S | 30 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
 | 10993 | Xrail84 | 40 m | ETRS89-GBR \[OSNet v2009\] to Xrail84 (1) (reversed) + ETRS89-GBR \[OSNet v2009\] to WGS 84 (1) | the same |
 | 10995 | Xrail84 / London Survey Grid TM | 40 m | ETRS89-GBR \[OSNet v2009\] to Xrail84 (1) (reversed) + ETRS89-GBR \[OSNet v2009\] to WGS 84 (1) | the same |
-
-## The library's datum shift differs from PROJ's at the centre
-
-At the centre of the CRS's area, where the library means to take PROJ's choice, its `+towgs84` (with its `+pm`)
-doesn't reproduce what PROJ does: it carries another transformation, a prime meridian that differs from PROJ's
-longitude rotation, or a shift where PROJ applies none.
-
-| EPSG | Name | Off by | PROJ at the centre | PROJ at the other point |
-|---|---|---|---|---|
-| 3069 | NAD27 / Wisconsin Transverse Mercator | 1.4 m | NAD27 to WGS 84 (6) | the same |
-| 5643 | ED50 / SPBA LCC | 1.6 m | ED50 to WGS 84 (17) | the same |
-| 32053 | NAD27 / Wisconsin Central | 1.4 m | NAD27 to WGS 84 (6) | the same |
 
 ## PROJ uses another transformation at the other point
 
