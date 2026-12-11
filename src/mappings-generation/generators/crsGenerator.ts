@@ -9,7 +9,7 @@ import { objToProj4, proj4ToObj } from "@/shared/utils/proj4";
 import { datumMeridians, datumsGenerator } from "@/mappings-generation/generators/datumsGenerator";
 import { verticalCsGenerator } from "@/mappings-generation/generators/verticalCsGenerator";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
-import { conversionsGenerator, variantCConversions } from "@/mappings-generation/generators/conversionsGenerator";
+import { conversionsGenerator } from "@/mappings-generation/generators/conversionsGenerator";
 import proj4 from "proj4";
 import {
   type ToCrs,
@@ -83,27 +83,6 @@ const TO_IGNORE_ORIENTATION: Record<string, true | undefined> = {
   4470: true,
   6500: true,
 };
-
-/**
- * Proj4's +y_0 for a Polar Stereographic (variant C) CRS. EPSG gives the northing at the false origin, which is on the
- * standard parallel; Proj4's is at the pole. The standard parallel is rhoF = a * mF from the pole, so +y_0 is the
- * northing minus rhoF for the south pole, plus rhoF for the north pole (EPSG's formulas for method 9830, from IOGP
- * Guidance Note 7-2). Undefined if the ellipsoid isn't known.
- */
-function variantCFalseNorthing(keys: Record<string, string | undefined>) {
-  const a = Number(keys["+a"]);
-  const b = Number(keys["+b"]);
-  const latF = (Number(keys["+lat_ts"]) * Math.PI) / 180;
-
-  if (!a || !b || !Number.isFinite(latF)) {
-    return;
-  }
-
-  const e2 = 1 - (b * b) / (a * a);
-  const rhoF = (a * Math.cos(latF)) / Math.sqrt(1 - e2 * Math.sin(latF) ** 2);
-  const northing = Number(keys["+y_0"] ?? 0);
-  return Number(keys["+lat_0"]) < 0 ? northing - rhoF : northing + rhoF;
-}
 
 const ORIENTATION_LETTERS: Record<string, true | undefined> = {};
 
@@ -181,8 +160,7 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
       return verticalCsGenerator.state[row.cs_id!] ?? verticalCsGenerator.state[row.base_crs_cs_code!];
     }
 
-    const variantC = variantCConversions[row.conversion!];
-    let conversion = conversionsGenerator.state[row.conversion!] ?? variantC;
+    let conversion = conversionsGenerator.state[row.conversion!];
 
     if (conversionsGenerator.state[row.conversion!]) {
       crsConversions[row.id] = row.conversion!;
@@ -207,16 +185,6 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
 
     for (const key in datumKeys) {
       conversionKeys[key] = datumKeys[key];
-    }
-
-    if (variantC) {
-      const y0 = variantCFalseNorthing(conversionKeys);
-
-      if (y0 === undefined) {
-        return;
-      }
-
-      conversionKeys["+y_0"] = String(y0);
     }
 
     // The datum's shift to WGS 84 that PROJ uses for this CRS's area, if any
