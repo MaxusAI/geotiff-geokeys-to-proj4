@@ -1,5 +1,16 @@
 # geotiff-geokeys-to-proj4
 
+<!-- badges: written by tools/proj-roundtrip from its last run; don't edit them by hand -->
+
+[![PROJ round trip](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/proj-roundtrip.yml/badge.svg?branch=master)](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/proj-roundtrip.yml)
+[![geotiff.js versions](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/geotiff-js.yml/badge.svg?branch=master)](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/geotiff-js.yml)
+[![EPSG v13.108](https://img.shields.io/badge/EPSG-v13.108-blue)](COMPATIBILITY.md#tested-versions)
+[![PROJ 9.9.0 (EPSG v13.108)](https://img.shields.io/badge/PROJ-9.9.0%20%28EPSG%20v13.108%29-blue)](COMPATIBILITY.md#tested-versions)
+[![proj4js 2.23.0](https://img.shields.io/badge/proj4js-2.23.0-blue)](COMPATIBILITY.md#tested-versions)
+[![geotiff.js 3.0.5](https://img.shields.io/badge/geotiff.js-3.0.5-blue)](COMPATIBILITY.md#tested-versions)
+
+<!-- /badges -->
+
 This library converts GeoTIFF's geokeys to Proj4 string for correct image processing.
 
 ## [Documentation](https://matafokka.github.io/geotiff-geokeys-to-proj4/)
@@ -47,9 +58,9 @@ Or just this library: `npm i geotiff-geokeys-to-proj4`.
 
 ### Tested versions
 
-proj4js 2.23.0 or newer and geotiff.js 2.1.0 or newer; the mappings come from EPSG v13.109. Older proj4js versions put
-more CRSs more than 1 cm from PROJ, and your PROJ may have an older EPSG dataset: [COMPATIBILITY.md](COMPATIBILITY.md)
-has the details.
+proj4js 2.23.0 or newer and geotiff.js 2.1.0 or newer; the mappings come from the EPSG version PROJ has taken in (the
+badges above). Older proj4js versions put more CRSs more than 1 cm from PROJ, and your PROJ may have an older EPSG
+dataset: [COMPATIBILITY.md](COMPATIBILITY.md) has the details.
 
 ## Example usage
 
@@ -260,8 +271,8 @@ those it doesn't support: why, whether the library could fix it, and what you ca
 
 ### Your PROJ may have an older EPSG dataset
 
-The mappings come from EPSG v13.109, while PROJ, and so pyproj, GDAL and QGIS, carries its own copy of the dataset,
-which can be older. Then the library and PROJ can disagree on a CRS.
+The mappings come from the EPSG version PROJ's maintainers have taken in, while PROJ, and so pyproj, GDAL and QGIS,
+carries its own copy of the dataset, which can be older. Then the library and PROJ can disagree on a CRS.
 [COMPATIBILITY.md](COMPATIBILITY.md#your-proj-may-have-an-older-epsg-dataset) says which PROJ has which version, and how
 to check yours.
 

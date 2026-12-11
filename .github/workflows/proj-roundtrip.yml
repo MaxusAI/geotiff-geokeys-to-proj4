@@ -31,7 +31,8 @@ on:
   schedule:
     - cron: "17 4 * * 1"
   push:
-    branches: [master]
+    # epsg-next holds EPSG versions PROJ hasn't taken in yet (COMPATIBILITY.md)
+    branches: [master, epsg-next]
     paths:
       - src/sql/EPSG/**
       - src/cli/**
@@ -42,6 +43,8 @@ on:
       - package-lock.json
       - tools/proj-roundtrip/**
       - KNOWN_ISSUES.md
+      - COMPATIBILITY.md
+      - README.md
       - .github/workflows/proj-roundtrip.yml
   pull_request:
     paths:
@@ -54,6 +57,8 @@ on:
       - package-lock.json
       - tools/proj-roundtrip/**
       - KNOWN_ISSUES.md
+      - COMPATIBILITY.md
+      - README.md
       - .github/workflows/proj-roundtrip.yml
 
 permissions:

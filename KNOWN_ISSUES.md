@@ -7,8 +7,7 @@ and QGIS), and which CRSs the library doesn't support. Measured for the 7,491 cu
 geographic CRSs PROJ can place, at two points of the bounding box of each one's largest area of use (its centre,
 and a quarter of the way from its south-west corner), against
 PROJ 9.9.0 with EPSG v13.108 (PROJ's data at 4f49290) and no grid files.
-The library's mappings come from EPSG v13.109, which PROJ's data doesn't have yet, so CRSs added to EPSG after
-v13.108 aren't measured (see [the round trip's README](tools/proj-roundtrip/README.md#when-proj-cant-take-an-epsg-version-in)).
+The library's mappings come from the same EPSG version.
 
 The library and PROJ are both read the way a GeoTIFF reader goes, from the CRS to WGS 84: the reference is where
 PROJ itself reads each point back, not where the round trip started it. The two directions don't meet exactly
