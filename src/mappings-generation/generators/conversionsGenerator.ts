@@ -1,4 +1,4 @@
-import { MethodParameters } from "@/mappings-generation/predefined-mappings/MethodParameters";
+import { MethodParameterOverrides, MethodParameters } from "@/mappings-generation/predefined-mappings/MethodParameters";
 import { Methods } from "@/mappings-generation/predefined-mappings/Methods";
 import { ARGS } from "@/cli/args";
 import { mappingGenerator } from "@/mappings-generation/generators/mappingGenerator";
@@ -76,7 +76,7 @@ export const conversionsGenerator = mappingGenerator<Row, string>({
     const params: Record<string, number | undefined> = {};
 
     for (const param of row.params) {
-      const paramDef = MethodParameters[param.f1];
+      const paramDef = MethodParameterOverrides[row.method]?.[param.f1] ?? MethodParameters[param.f1];
 
       if (!paramDef) {
         continue;

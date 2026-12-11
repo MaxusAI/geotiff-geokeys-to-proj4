@@ -18,9 +18,9 @@ carry PROJ's own asymmetry.
 
 | | CRSs |
 |---|---|
-| Within 1 cm of PROJ | 7,261 |
+| Within 1 cm of PROJ | 7,278 |
 | More than 1 cm off | 211 |
-| Not supported | 19 |
+| Not supported | 2 |
 
 ## Why, and what you can do
 
@@ -35,7 +35,7 @@ carry PROJ's own asymmetry.
 | [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 82 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
 | [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 42 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
 | [The library applies no datum shift, PROJ does](#the-library-applies-no-datum-shift-proj-does) | 20 | Only by departing from PROJ's choice at the centre | Give your data's region its own `+towgs84`, or use PROJ |
-| [Not supported by the library](#not-supported-by-the-library) | 19 | Yes, in the library's mappings, where proj4js has the projection | Use PROJ |
+| [Not supported by the library](#not-supported-by-the-library) | 2 | Yes, in the library's mappings, where proj4js has the projection | Use PROJ |
 
 The tables show the operations PROJ uses from the CRS to WGS 84, as a GeoTIFF reader goes, without the
 projection and the conversions between geographic and geocentric coordinates: "(reversed)" marks a step run
@@ -348,23 +348,6 @@ The library has no mapping for these CRSs' projection methods.
 
 | EPSG | Name | Method |
 |---|---|---|
-| 5224 | S-JTSK/05 (Ferro) / Modified Krovak | Krovak Modified |
-| 5225 | S-JTSK/05 (Ferro) / Modified Krovak East North | Krovak Modified (North Orientated) |
-| 5515 | S-JTSK/05 / Modified Krovak | Krovak Modified |
-| 5516 | S-JTSK/05 / Modified Krovak East North | Krovak Modified (North Orientated) |
-| 9549 | LTF2004(C) | Lambert Conic Conformal (1SP variant B) |
-| 10258 | GS reconstruction east-orientated | Lambert Conic Conformal (1SP variant B) |
-| 10262 | GSB reconstruction east-orientated | Lambert Conic Conformal (1SP variant B) |
-| 10266 | KK reconstruction east-orientated | Lambert Conic Conformal (1SP variant B) |
-| 10622 | NAD83(2011) / San Francisco SFO-B18 (ftUS) | Local Orthographic |
-| 11390 | OSGB36 / Heathrow Airport GIS Grid 2026 | Local Orthographic |
-| 27701 | WGS 84 / Equi7 Africa | Azimuthal Equidistant |
-| 27702 | WGS 84 / Equi7 Antarctica | Azimuthal Equidistant |
-| 27703 | WGS 84 / Equi7 Asia | Azimuthal Equidistant |
-| 27704 | WGS 84 / Equi7 Europe | Azimuthal Equidistant |
-| 27705 | WGS 84 / Equi7 North America | Azimuthal Equidistant |
-| 27706 | WGS 84 / Equi7 Oceania | Azimuthal Equidistant |
-| 27707 | WGS 84 / Equi7 South America | Azimuthal Equidistant |
 | 32600 | WGS 84 / UTM grid system (northern hemisphere) | Transverse Mercator Zoned Grid System |
 | 32700 | WGS 84 / UTM grid system (southern hemisphere) | Transverse Mercator Zoned Grid System |
 
