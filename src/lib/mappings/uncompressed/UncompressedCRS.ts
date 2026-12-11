@@ -1793,7 +1793,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "3819": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=595.48,121.69,515.35,4.115,-2.9383,0.853,-3.408",
   "3821": "+proj=longlat +ellps=GRS67 +a=6378160 +b=6356774.719195306 +pm=0",
   "3822": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "3823": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "3823": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "3824": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "3825": "+proj=tmerc +lat_0=0 +lon_0=119 +k_0=0.9999 +x_0=250000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "3826": "+proj=tmerc +lat_0=0 +lon_0=121 +k_0=0.9999 +x_0=250000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -1839,7 +1844,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "3885": "+proj=tmerc +lat_0=0 +lon_0=31 +k_0=1 +x_0=31500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "3886": 1,
   "3887": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "3888": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "3888": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "3889": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "3890": "+proj=tmerc +lat_0=0 +lon_0=39 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "3891": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -1904,7 +1914,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4014": "+proj=longlat +ellps=clrk80 +a=6378249.2 +b=6356514.996941779 +pm=0",
   "4015": "+proj=longlat +ellps=evrst30 +a=6377276.345 +b=6356075.413140239 +pm=0",
   "4016": "+proj=longlat +ellps=evrst30 +a=6377298.556 +b=6356097.550300896 +pm=0",
-  "4017": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4017": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4018": "+proj=longlat +ellps=evrst30 +a=6377304.063 +b=6356103.038993155 +pm=0",
   "4019": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "4020": "+proj=longlat +ellps=helmert +a=6378200 +b=6356818.169627891 +pm=0",
@@ -1926,7 +1941,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4037": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "4038": "+proj=tmerc +lat_0=0 +lon_0=33 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "4039": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4040": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4040": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4041": "+proj=longlat +a=6378135 +b=6356750.304921594 +pm=0",
   "4042": "+proj=longlat +a=6377299.36559538 +b=6356098.359005156 +pm=0",
   "4043": "+proj=longlat +ellps=WGS72 +a=6378135 +b=6356750.520016094 +pm=0",
@@ -1952,10 +1972,20 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4063": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4071": "+proj=tmerc +lat_0=0 +lon_0=-45 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-144.35,242.88,-33.2",
   "4073": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4074": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4074": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4075": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4079": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4080": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4080": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4081": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4082": "+proj=tmerc +lat_0=0 +lon_0=-21 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4083": "+proj=tmerc +lat_0=0 +lon_0=-15 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -2168,7 +2198,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4342": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4344": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4346": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4347": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4347": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4348": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4350": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "4352": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -2246,20 +2281,45 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4462": "+proj=lcc +lat_0=-27 +lon_0=132 +lat_1=-18 +lat_2=-36 +x_0=0 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "4463": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4465": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4466": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4466": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4467": "+proj=tmerc +lat_0=0 +lon_0=-57 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4468": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4469": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4469": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4470": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4471": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4472": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-381.788,-57.501,-256.673",
+  "4472": {
+    "p": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-381.788,-57.501,-256.673",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4473": "+proj=geocent +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-381.788,-57.501,-256.673",
   "4474": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-382,-59,-262",
   "4475": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-381.788,-57.501,-256.673",
   "4479": "+proj=geocent +a=6378137 +b=6356752.314140356 +pm=0",
-  "4480": "+proj=longlat +a=6378137 +b=6356752.314140356 +pm=0",
+  "4480": {
+    "p": "+proj=longlat +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4481": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4482": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4482": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4483": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4484": "+proj=tmerc +lat_0=0 +lon_0=-117 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4485": "+proj=tmerc +lat_0=0 +lon_0=-111 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -2334,7 +2394,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4554": "+proj=tmerc +lat_0=0 +lon_0=135 +k_0=1 +x_0=500000 +y_0=0 +a=6378137 +b=6356752.314140356 +pm=0",
   "4555": "+proj=longlat +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0",
   "4556": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4557": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4557": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4558": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4559": "+proj=tmerc +lat_0=0 +lon_0=-63 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4568": "+proj=tmerc +lat_0=0 +lon_0=75 +k_0=1 +x_0=13500000 +y_0=0 +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0",
@@ -2632,24 +2697,69 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4879": "+proj=tmerc +lat_0=0 +lon_0=29.5 +k_0=1 +x_0=100000 +y_0=1000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4880": "+proj=tmerc +lat_0=0 +lon_0=30.5 +k_0=1 +x_0=100000 +y_0=1000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "4882": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4883": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4883": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4884": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4885": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4885": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4886": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "4887": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "4887": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4888": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4889": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4889": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4890": "+proj=geocent +ellps=NWL9D +a=6378145 +b=6356759.769488684 +pm=0",
-  "4891": "+proj=longlat +ellps=NWL9D +a=6378145 +b=6356759.769488684 +pm=0",
+  "4891": {
+    "p": "+proj=longlat +ellps=NWL9D +a=6378145 +b=6356759.769488684 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4892": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4893": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4893": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4894": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "4895": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "4895": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4896": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "4897": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "4898": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "4898": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4899": "+proj=geocent +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-208.4058,-109.8777,-2.5764",
-  "4900": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-208.4058,-109.8777,-2.5764",
+  "4900": {
+    "p": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-208.4058,-109.8777,-2.5764",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4901": {
     "p": "+proj=longlat +ellps=plessis +a=6376523 +b=6355862.933255573 +pm=2.337208333333",
     "x": 0.8999999999999991,
@@ -2663,9 +2773,19 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4903": "+proj=longlat +a=6378298.3 +b=6356657.142669562 +pm=-3.687375",
   "4904": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=-9.131906111111 +towgs84=631.392,-66.551,481.442,1.09,-4.445,-4.487,-4.43",
   "4906": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4907": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4907": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4908": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4909": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4909": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4910": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "4911": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "4912": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -2677,87 +2797,292 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "4918": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "4919": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "4920": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4921": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4921": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4922": "+proj=geocent +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0 +towgs84=0,0,1.5,0,0,0.076,0",
-  "4923": "+proj=longlat +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0 +towgs84=0,0,1.5,0,0,0.076,0",
+  "4923": {
+    "p": "+proj=longlat +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0 +towgs84=0,0,1.5,0,0,0.076,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4924": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4925": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4925": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4926": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4927": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4927": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4928": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "4929": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "4929": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4930": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4931": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4931": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4932": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4933": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4933": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4934": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4935": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4935": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4936": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4937": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4937": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4938": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4939": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4939": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4940": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "4941": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "4941": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4942": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4943": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4943": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4944": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4945": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4945": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4946": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4947": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4947": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4948": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4949": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4949": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4950": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4951": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4951": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4952": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "4953": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "4953": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4954": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-0.991,1.9072,0.5129,0.0257899075195,0.00965009896027,0.0116599432323,0",
-  "4955": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-0.991,1.9072,0.5129,0.0257899075195,0.00965009896027,0.0116599432323,0",
+  "4955": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-0.991,1.9072,0.5129,0.0257899075195,0.00965009896027,0.0116599432323,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4956": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4957": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4957": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4958": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4959": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4959": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4960": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4961": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4961": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4962": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4963": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4963": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4964": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4965": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4965": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4966": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4967": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4967": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4968": "+proj=geocent +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
-  "4969": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
+  "4969": {
+    "p": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4970": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4971": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4971": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4972": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "4973": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "4973": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4974": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4975": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4975": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4976": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4977": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4977": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4978": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "4979": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "4979": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4980": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "4981": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "4981": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4982": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4983": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4983": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4984": "+proj=geocent +ellps=WGS72 +a=6378135 +b=6356750.520016094 +pm=0 +towgs84=0,0,4.5,0,0,0.554,0.219",
-  "4985": "+proj=longlat +ellps=WGS72 +a=6378135 +b=6356750.520016094 +pm=0 +towgs84=0,0,4.5,0,0,0.554,0.219",
+  "4985": {
+    "p": "+proj=longlat +ellps=WGS72 +a=6378135 +b=6356750.520016094 +pm=0 +towgs84=0,0,4.5,0,0,0.554,0.219",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4986": "+proj=geocent +ellps=WGS72 +a=6378135 +b=6356750.520016094 +pm=0 +towgs84=0,0,1.9,0,0,0.814,-0.38",
-  "4987": "+proj=longlat +ellps=WGS72 +a=6378135 +b=6356750.520016094 +pm=0 +towgs84=0,0,1.9,0,0,0.814,-0.38",
+  "4987": {
+    "p": "+proj=longlat +ellps=WGS72 +a=6378135 +b=6356750.520016094 +pm=0 +towgs84=0,0,1.9,0,0,0.814,-0.38",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4988": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4989": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4989": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4990": "+proj=geocent +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=43.933,-129.593,-39.331",
-  "4991": "+proj=longlat +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=43.933,-129.593,-39.331",
+  "4991": {
+    "p": "+proj=longlat +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=43.933,-129.593,-39.331",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4992": "+proj=geocent +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=44.585,-131.212,-39.544",
-  "4993": "+proj=longlat +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=44.585,-131.212,-39.544",
+  "4993": {
+    "p": "+proj=longlat +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=44.585,-131.212,-39.544",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4994": "+proj=geocent +ellps=clrk66 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=-127.62,-67.24,-47.04,-3.068,4.903,1.578,-1.06",
-  "4995": "+proj=longlat +ellps=clrk66 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=-127.62,-67.24,-47.04,-3.068,4.903,1.578,-1.06",
+  "4995": {
+    "p": "+proj=longlat +ellps=clrk66 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=-127.62,-67.24,-47.04,-3.068,4.903,1.578,-1.06",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4996": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "4997": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "4997": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "4998": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0.072,-0.507,-0.245,0.0183,-0.0003,0.007,-0.0093",
-  "4999": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0.072,-0.507,-0.245,0.0183,-0.0003,0.007,-0.0093",
+  "4999": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0.072,-0.507,-0.245,0.0183,-0.0003,0.007,-0.0093",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5011": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5012": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5012": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5013": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5014": "+proj=tmerc +lat_0=0 +lon_0=-33 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5015": "+proj=tmerc +lat_0=0 +lon_0=-27 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -2832,11 +3157,21 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5237": 1,
   "5243": "+proj=lcc +lat_0=51 +lon_0=10.5 +lat_1=48.666666666667 +lat_2=53.666666666667 +x_0=0 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5244": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5245": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5245": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5246": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5247": "+proj=omerc +no_uoff +lat_0=4 +lonc=115 +alpha=53.31580995 +gamma=53.130102361111 +k_0=0.99984 +x_0=0 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5250": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5251": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5251": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5252": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5253": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=1 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5254": "+proj=tmerc +lat_0=0 +lon_0=30 +k_0=1 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -2846,7 +3181,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5258": "+proj=tmerc +lat_0=0 +lon_0=42 +k_0=1 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5259": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=1 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5262": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5263": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5263": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5264": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5266": "+proj=tmerc +lat_0=0 +lon_0=90 +k_0=1 +x_0=250000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5269": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=1 +x_0=9500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -2882,7 +3222,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5320": "+proj=lcc +lat_0=0 +lon_0=-84 +lat_1=44.5 +lat_2=54.5 +x_0=1000000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5321": "+proj=lcc +lat_0=0 +lon_0=-84 +lat_1=44.5 +lat_2=54.5 +x_0=1000000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-0.991,1.9072,0.5129,0.0257899075195,0.00965009896027,0.0116599432323,0",
   "5322": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5323": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5323": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5324": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5325": "+proj=lcc +lat_0=65 +lon_0=-19 +lat_1=64.25 +lat_2=65.75 +x_0=1700000 +y_0=300000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5329": "+proj=merc +lat_0=0 +lon_0=3.192280555556 +k_0=0.997 +x_0=3900000 +y_0=900000 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=106.807719444444 +towgs84=-403,684,41",
@@ -2893,7 +3238,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5337": "+proj=tmerc +lat_0=0 +lon_0=-33 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-156.8,298.41,-147.41",
   "5340": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
   "5341": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
-  "5342": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
+  "5342": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5343": "+proj=tmerc +lat_0=-90 +lon_0=-72 +k_0=1 +x_0=1500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
   "5344": "+proj=tmerc +lat_0=-90 +lon_0=-69 +k_0=1 +x_0=2500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
   "5345": "+proj=tmerc +lat_0=-90 +lon_0=-66 +k_0=1 +x_0=3500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
@@ -2902,28 +3252,58 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5348": "+proj=tmerc +lat_0=-90 +lon_0=-57 +k_0=1 +x_0=6500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
   "5349": "+proj=tmerc +lat_0=-90 +lon_0=-54 +k_0=1 +x_0=7500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
   "5352": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5353": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5353": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5354": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5355": "+proj=tmerc +lat_0=0 +lon_0=-63 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5356": "+proj=tmerc +lat_0=0 +lon_0=-69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5357": "+proj=tmerc +lat_0=0 +lon_0=-57 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5358": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "5359": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "5359": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5360": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "5361": "+proj=tmerc +lat_0=0 +lon_0=-69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "5362": "+proj=tmerc +lat_0=0 +lon_0=-75 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "5363": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.16959,0.35312,0.51846,0.03385,-0.16325,0.03446,0.03693",
-  "5364": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.16959,0.35312,0.51846,0.03385,-0.16325,0.03446,0.03693",
+  "5364": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.16959,0.35312,0.51846,0.03385,-0.16325,0.03446,0.03693",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5365": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.16959,0.35312,0.51846,0.03385,-0.16325,0.03446,0.03693",
   "5367": "+proj=tmerc +lat_0=0 +lon_0=-84 +k_0=0.9999 +x_0=500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.16959,0.35312,0.51846,0.03385,-0.16325,0.03446,0.03693",
   "5368": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5369": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5370": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5370": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5371": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5372": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5372": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5373": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5379": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "5380": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "5380": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5381": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
   "5382": "+proj=tmerc +lat_0=0 +lon_0=-57 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
   "5383": "+proj=tmerc +lat_0=0 +lon_0=-51 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
@@ -2931,7 +3311,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5388": "+proj=tmerc +lat_0=0 +lon_0=-81 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5389": "+proj=tmerc +lat_0=0 +lon_0=-69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5391": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5392": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5392": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5393": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5396": "+proj=tmerc +lat_0=0 +lon_0=-27 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5451": "+proj=longlat +ellps=clrk66 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=205,96,-98",
@@ -2953,7 +3338,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5481": "+proj=lcc +lat_0=-71.5 +lon_0=166 +lat_1=-70.666666666667 +lat_2=-72.333333333333 +x_0=3000000 +y_0=1000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5482": "+proj=stere +lat_0=-90 +lon_0=180 +k_0=0.994 +x_0=5000000 +y_0=1000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5487": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5488": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5488": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5489": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5490": "+proj=tmerc +lat_0=0 +lon_0=-63 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5498": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -2978,7 +3368,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5538": "+proj=tmerc +lat_0=0 +lon_0=-45 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "5539": "+proj=tmerc +lat_0=0 +lon_0=-39 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "5544": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5545": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5545": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5546": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5550": "+proj=tmerc +lat_0=0 +lon_0=141 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5551": "+proj=tmerc +lat_0=0 +lon_0=147 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -2988,7 +3383,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5556": "+proj=tmerc +lat_0=0 +lon_0=15 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5558": "+proj=geocent +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=24,-121,-76",
   "5559": "+proj=lcc +lat_0=16.816666666667 +lon_0=-90.333333333333 +k_0=0.99992226 +x_0=500000 +y_0=292209.579 +ellps=clrk66 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=205,96,-98",
-  "5560": "+proj=longlat +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=24,-121,-76",
+  "5560": {
+    "p": "+proj=longlat +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=24,-121,-76",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5561": "+proj=longlat +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=24,-121,-76",
   "5562": "+proj=tmerc +lat_0=0 +lon_0=21 +k_0=1 +x_0=4500000 +y_0=0 +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=24,-121,-76",
   "5563": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=1 +x_0=5500000 +y_0=0 +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=24,-121,-76",
@@ -3015,7 +3415,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5588": "+proj=sterea +lat_0=46.5 +lon_0=-66.5 +k_0=0.999912 +x_0=304800 +y_0=304800 +ellps=clrk66 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=-22,160,190 +to_meter=0.3048",
   "5589": "+proj=tmerc +lat_0=17.061241944444 +lon_0=-88.6318575 +k_0=1 +x_0=66220.02833082761 +y_0=135779.5099885299 +a=6378293.645208759 +b=6356617.987679838 +pm=0 +to_meter=0.3047972654",
   "5591": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5592": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5592": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5593": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5596": "+proj=tmerc +lat_0=0 +lon_0=11.333333333333 +k_0=1 +x_0=1000000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5597": 1,
@@ -3197,7 +3602,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5825": "+proj=tmerc +lat_0=-35.317736277778 +lon_0=149.009294830556 +k_0=1.000086 +x_0=200000 +y_0=600000 +ellps=aust_SA +a=6378160 +b=6356774.719195306 +pm=0 +towgs84=-129.193,-41.212,130.73,0.246,0.374,0.329,-2.955",
   "5828": "+proj=geocent +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=584.9636,107.7175,413.8067,1.1155,0.2824,-3.1384,7.9922",
   "5829": 1,
-  "5830": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=584.9636,107.7175,413.8067,1.1155,0.2824,-3.1384,7.9922",
+  "5830": {
+    "p": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=584.9636,107.7175,413.8067,1.1155,0.2824,-3.1384,7.9922",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5831": -1,
   "5832": "+proj=tmerc +lat_0=0 +lon_0=6 +k_0=1 +x_0=2500000 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=584.9636,107.7175,413.8067,1.1155,0.2824,-3.1384,7.9922",
   "5833": "+proj=tmerc +lat_0=0 +lon_0=9 +k_0=1 +x_0=3500000 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=584.9636,107.7175,413.8067,1.1155,0.2824,-3.1384,7.9922",
@@ -3243,7 +3653,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "5879": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-381.788,-57.501,-256.673",
   "5880": "+proj=poly +lat_0=0 +lon_0=-54 +x_0=5000000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5884": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "5885": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "5885": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "5886": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5887": "+proj=tmerc +lat_0=0 +lon_0=-177 +k_0=0.9996 +x_0=1500000 +y_0=5000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "5890": "+proj=stere +lat_ts=70 +lon_0=90 +x_0=0 +y_0=0 +lat_0=90 +a=6378273 +b=6356889.449 +pm=0",
@@ -3387,7 +3802,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "6131": 0.3048,
   "6132": 0.3048,
   "6133": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "6134": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "6134": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6135": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6141": "+proj=lcc +lat_0=19.333333333333 +lon_0=80.566666666667 +lat_1=19.333333333333 +lat_2=19.7 +x_0=899160 +y_0=579120 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048",
   "6144": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -3475,18 +3895,38 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "6275": "+proj=col_urban +lat_0=5.353927222222 +lon_0=-72.420040277778 +x_0=851184.177 +y_0=1083954.137 +h_0=300 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6307": "+proj=lcc +lat_0=17.833333333333 +lon_0=-66.433333333333 +lat_1=18.433333333333 +lat_2=18.033333333333 +x_0=200000 +y_0=200000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6309": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=8.846,-4.394,-1.122,-0.00237,-0.146528,0.130428,0.783926",
-  "6310": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=8.846,-4.394,-1.122,-0.00237,-0.146528,0.130428,0.783926",
+  "6310": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=8.846,-4.394,-1.122,-0.00237,-0.146528,0.130428,0.783926",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6311": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=8.846,-4.394,-1.122,-0.00237,-0.146528,0.130428,0.783926",
   "6312": "+proj=tmerc +lat_0=0 +lon_0=33 +k_0=0.99995 +x_0=200000 +y_0=-3500000 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=8.846,-4.394,-1.122,-0.00237,-0.146528,0.130428,0.783926",
   "6316": "+proj=tmerc +lat_0=0 +lon_0=21 +k_0=0.9999 +x_0=7500000 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=577.84843,165.45019,390.43652,4.93131,-0.96052,-13.05072,7.86546",
   "6317": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6318": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "6319": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "6319": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6320": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "6321": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "6321": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6322": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6323": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "6324": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "6324": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6325": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6328": "+proj=tmerc +lat_0=0 +lon_0=171 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6329": "+proj=tmerc +lat_0=0 +lon_0=177 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -3523,7 +3963,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "6360": 0.3048006096,
   "6362": "+proj=lcc +lat_0=12 +lon_0=-102 +lat_1=17.5 +lat_2=29.5 +x_0=2500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6363": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "6364": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "6364": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6365": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6366": "+proj=tmerc +lat_0=0 +lon_0=-117 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6367": "+proj=tmerc +lat_0=0 +lon_0=-111 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -3812,7 +4257,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "6664": "+proj=tmerc +lat_0=0 +lon_0=-57 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-0.991,1.9072,0.5129,0.0257899075195,0.00965009896027,0.0116599432323,0",
   "6665": "+proj=tmerc +lat_0=0 +lon_0=-51 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-0.991,1.9072,0.5129,0.0257899075195,0.00965009896027,0.0116599432323,0",
   "6666": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "6667": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "6667": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6668": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6669": "+proj=tmerc +lat_0=33 +lon_0=129.5 +k_0=0.9999 +x_0=0 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6670": "+proj=tmerc +lat_0=33 +lon_0=131 +k_0=0.9999 +x_0=0 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -3846,7 +4296,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "6700": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=-146.414,507.337,680.507",
   "6703": "+proj=tmerc +lat_0=0 +lon_0=-60 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "6704": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "6705": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "6705": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6706": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6707": "+proj=tmerc +lat_0=0 +lon_0=9 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6708": "+proj=tmerc +lat_0=0 +lon_0=15 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -3863,7 +4318,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "6737": "+proj=tmerc +lat_0=0 +lon_0=99 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6738": "+proj=tmerc +lat_0=0 +lon_0=171 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6781": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "6782": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "6782": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6783": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6784": "+proj=tmerc +lat_0=44.5 +lon_0=-117.833333333333 +k_0=1.00016 +x_0=40000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6785": "+proj=tmerc +lat_0=44.5 +lon_0=-117.833333333333 +k_0=1.00016 +x_0=39999.99999984 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +to_meter=0.3048",
@@ -3982,17 +4442,37 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "6962": "+proj=lcc +lat_0=41 +lon_0=20 +lat_1=39 +lat_2=43 +x_0=0 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "6966": "+proj=lcc +k_0=1.0000382 +lat_0=44.783333333333 +lon_0=-87 +lat_1=45.483333333333 +lat_2=47.083333333333 +x_0=609601.2192024385 +y_0=0 +ellps=clrk66 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=-8,160,176 +to_meter=0.3048006096",
   "6978": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "6979": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "6979": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6980": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6981": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "6982": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "6982": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6983": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6984": "+proj=tmerc +lat_0=31.734393611111 +lon_0=35.204516944444 +k_0=1.0000067 +x_0=219529.584 +y_0=626907.39 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6985": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "6986": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "6986": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6987": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6988": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "6989": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "6989": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "6990": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6991": "+proj=tmerc +lat_0=31.734393611111 +lon_0=35.204516944444 +k_0=1.0000067 +x_0=219529.584 +y_0=626907.39 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "6996": "+proj=tmerc +lat_0=37.75 +lon_0=-122.45 +k_0=0.000001000007 +x_0=48000 +y_0=24000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4000,15 +4480,40 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7005": "+proj=tmerc +lat_0=0 +lon_0=39 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=clrk80 +a=6378249.145 +b=6356514.8695497755 +pm=0 +towgs84=-242.2,-144.9,370.3",
   "7006": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=clrk80 +a=6378249.145 +b=6356514.8695497755 +pm=0 +towgs84=-242.2,-144.9,370.3",
   "7007": "+proj=tmerc +lat_0=0 +lon_0=51 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=clrk80 +a=6378249.145 +b=6356514.8695497755 +pm=0 +towgs84=-242.2,-144.9,370.3",
-  "7034": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7034": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7035": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7036": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7036": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7037": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7038": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7038": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7039": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7040": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7040": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7041": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7042": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7042": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7057": "+proj=lcc +lat_0=43.2 +lon_0=-95.25 +k_0=1.000052 +x_0=3505207.010414021 +y_0=2926085.8521717046 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "7058": "+proj=lcc +lat_0=43.166666666667 +lon_0=-92.75 +k_0=1.000043 +x_0=3810007.6200152407 +y_0=2987045.9740919485 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "7059": "+proj=tmerc +lat_0=40.25 +lon_0=-91.2 +k_0=1.000035 +x_0=4114808.22961646 +y_0=2529845.0596901197 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
@@ -4024,7 +4529,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7069": "+proj=tmerc +lat_0=40.25 +lon_0=-91.916666666667 +k_0=1.00002 +x_0=7162814.325628652 +y_0=1950723.9014478032 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "7070": "+proj=tmerc +lat_0=40.25 +lon_0=-91.25 +k_0=1.000018 +x_0=7467614.935229871 +y_0=1889763.7795275594 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "7071": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7072": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7072": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7073": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7074": "+proj=tmerc +lat_0=0 +lon_0=39 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7075": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4036,9 +4546,19 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7081": "+proj=tmerc +lat_0=0 +lon_0=81 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7082": "+proj=stere +lat_ts=-67 +lon_0=140 +x_0=300000 +y_0=-2299235.007854324 +lat_0=-90 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7084": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7085": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7085": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7086": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7087": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7087": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7088": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7109": "+proj=tmerc +lat_0=48.5 +lon_0=-112.5 +k_0=1.00016 +x_0=150000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7110": "+proj=tmerc +lat_0=48 +lon_0=-112.5 +k_0=1.00019 +x_0=100000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4064,10 +4584,20 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7132": "+proj=tmerc +lat_0=37.75 +lon_0=-122.45 +k_0=1.000007 +x_0=48000.00000000001 +y_0=24000.000000000004 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "7133": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7134": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "7135": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "7135": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7136": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "7137": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "7138": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "7138": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7139": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "7142": "+proj=tmerc +lat_0=31.734096944444 +lon_0=35.212080555556 +k_0=1 +x_0=170251.555 +y_0=126867.909 +ellps=clrk80 +a=6378300.789 +b=6356566.435 +pm=0",
   "7257": "+proj=tmerc +lat_0=40.55 +lon_0=-84.95 +k_0=1.000034 +x_0=240000 +y_0=36000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4185,7 +4715,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7369": "+proj=tmerc +lat_0=40.55 +lon_0=-85.25 +k_0=1.000034 +x_0=240000 +y_0=36000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7370": "+proj=tmerc +lat_0=40.55 +lon_0=-85.25 +k_0=1.000034 +x_0=240000.00000000003 +y_0=36000.00000000001 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "7371": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0.819,-0.5762,-1.6446,-0.00378,-0.03317,0.00318,0.0693",
-  "7372": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0.819,-0.5762,-1.6446,-0.00378,-0.03317,0.00318,0.0693",
+  "7372": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0.819,-0.5762,-1.6446,-0.00378,-0.03317,0.00318,0.0693",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7373": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7374": "+proj=tmerc +lat_0=0 +lon_0=51 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7375": "+proj=tmerc +lat_0=0 +lon_0=57 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4352,24 +4887,69 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7651": 1,
   "7652": 1,
   "7656": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "7657": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "7657": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7658": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "7659": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "7659": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7660": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "7661": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "7661": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7662": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "7663": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "7663": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7664": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "7665": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "7665": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7677": "+proj=geocent +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0",
-  "7678": "+proj=longlat +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0",
+  "7678": {
+    "p": "+proj=longlat +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7679": "+proj=geocent +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0",
-  "7680": "+proj=longlat +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0",
+  "7680": {
+    "p": "+proj=longlat +ellps=PZ90 +a=6378136 +b=6356751.361745712 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7681": "+proj=geocent +ellps=GSK2011 +a=6378136.5 +b=6356751.757955603 +pm=0 +towgs84=0,0,0",
-  "7682": "+proj=longlat +ellps=GSK2011 +a=6378136.5 +b=6356751.757955603 +pm=0 +towgs84=0,0,0",
+  "7682": {
+    "p": "+proj=longlat +ellps=GSK2011 +a=6378136.5 +b=6356751.757955603 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7683": "+proj=longlat +ellps=GSK2011 +a=6378136.5 +b=6356751.757955603 +pm=0 +towgs84=0,0,0",
   "7684": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7685": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7685": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7686": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7692": "+proj=tmerc +lat_0=0 +lon_0=68.516666666667 +k_0=1 +x_0=1300000 +y_0=14743.5 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7693": "+proj=tmerc +lat_0=0 +lon_0=71.516666666667 +k_0=1 +x_0=2300000 +y_0=14743.5 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4419,7 +4999,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7794": "+proj=tmerc +lat_0=0 +lon_0=12 +k_0=0.9985 +x_0=7000000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7795": "+proj=tmerc +lat_0=0 +lon_0=12 +k_0=1 +x_0=3000000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7796": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7797": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7797": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7798": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7799": "+proj=tmerc +lat_0=0 +lon_0=21 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7800": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4428,7 +5013,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7804": "+proj=tmerc +lat_0=0 +lon_0=21 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7805": "+proj=tmerc +lat_0=0 +lon_0=33 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7815": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "7816": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "7816": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7825": "+proj=tmerc +lat_0=0.083333333333 +lon_0=23.5 +k_0=1 +x_0=1300000 +y_0=0 +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=23.57,-140.95,-79.8,0,0.35,0.79,-0.22",
   "7826": "+proj=tmerc +lat_0=0.083333333333 +lon_0=26.5 +k_0=1 +x_0=2300000 +y_0=0 +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=23.57,-140.95,-79.8,0,0.35,0.79,-0.22",
   "7827": "+proj=tmerc +lat_0=0.083333333333 +lon_0=29.5 +k_0=1 +x_0=3300000 +y_0=0 +ellps=krass +a=6378245 +b=6356863.018773047 +pm=0 +towgs84=23.57,-140.95,-79.8,0,0.35,0.79,-0.22",
@@ -4441,7 +5031,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7839": 1,
   "7841": 1,
   "7842": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7843": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7843": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7844": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7845": "+proj=lcc +lat_0=0 +lon_0=134 +lat_1=-18 +lat_2=-36 +x_0=0 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7846": "+proj=tmerc +lat_0=0 +lon_0=93 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4461,49 +5056,169 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7877": "+proj=tmerc +lat_0=-15.966666666667 +lon_0=-5.716666666667 +k_0=1 +x_0=300000 +y_0=2000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-323.65,551.39,-491.22",
   "7878": "+proj=tmerc +lat_0=0 +lon_0=-3 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-323.65,551.39,-491.22",
   "7879": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.077,0.079,0.086",
-  "7880": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.077,0.079,0.086",
+  "7880": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.077,0.079,0.086",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7881": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.077,0.079,0.086",
   "7882": "+proj=tmerc +lat_0=-15.966666666667 +lon_0=-5.716666666667 +k_0=1 +x_0=299483.737 +y_0=2000527.879 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.077,0.079,0.086",
   "7883": "+proj=tmerc +lat_0=0 +lon_0=-3 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.077,0.079,0.086",
   "7884": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7885": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "7885": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7886": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7887": "+proj=tmerc +lat_0=0 +lon_0=-3 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7888": 1,
   "7889": 1,
   "7890": 1,
   "7899": "+proj=lcc +lat_0=-37 +lon_0=145 +lat_1=-36 +lat_2=-38 +x_0=2500000 +y_0=2500000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7900": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7901": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7902": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7903": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7904": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7905": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7906": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7907": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7908": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7909": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7910": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7911": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7912": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7900": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7901": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7902": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7903": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7904": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7905": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7906": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7907": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7908": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7909": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7910": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7911": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
+  "7912": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7914": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7915": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7915": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7916": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7917": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7917": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7918": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7919": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7919": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7920": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7921": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7921": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7922": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7923": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7923": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7924": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7925": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7925": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7926": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7927": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7927": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7928": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7929": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7929": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7930": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "7931": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "7931": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "7954": "+proj=tmerc +lat_0=0 +lon_0=-3 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-323.65,551.39,-491.22",
   "7955": "+proj=tmerc +lat_0=0 +lon_0=-3 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.077,0.079,0.086",
   "7956": "+proj=tmerc +lat_0=0 +lon_0=-3 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4552,7 +5267,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8082": "+proj=tmerc +lat_0=0 +lon_0=-61.5 +k_0=0.9999 +x_0=24500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8083": "+proj=tmerc +lat_0=0 +lon_0=-64.5 +k_0=0.9999 +x_0=25500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8084": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8085": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8085": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8086": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8088": "+proj=lcc +lat_0=65 +lon_0=-19 +lat_1=64.25 +lat_2=65.75 +x_0=2700000 +y_0=300000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8089": 1,
@@ -4677,25 +5397,60 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8227": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8228": 0.3048,
   "8230": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8231": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8231": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8232": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8233": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8235": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8235": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8237": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8238": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8239": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8239": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8240": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8242": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8244": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8244": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8246": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8247": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8248": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8248": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8249": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8250": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8251": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8251": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8252": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8253": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8254": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8254": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8255": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8266": 1,
   "8267": 1,
@@ -4757,15 +5512,35 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8391": "+proj=tmerc +lat_0=0 +lon_0=141 +k_0=0.999929 +x_0=300000 +y_0=2000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8395": "+proj=tmerc +lat_0=0 +lon_0=9 +k_0=1 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8397": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8399": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8399": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8401": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8403": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8403": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8425": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8426": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8426": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8427": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8428": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "8429": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8430": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8430": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8431": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8433": "+proj=tmerc +lat_0=22.212397222222 +lon_0=113.536469444444 +k_0=1 +x_0=20000 +y_0=20000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "8434": 1,
@@ -4794,9 +5569,19 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8539": "+proj=tmerc +lat_0=36.75 +lon_0=-95.966666666667 +k_0=1.000034 +x_0=5943611.8872237755 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "8540": "+proj=tmerc +lat_0=36.75 +lon_0=-95.083333333333 +k_0=1.000031 +x_0=6248412.496824995 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "8541": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8542": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8542": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8543": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8544": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8544": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8545": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8675": 1,
   "8677": "+proj=tmerc +lat_0=0 +lon_0=15 +k_0=0.9999 +x_0=5500000 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=551.7,162.9,467.9,6.04,1.96,-11.38,-4.82",
@@ -4804,7 +5589,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8679": "+proj=tmerc +lat_0=0 +lon_0=24 +k_0=0.9999 +x_0=8500000 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=577.84843,165.45019,390.43652,4.93131,-0.96052,-13.05072,7.86546",
   "8682": "+proj=tmerc +lat_0=0 +lon_0=21 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8683": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8684": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8684": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8685": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8686": "+proj=tmerc +lat_0=0 +lon_0=15 +k_0=0.9999 +x_0=500000 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=476.08,125.947,417.81,4.610862,2.388137,-11.942335,9.896638",
   "8687": "+proj=tmerc +lat_0=0 +lon_0=15 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -4814,7 +5604,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8693": "+proj=tmerc +lat_0=0 +lon_0=147 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8694": "+proj=longlat +ellps=clrk80 +a=6378249.145 +b=6356514.8695497755 +pm=0 +towgs84=-93.799,-132.737,-219.073,-1.844,0.648,-6.37,-0.169",
   "8697": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8698": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8698": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8699": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8700": {
     "p": "+proj=tmerc +lat_0=31 +lon_0=-110.166666666667 +k_0=0.9999 +x_0=213360 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048",
@@ -5438,7 +6233,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8814": "+proj=tmerc +lat_0=35.833333333333 +lon_0=-92.5 +k_0=0.999933333 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8815": "+proj=tmerc +lat_0=36.166666666667 +lon_0=-94.5 +k_0=0.999941177 +x_0=850000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8816": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8817": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8817": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8818": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8826": "+proj=tmerc +lat_0=42 +lon_0=-114 +k_0=0.9996 +x_0=2500000 +y_0=1200000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8836": "+proj=tmerc +lat_0=0 +lon_0=33 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -5454,14 +6254,29 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8881": 1,
   "8888": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "8898": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8899": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8899": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8900": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "8901": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "8901": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8902": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8903": "+proj=tmerc +lat_0=0 +lon_0=-177 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "8904": 1,
   "8905": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8906": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8906": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8907": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8908": "+proj=tmerc +lat_0=0 +lon_0=-84 +k_0=0.9999 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8909": "+proj=tmerc +lat_0=0 +lon_0=-87 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -5469,39 +6284,124 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8911": 1,
   "8912": "+proj=tmerc +lat_0=0 +lon_0=-84 +k_0=0.9999 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8915": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8916": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8916": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8917": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8918": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8918": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8919": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8920": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8920": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8921": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8922": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8922": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8923": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8924": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8924": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8925": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8926": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8926": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8927": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8928": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8928": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8929": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8930": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8930": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8931": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8932": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8932": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8933": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8934": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8934": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8935": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8936": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8936": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8937": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8938": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8938": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8939": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8940": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8940": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8941": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8942": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8942": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8943": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8944": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8944": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8945": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8946": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8946": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8947": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "8948": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "8948": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "8949": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8950": "+proj=tmerc +lat_0=0 +lon_0=-75 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "8951": "+proj=tmerc +lat_0=0 +lon_0=-69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -5535,23 +6435,58 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "8999": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9000": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9001": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9002": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9002": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9003": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9004": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9005": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9005": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9006": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9007": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9008": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9008": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9009": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9010": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9011": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9011": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9012": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9013": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9013": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9014": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9015": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9016": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9016": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9017": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9018": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9018": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9019": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9039": "+proj=laea +lat_0=52 +lon_0=10 +x_0=4321000 +y_0=3210000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9040": "+proj=lcc +lat_0=52 +lon_0=10 +lat_1=35 +lat_2=65 +x_0=4000000 +y_0=2800000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -5572,23 +6507,48 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9068": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9069": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9070": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9071": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9071": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9072": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9073": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9074": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9074": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9075": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9130": 1,
   "9138": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "9139": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "9139": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9140": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9141": "+proj=tmerc +lat_0=0 +lon_0=21 +k_0=0.9999 +x_0=7500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9146": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9147": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9147": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9148": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9149": "+proj=tmerc +lat_0=0 +lon_0=-75 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9150": "+proj=tmerc +lat_0=0 +lon_0=-69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9151": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9152": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9152": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9153": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9154": "+proj=tmerc +lat_0=0 +lon_0=-75 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9155": "+proj=tmerc +lat_0=0 +lon_0=-69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -5597,7 +6557,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9158": "+proj=tmerc +lat_0=0 +lon_0=21 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9159": "+proj=tmerc +lat_0=0 +lon_0=12 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9182": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9183": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9183": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9184": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9191": "+proj=aea +lat_0=-40 +lon_0=175 +lat_1=-30 +lat_2=-50 +x_0=0 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "9205": "+proj=tmerc +lat_0=0 +lon_0=103 +k_0=0.9999 +x_0=500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-191.90441429,-39.30318279,-111.45032835,0.00928836,-0.01975479,0.00427372,0.252906278",
@@ -5627,7 +6592,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9255": 1,
   "9265": "+proj=tmerc +lat_0=0 +lon_0=-69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=-0.41,0.46,-0.35",
   "9266": "+proj=geocent +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232",
-  "9267": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232",
+  "9267": {
+    "p": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9271": "+proj=tmerc +lat_0=0 +lon_0=10.333333333333 +k_0=1 +x_0=0 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232",
   "9272": "+proj=tmerc +lat_0=0 +lon_0=13.333333333333 +k_0=1 +x_0=0 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232",
   "9273": "+proj=tmerc +lat_0=0 +lon_0=16.333333333333 +k_0=1 +x_0=0 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0 +towgs84=601.705,84.263,485.227,4.7354,1.3145,5.393,-2.3887",
@@ -5651,7 +6621,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
     "z": -1
   },
   "9292": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.16835,-1.42001,-2.24431,-0.00822,-0.05508,0.01818,0.23388",
-  "9293": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.16835,-1.42001,-2.24431,-0.00822,-0.05508,0.01818,0.23388",
+  "9293": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.16835,-1.42001,-2.24431,-0.00822,-0.05508,0.01818,0.23388",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9294": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.16835,-1.42001,-2.24431,-0.00822,-0.05508,0.01818,0.23388",
   "9295": "+proj=tmerc +lat_0=0 +lon_0=51 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.16835,-1.42001,-2.24431,-0.00822,-0.05508,0.01818,0.23388",
   "9296": "+proj=tmerc +lat_0=0 +lon_0=57 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.16835,-1.42001,-2.24431,-0.00822,-0.05508,0.01818,0.23388",
@@ -5661,11 +6636,21 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9303": 1,
   "9306": "+proj=tmerc +lat_0=52.3 +lon_0=-1.5 +k_0=1 +x_0=198873.0046 +y_0=375064.3871 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9307": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9308": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9308": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9309": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9311": "+proj=laea +ellps=clrk66 +lat_0=45 +lon_0=-100 +x_0=0 +y_0=0 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=-10,158,187",
   "9331": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0,-0.008393,0.000749,-0.010276,0",
-  "9332": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0,-0.008393,0.000749,-0.010276,0",
+  "9332": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0,-0.008393,0.000749,-0.010276,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9333": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0,-0.008393,0.000749,-0.010276,0",
   "9335": 1,
   "9351": 1,
@@ -5683,7 +6668,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9374": "+proj=tmerc +lat_0=52.45 +lon_0=-0.85 +k_0=1 +x_0=49350.157 +y_0=108398.212 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9377": "+proj=tmerc +lat_0=4 +lon_0=-73 +k_0=0.9992 +x_0=5000000 +y_0=2000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9378": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9379": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9379": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9380": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9384": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9387": "+proj=tmerc +lat_0=57.4 +lon_0=-3.2 +k_0=1 +x_0=155828.702 +y_0=115225.707 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -5728,7 +6718,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9463": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9464": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9468": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "9469": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "9469": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9470": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "9471": 1,
   "9473": "+proj=aea +lat_0=0 +lon_0=132 +lat_1=-18 +lat_2=-36 +x_0=0 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -5811,7 +6806,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9543": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9544": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9545": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9546": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9546": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9547": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9650": 1,
   "9651": 1,
@@ -5827,13 +6827,23 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9680": "+proj=tmerc +lat_0=0 +lon_0=90 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "9681": 1,
   "9694": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9695": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9695": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9696": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9697": "+proj=tmerc +lat_0=0 +lon_0=-111 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9698": "+proj=tmerc +lat_0=0 +lon_0=-75 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9699": "+proj=tmerc +lat_0=0 +lon_0=-69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9700": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "9701": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "9701": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9702": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9705": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "9707": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
@@ -5855,7 +6865,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9748": "+proj=tmerc +lat_0=30.5 +lon_0=-85.833333333333 +k_0=0.99996 +x_0=200000.00010160022 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "9749": "+proj=tmerc +lat_0=30 +lon_0=-87.5 +k_0=0.999933333 +x_0=600000.0000000001 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "9753": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "9754": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "9754": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9755": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "9758": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9761": "+proj=tmerc +lat_0=55.05 +lon_0=-1.55 +k_0=1 +x_0=112242.8512 +y_0=402313.7432 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -5864,14 +6879,34 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9766": "+proj=tmerc +lat_0=51.95 +lon_0=-0.9 +k_0=1 +x_0=192519.9715 +y_0=146942.6806 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9767": "+proj=tmerc +lat_0=51.95 +lon_0=-0.9 +k_0=1 +x_0=192519.9715 +y_0=146942.6806 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9775": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "9776": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "9776": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9777": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "9778": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "9778": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9779": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9780": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "9781": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "9781": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9782": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "9783": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "9783": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9784": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9785": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "9793": "+proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=49 +lat_2=44 +x_0=700000 +y_0=6600000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -5936,7 +6971,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
     "z": -1
   },
   "9892": "+proj=geocent +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-189.6806,18.3463,-42.7695,-0.33746,-3.09264,2.53861,0.4598",
-  "9893": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-189.6806,18.3463,-42.7695,-0.33746,-3.09264,2.53861,0.4598",
+  "9893": {
+    "p": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-189.6806,18.3463,-42.7695,-0.33746,-3.09264,2.53861,0.4598",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9895": "+proj=tmerc +k_0=1 +lat_0=49.833333333333 +lon_0=6.166666666667 +x_0=80000 +y_0=100000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-189.6806,18.3463,-42.7695,-0.33746,-3.09264,2.53861,0.4598",
   "9897": "+proj=tmerc +lat_0=49.833333333333 +lon_0=6.166666666667 +k_0=1 +x_0=80000 +y_0=100000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-189.6806,18.3463,-42.7695,-0.33746,-3.09264,2.53861,0.4598",
   "9907": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -5974,7 +7014,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "9977": "+proj=tmerc +lat_0=58 +lon_0=-3.8 +k_0=1 +x_0=139618.9493 +y_0=183110.794 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9978": "+proj=tmerc +lat_0=58 +lon_0=-3.8 +k_0=1 +x_0=139618.9493 +y_0=183110.794 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "9988": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "9989": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "9989": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "9990": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10150": -1,
   "10151": -1,
@@ -6007,7 +7052,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10174": "+proj=tmerc +lat_0=44 +lon_0=144.25 +k_0=0.9999 +x_0=0 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10175": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10176": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10177": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10177": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10178": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10183": "+proj=tmerc +lat_0=52.7 +lon_0=-4.15 +k_0=1 +x_0=64859.6557 +y_0=122266.5277 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10184": "+proj=tmerc +lat_0=52.7 +lon_0=-4.15 +k_0=1 +x_0=64859.6557 +y_0=122266.5277 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -6060,7 +7110,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10280": "+proj=lcc +lat_0=50.85 +lon_0=-3.25 +lat_1=50.3 +lat_2=51.45 +x_0=372382.8292 +y_0=217764.7796 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10281": "+proj=lcc +lat_0=50.85 +lon_0=-3.25 +lat_1=50.3 +lat_2=51.45 +x_0=372382.8292 +y_0=217764.7796 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10282": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10283": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10283": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10284": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10285": "+proj=tmerc +lat_0=0 +lon_0=9 +k_0=1 +x_0=3500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10286": "+proj=tmerc +lat_0=0 +lon_0=3 +k_0=0.9996 +x_0=31500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -6071,18 +7126,43 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10291": "+proj=tmerc +lat_0=0 +lon_0=15 +k_0=0.9996 +x_0=33500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10293": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10297": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10298": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10298": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10299": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10300": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10300": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10303": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10304": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10304": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10305": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10306": "+proj=tmerc +lat_0=0 +lon_0=24 +k_0=0.9996 +x_0=500000 +y_0=-6000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10307": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10308": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10309": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10309": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10310": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10311": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10311": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10312": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10314": "+proj=lcc +lat_0=-21.5 +lon_0=166 +lat_1=-20.666666666667 +lat_2=-22.333333333333 +x_0=2400000 +y_0=2300000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10315": "+proj=tmerc +lat_0=0 +lon_0=159 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6090,7 +7170,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10317": "+proj=tmerc +lat_0=0 +lon_0=171 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10318": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10326": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10327": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10327": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10328": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10329": "+proj=tmerc +lat_0=0 +lon_0=18 +k_0=0.9999 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10345": "+proj=longlat +a=6378273 +b=6356889.449 +pm=0",
@@ -6115,7 +7200,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10378": -1,
   "10379": -1,
   "10412": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10413": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10413": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10414": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10448": "+proj=tmerc +lat_0=0 +lon_0=117.883333333333 +k_0=1.0000044 +x_0=50000 +y_0=4000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10449": "+proj=tmerc +lat_0=0 +lon_0=115.25 +k_0=1.0000022 +x_0=60000 +y_0=2600000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6139,7 +7229,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10471": "+proj=tmerc +lat_0=52.4 +lon_0=-1.55 +k_0=1 +x_0=116887.9989 +y_0=102194.9369 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10472": "+proj=tmerc +lat_0=52.4 +lon_0=-1.55 +k_0=1 +x_0=116887.9989 +y_0=102194.9369 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10473": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "10474": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "10474": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10475": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
   "10477": "+proj=tmerc +lat_0=46.980776305556 +lon_0=11.52849375 +k_0=1.000121 +x_0=20000 +y_0=100000 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
   "10480": "+proj=aea +lat_0=31.25 +lon_0=-100 +lat_1=27.5 +lat_2=35 +x_0=1500000.0000000002 +y_0=6000000.000000001 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6190,7 +7285,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   },
   "10565": 1,
   "10569": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10570": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10570": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10571": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10588": 1,
   "10592": "+proj=laea +lat_0=5 +lon_0=20 +x_0=0 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
@@ -6200,7 +7300,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10601": "+proj=laea +lat_0=-15 +lon_0=135 +x_0=0 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "10603": "+proj=laea +lat_0=-15 +lon_0=-60 +x_0=0 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "10604": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "10605": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "10605": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10606": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "10623": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10626": "+proj=tmerc +lat_0=53.8 +lon_0=-1.6 +k_0=1 +x_0=108021.121 +y_0=263196.8721 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -6209,10 +7314,20 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10632": "+proj=tmerc +lat_0=53.45 +lon_0=-2.15 +k_0=1 +x_0=209900.2337 +y_0=401958.2494 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10633": "+proj=tmerc +lat_0=0 +lon_0=-63 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10634": "+proj=geocent +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
-  "10635": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
+  "10635": {
+    "p": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10636": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "10637": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10638": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10638": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10639": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10641": "+proj=tmerc +lat_0=0 +lon_0=-63 +k_0=0.9996 +x_0=29973.97 +y_0=-1947925.94 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "10642": 1,
@@ -6237,9 +7352,19 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10660": "+proj=omerc +lat_0=47.144393722222 +lonc=19.048571777778 +alpha=90 +gamma=90 +k_0=0.99993 +x_0=650000 +y_0=200000 +ellps=GRS67 +a=6378160 +b=6356774.516090714 +pm=0 +towgs84=52.17,-71.82,-14.9",
   "10665": "+proj=tmerc +lat_0=0 +lon_0=-51 +k_0=0.999995 +x_0=300000 +y_0=5000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10669": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10670": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10670": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10671": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10672": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10672": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10673": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10674": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10678": -1,
@@ -6252,14 +7377,24 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10686": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10687": "+proj=tmerc +lat_0=0 +lon_0=15 +k_0=0.9999 +x_0=500000 +y_0=-5000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10688": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10689": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10689": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10690": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10691": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10692": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10699": "+proj=tmerc +lat_0=0 +lon_0=21 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10702": "+proj=tmerc +lat_0=0 +lon_0=33 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10723": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10724": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10724": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10725": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10726": "+proj=tmerc +lat_0=40 +lon_0=57 +k_0=0.9999984965 +x_0=350000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10727": "+proj=tmerc +lat_0=37 +lon_0=63 +k_0=0.99999730738 +x_0=350000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6269,10 +7404,20 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10732": "+proj=tmerc +lat_0=0 +lon_0=9 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10733": "+proj=tmerc +lat_0=0 +lon_0=15 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10734": "+proj=geocent +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
-  "10735": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
+  "10735": {
+    "p": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10736": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "10737": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10738": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10738": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10739": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10740": 1,
   "10741": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
@@ -6284,7 +7429,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10758": "+proj=longlat +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "10759": "+proj=tmerc +lat_0=12.180658675 +lon_0=-68.251802280556 +k_0=1 +x_0=23209.56 +y_0=21423.99 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "10760": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10761": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10761": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10762": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10763": 1,
   "10764": "+proj=tmerc +lat_0=12.180658675 +lon_0=-68.251802280556 +k_0=1 +x_0=23209.56 +y_0=21423.99 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
@@ -6292,31 +7442,61 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10773": "+proj=tmerc +lat_0=-21.2 +lon_0=-47.783333333333 +k_0=1.000092 +x_0=15000 +y_0=25000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10774": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10779": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10780": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10780": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10781": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10783": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10784": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10784": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10785": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10788": "+proj=aea +lat_0=40 +lon_0=-96 +lat_1=45.25 +lat_2=56.25 +x_0=0 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "10789": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10790": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10790": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10791": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10792": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10793": "+proj=tmerc +lat_0=0 +lon_0=33 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10794": "+proj=tmerc +lat_0=0 +lon_0=33 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10795": "+proj=tmerc +lat_0=0 +lon_0=27 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10798": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10799": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10799": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10800": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10801": "+proj=tmerc +lat_0=0 +lon_0=-15 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10802": "+proj=tmerc +lat_0=0 +lon_0=-9 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10805": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10806": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10806": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10807": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10820": "+proj=aea +lat_0=40 +lon_0=-96 +lat_1=44.75 +lat_2=55.75 +x_0=0 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "10826": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10829": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-2.0796,-0.3484,1.7009,-0.05465,0.06718,-0.06143,0.0181",
-  "10830": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-2.0796,-0.3484,1.7009,-0.05465,0.06718,-0.06143,0.0181",
+  "10830": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-2.0796,-0.3484,1.7009,-0.05465,0.06718,-0.06143,0.0181",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10831": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-2.0796,-0.3484,1.7009,-0.05465,0.06718,-0.06143,0.0181",
   "10833": "+proj=lcc +lat_0=42.5 +lon_0=43.5 +lat_1=41.666666666667 +lat_2=42.666666666667 +x_0=1300000 +y_0=400000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-2.0796,-0.3484,1.7009,-0.05465,0.06718,-0.06143,0.0181",
   "10836": "+proj=tmerc +lat_0=0 +lon_0=39 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=-2.0796,-0.3484,1.7009,-0.05465,0.06718,-0.06143,0.0181",
@@ -6331,19 +7511,44 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10864": "+proj=tmerc +lat_0=54.5 +lon_0=-0.85 +k_0=1 +x_0=39630.9213 +y_0=36016.293 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10865": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=8.846,-4.394,-1.122,-0.00237,-0.146528,0.130428,0.783926",
   "10873": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10874": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10874": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10875": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10878": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10879": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10879": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10880": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10881": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10882": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10882": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10883": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10884": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10885": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10885": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10886": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10890": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10891": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10891": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10892": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10898": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0",
   "10899": "+proj=tmerc +lat_0=0 +lon_0=12 +k_0=1 +x_0=4500000 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0",
@@ -6351,7 +7556,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10904": "+proj=longlat +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0",
   "10906": "+proj=tmerc +lat_0=0 +lon_0=12 +k_0=1 +x_0=4500000 +y_0=0 +ellps=bessel +a=6377397.155 +b=6356078.962818189 +pm=0",
   "10908": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10909": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10909": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10910": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10911": "+proj=lcc +lat_0=39.333333333333 +lon_0=-122 +lat_1=41.666666666667 +lat_2=40 +x_0=2000000.0001016005 +y_0=500000.00010160025 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
   "10912": "+proj=lcc +lat_0=37.666666666667 +lon_0=-122 +lat_1=39.833333333333 +lat_2=38.333333333333 +x_0=2000000.0001016005 +y_0=500000.00010160025 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048006096",
@@ -6370,7 +7580,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10925": "+proj=lcc +lat_0=33.5 +lon_0=-118 +lat_1=35.466666666667 +lat_2=34.033333333333 +x_0=2000000 +y_0=500000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10926": "+proj=lcc +lat_0=32.166666666667 +lon_0=-116.25 +lat_1=33.883333333333 +lat_2=32.783333333333 +x_0=2000000 +y_0=500000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10939": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10940": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10940": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10941": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10942": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=1 +x_0=8500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10943": "+proj=tmerc +lat_0=0 +lon_0=51 +k_0=1 +x_0=9500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6381,16 +7596,36 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10948": "+proj=tmerc +lat_0=0 +lon_0=81 +k_0=1 +x_0=14500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10949": "+proj=tmerc +lat_0=0 +lon_0=87 +k_0=1 +x_0=15500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10950": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.01575,-1.92011,-0.55977,-0.02778143,0.01178187,-0.01016211,-0.00113124",
-  "10951": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.01575,-1.92011,-0.55977,-0.02778143,0.01178187,-0.01016211,-0.00113124",
+  "10951": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.01575,-1.92011,-0.55977,-0.02778143,0.01178187,-0.01016211,-0.00113124",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10952": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=1.01575,-1.92011,-0.55977,-0.02778143,0.01178187,-0.01016211,-0.00113124",
   "10954": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10955": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10955": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10956": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10957": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "10958": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "10958": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10959": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "10966": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "10967": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "10967": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10968": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10979": "+proj=lcc +lat_0=28 +lon_0=-90 +k_0=0.9996 +x_0=1600200 +y_0=533400 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "10980": "+proj=lcc +lat_0=28 +lon_0=-90 +k_0=0.9996 +x_0=1600200 +y_0=533400 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048",
@@ -6403,7 +7638,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "10987": "+proj=tmerc +lat_0=0 +lon_0=-81 +k_0=0.9995987 +x_0=499980.204 +y_0=-206.121 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0 +to_meter=0.3048",
   "10989": 1,
   "10991": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "10992": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "10992": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "10993": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "10995": "+proj=tmerc +lat_0=51.166666666667 +lon_0=-0.158333333333 +k_0=0.9999999 +x_0=78250 +y_0=-2800 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "10997": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6411,7 +7651,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "11000": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11006": "+proj=tmerc +lat_0=51.166666666667 +lon_0=-0.158333333333 +k_0=0.9999999 +x_0=78250 +y_0=-2800 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "11007": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11008": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11008": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11009": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11012": "+proj=tmerc +lat_0=0 +lon_0=-3 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11013": "+proj=tmerc +lat_0=0 +lon_0=3 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6430,49 +7675,124 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "11026": "+proj=tmerc +lat_0=0 +lon_0=33 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11027": "+proj=tmerc +lat_0=0 +lon_0=39 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11029": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
-  "11030": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+  "11030": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11033": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "11035": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11036": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11036": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11037": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11041": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "11042": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "11042": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11043": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "11045": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11046": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11046": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11047": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11051": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "11052": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "11052": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11053": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "11055": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11056": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11056": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11057": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11061": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11062": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11062": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11063": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11068": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11069": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11069": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11070": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11074": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11075": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11075": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11076": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11077": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11078": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11078": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11079": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11085": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11086": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11086": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11087": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11091": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11092": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11092": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11093": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11097": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11098": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11098": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11099": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11106": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11107": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11107": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11108": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11112": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11113": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11113": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11114": "+proj=tmerc +lat_0=4.596203222222 +lon_0=-80.077507769444 +k_0=1 +x_0=1000000 +y_0=1000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11115": "+proj=tmerc +lat_0=4.596203222222 +lon_0=-77.077507769444 +k_0=1 +x_0=1000000 +y_0=1000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11116": "+proj=tmerc +lat_0=4.596203222222 +lon_0=-74.077507769444 +k_0=1 +x_0=1000000 +y_0=1000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6481,10 +7801,20 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "11119": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11120": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11126": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11127": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11127": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11128": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11129": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11130": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11130": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11134": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11141": "+proj=tmerc +lat_0=0 +lon_0=-15 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11142": "+proj=tmerc +lat_0=0 +lon_0=-15 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6497,7 +7827,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "11157": 1,
   "11158": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11161": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11162": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11162": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11163": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11169": "+proj=tmerc +lat_0=0 +lon_0=19 +k_0=1 +x_0=19500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11170": "+proj=tmerc +lat_0=0 +lon_0=20 +k_0=1 +x_0=20500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6513,19 +7848,44 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "11180": "+proj=tmerc +lat_0=0 +lon_0=30 +k_0=1 +x_0=30500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11181": "+proj=tmerc +lat_0=0 +lon_0=31 +k_0=1 +x_0=31500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11187": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11188": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11188": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11189": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11197": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "11198": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "11198": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11199": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "11213": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11214": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11214": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11215": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11219": "+proj=lcc +lat_0=50.797815 +lon_0=4.359215833333 +lat_1=49.833333333333 +lat_2=51.166666666667 +x_0=649328 +y_0=665262 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11222": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "11223": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "11223": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11224": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11225": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11225": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11226": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11266": "+proj=tmerc +lat_0=0 +lon_0=93 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "11267": "+proj=tmerc +lat_0=0 +lon_0=99 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
@@ -6595,7 +7955,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "11383": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11385": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11391": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11392": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11392": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11393": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11394": 1,
   "11399": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6662,7 +8027,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "11469": "+proj=tmerc +lat_0=52.25 +lon_0=1.55 +k_0=1 +x_0=77194.7386 +y_0=49269.7375 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "11470": "+proj=tmerc +lat_0=52.25 +lon_0=1.55 +k_0=1 +x_0=77194.7386 +y_0=49269.7375 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "11471": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "11472": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "11472": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11473": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "11474": "+proj=tmerc +lat_0=0 +lon_0=-111 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "11475": "+proj=tmerc +lat_0=0 +lon_0=-75 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -6675,7 +8045,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "11513": 1,
   "11533": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11545": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "11546": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "11546": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "11547": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11558": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "11560": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6722,16 +8097,36 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "12245": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12248": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12276": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "12277": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "12277": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "12278": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12279": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "12280": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "12280": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "12281": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12282": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "12283": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "12283": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "12284": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12285": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "12286": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "12286": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "12287": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12293": "+proj=lcc +lat_0=50.797815 +lon_0=4.359215833333 +lat_1=49.833333333333 +lat_2=51.166666666667 +x_0=649328 +y_0=665262 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12461": "+proj=cass +lat_0=2.121679744444 +lon_0=103.427936236111 +x_0=-14810.562 +y_0=8758.32 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6744,7 +8139,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "12500": "+proj=cass +lat_0=4.859063022222 +lon_0=100.815410586111 +x_0=-1.769 +y_0=133454.779 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12504": "+proj=cass +lat_0=5.972543658333 +lon_0=102.295241669444 +x_0=13227.851 +y_0=8739.894 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12521": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "12522": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "12522": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "12523": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12525": "+proj=tmerc +lat_0=0 +lon_0=-59 +k_0=0.9998 +x_0=300000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "12615": "+proj=tmerc +lat_0=0 +lon_0=-57 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
@@ -6788,12 +8188,22 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "20037": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "20038": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "20039": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
-  "20040": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+  "20040": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "20041": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "20042": "+proj=tmerc +lat_0=0 +lon_0=-111 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
   "20043": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
   "20044": "+proj=geocent +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "20045": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+  "20045": {
+    "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "20046": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "20047": "+proj=tmerc +lat_0=-28 +lon_0=153 +k_0=0.99999 +x_0=150000 +y_0=200000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "20048": "+proj=tmerc +lat_0=0 +lon_0=-75 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0",
@@ -8937,7 +10347,12 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "26003": "+proj=tmerc +lat_0=0 +lon_0=-117 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "26006": "+proj=tmerc +lat_0=0 +lon_0=45 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "26010": "+proj=geocent +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
-  "26011": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+  "26011": {
+    "p": "+proj=longlat +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0 +towgs84=0,0,0",
+    "x": 1,
+    "y": 1,
+    "z": 1
+  },
   "26191": "+proj=lcc +lat_0=33.3 +lon_0=-5.4 +k_0=0.999625769 +x_0=500000 +y_0=300000 +ellps=clrk80ign +a=6378249.2 +b=6356515 +pm=0 +towgs84=31,146,47",
   "26192": "+proj=lcc +lat_0=29.7 +lon_0=-5.4 +k_0=0.999615596 +x_0=500000 +y_0=300000 +ellps=clrk80ign +a=6378249.2 +b=6356515 +pm=0 +towgs84=31,146,47",
   "26193": "+proj=lcc +lat_0=26.1 +lon_0=-5.4 +k_0=0.9996 +x_0=1200000 +y_0=400000 +ellps=clrk80ign +a=6378249.2 +b=6356515 +pm=0",

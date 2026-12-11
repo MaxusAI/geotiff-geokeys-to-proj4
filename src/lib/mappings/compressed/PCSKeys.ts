@@ -36,6 +36,14 @@ export const PCSKeys: PCSKeysMappings = [
     "ProjScaleAtCenterGeoKey": {
       "u": 3,
       "p": "+"
+    },
+    "ProjAzimuthAngleGeoKey": {
+      "u": 3,
+      "p": "ڢ"
+    },
+    "ProjRectifiedGridAngleGeoKey": {
+      "u": 1,
+      "p": "ا"
     }
   },
   {
