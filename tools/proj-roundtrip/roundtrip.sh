@@ -27,8 +27,10 @@
 #   PROJ_EPSG        auto (default: import scripts newer than PROJ's data, otherwise as-is, or as-is after PROJ rejects
 #                    the import), import (fails if PROJ rejects it) or as-is
 #   PROJ_BIN         folder of PROJ's projinfo, cs2cs and proj, when they aren't on PATH
-#   PROJ4JS_VERSION  proj4js version to test with, for example latest (default: the one in package-lock.json)
-#   MISSES           keep (default) or write
+#   PROJ4JS_VERSION  proj4js version to test with, for example latest, or an npm spec such as
+#                    github:proj4js/proj4js#main (default: the one in package-lock.json)
+#   MISSES           keep (default), write, or regressions: fail only on new misses and known misses that got worse,
+#                    and report the rest, for a proj4js other than the one the known misses were measured with
 #   ROUNDTRIP_WARNINGS  set (to anything) to also print a fallback to PROJ's own data as a GitHub Actions warning
 #   PGHOST, PGPORT, PGUSER, PGDATABASE, PGPASSWORD
 #                    the PostgreSQL server; the schema SCHEMA (default proj_roundtrip) is dropped and created again
@@ -77,7 +79,11 @@ step_deps() {
   npm ci --no-audit --no-fund
 
   if [ -n "${PROJ4JS_VERSION:-}" ]; then
-    npm install --no-save --no-audit --no-fund "proj4@$PROJ4JS_VERSION"
+    # A version or tag, or a spec of its own (a git URL, a tarball)
+    case "$PROJ4JS_VERSION" in
+      *:* | */*) npm install --no-save --no-audit --no-fund "$PROJ4JS_VERSION" ;;
+      *) npm install --no-save --no-audit --no-fund "proj4@$PROJ4JS_VERSION" ;;
+    esac
   fi
 
   echo "proj4js $(node -p 'require("proj4/package.json").version')," \
@@ -205,7 +211,11 @@ console.log(`Known misses that got better but are still more than 1 cm off (${be
 const goneList = gone.slice(0, 20).map((c) => `EPSG:${c}`).join(", ") + (gone.length > 20 ? ", ..." : "");
 console.log(`Listed but no longer placed by PROJ (${gone.length}): ${gone.length ? goneList : "none"}`);
 console.log(`Not supported by the library: ${unsupported}`);
-process.exitCode = missed.length || worse.length || better.length || fixed.length || gone.length ? 1 : 0;
+// MISSES=regressions: only what got worse fails; a proj4js that does better than the one measured is reported
+process.exitCode =
+  process.env.MISSES === "regressions"
+    ? missed.length || worse.length ? 1 : 0
+    : missed.length || worse.length || better.length || fixed.length || gone.length ? 1 : 0;
 EOF
 }
 
@@ -226,7 +236,11 @@ step_test() {
     cat "$out/misses.txt"
   fi
 
-  [ "$misses" -eq 0 ] || echo "The known misses are out of date: the round trip fails (see above)"
+  if [ "$misses" -ne 0 ] && [ "${MISSES:-keep}" = "regressions" ]; then
+    echo "proj4js $(node -p 'require("proj4/package.json").version') places CRSs worse than the known misses (see above)"
+  elif [ "$misses" -ne 0 ]; then
+    echo "The known misses are out of date: the round trip fails (see above)"
+  fi
   [ "$rc" -ne 0 ] || rc=$misses
   return "$rc"
 }
@@ -281,7 +295,7 @@ summary() {
     section "PROJ's placements" fixture grep -E '^(Fixture:|Placed differently:|Gone:|[0-9]+ codes listed)'
     section "Through proj4js, and PROJ reading the library's strings" report cat
     section "Against the known misses" misses cat
-    section "Tests" test grep -E '^ *(Test Files|Tests)|^Against|^The known misses|FAIL|✗|×'
+    section "Tests" test grep -E '^ *(Test Files|Tests)|^Against|^The known misses|places CRSs worse|FAIL|✗|×'
     section "Why the misses miss" issues cat
     if git rev-parse --git-dir >/dev/null 2>&1; then
       printf '\n## Changed files\n\n```text\n'

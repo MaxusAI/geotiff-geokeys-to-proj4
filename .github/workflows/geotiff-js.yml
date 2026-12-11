@@ -1,0 +1,46 @@
+# The geotiff.js test (src/lib/__tests__/geotiff.test.ts) with other geotiff.js versions: the oldest the test runs with,
+# 2.1.0 (older versions read the same geokeys, but their writer can't write GeoDoubleParamsTag, which two of the test's
+# files need), and npm's latest release. The version in package-lock.json runs with npm test in the PROJ round trip.
+name: geotiff.js versions
+on:
+  workflow_dispatch:
+  # Weekly too, for geotiff.js's new releases
+  schedule:
+    - cron: "17 4 * * 1"
+  push:
+    branches: [master]
+    paths:
+      - src/lib/**
+      - src/shared/**
+      - package.json
+      - package-lock.json
+      - .github/workflows/geotiff-js.yml
+  pull_request:
+    paths:
+      - src/lib/**
+      - src/shared/**
+      - package.json
+      - package-lock.json
+      - .github/workflows/geotiff-js.yml
+permissions:
+  contents: read
+jobs:
+  geotiff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        geotiff: ["2.1.0", latest]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - name: geotiff.js ${{ matrix.geotiff }}
+        run: |
+          npm install --no-save --no-audit --no-fund "geotiff@${{ matrix.geotiff }}"
+          # geotiff.js doesn't export its package.json, so it is read as a file
+          node -e 'console.log("geotiff.js", JSON.parse(require("fs").readFileSync("node_modules/geotiff/package.json")).version)'
+          npx vitest run src/lib/__tests__/geotiff.test.ts
