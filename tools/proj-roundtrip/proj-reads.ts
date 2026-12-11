@@ -1,7 +1,8 @@
 /**
  * Feeds the library's proj4 string of every CRS in the fixture to PROJ itself (cs2cs), as pyproj, GDAL and QGIS
- * would read it, and prints how far PROJ then lands from its own placement from the EPSG code, by distance band. A
- * string PROJ won't read at all counts as "PROJ refuses the string".
+ * would read it, and prints how far PROJ then lands from where it reads the same point back from the EPSG code, by
+ * distance band (both from the CRS to WGS 84, as a GeoTIFF reader goes; see compare.ts). A string PROJ won't read at
+ * all counts as "PROJ refuses the string".
  *
  * Needs PROJ's cs2cs (on PATH or in `PROJ_BIN`), with the proj.db the fixture was built from (`PROJ_DATA`, and
  * `PROJ_NETWORK=OFF`).
@@ -16,7 +17,7 @@ import { writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { join } from "node:path";
 import { toProj4 } from "@/lib/toProj4";
-import { BANDS, fixture, metres, toBand } from "./compare";
+import { BANDS, fixture, fixturePoints, metres, toBand } from "./compare";
 
 const BIN = process.env.PROJ_BIN ?? "";
 const WORKERS = Number(process.env.WORKERS ?? Math.max(1, cpus().length - 1));
@@ -51,13 +52,9 @@ async function read(row: (string | number)[]): Promise<Read> {
     return { band: toBand(null, true), metres: null, proj4: result.proj4 };
   }
 
-  const points: number[][] = [];
+  const points = fixturePoints(values);
 
-  for (let i = 0; i < values.length; i += 4) {
-    points.push(values.slice(i, i + 4));
-  }
-
-  const input = points.map(([, , x, y]) => {
+  const input = points.map(({ x, y }) => {
     const point = result.convertCoordinates({ x, y });
     return `${point.x} ${point.y}\n`;
   });
@@ -71,9 +68,9 @@ async function read(row: (string | number)[]): Promise<Read> {
   const lines = stdout.trim().split("\n");
   let worst = 0;
 
-  for (const [i, [lon, lat]] of points.entries()) {
+  for (const [i, { readLon, readLat }] of points.entries()) {
     const [l, b] = (lines[i] ?? "").split(/\s+/).map(Number);
-    const d = metres(lat, l - lon, b - lat);
+    const d = metres(readLat, l - readLon, b - readLat);
 
     if (!Number.isFinite(d)) {
       return { band: toBand(null), metres: null, proj4: result.proj4 };

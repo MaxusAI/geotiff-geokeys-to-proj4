@@ -17,14 +17,27 @@ EPSG PostgreSQL scripts ─┬─> PostgreSQL ─> npm run gen:lib ─> src/lib/
 | `deps` | `npm ci`, then proj4js at `PROJ4JS_VERSION` if that is set |
 | `generate` | imports the scripts into PostgreSQL and generates the mappings (`npm run gen:lib`) |
 | `projdb` | builds PROJ's `proj.db` as PROJ's build does; when the scripts are newer than PROJ's data, it first imports them with PROJ's own `scripts/build_db.py`, and if PROJ rejects them, it uses PROJ's data as it is ([see below](#when-proj-cant-take-an-epsg-version-in)) |
-| `fixture` | records where PROJ places two points of every CRS (`build-fixture.ts`), with no grids and no network |
+| `fixture` | records where PROJ places two points of every CRS, and where it reads them back to WGS 84 (`build-fixture.ts`), with no grids and no network |
 | `report` | how far the library lands from PROJ through proj4js (`report.ts`), and how PROJ reads the library's strings (`proj-reads.ts`) |
 | `test` | compares the placements with `known-misses.json` (a new miss, a CRS that stops being supported, a known miss that got worse, better or fixed, and a listed one PROJ no longer places fail), then runs `npm test` |
-| `issues` | asks PROJ about each CRS that misses or isn't supported (which operation it uses at each point and its method, where the point is on the CRS's own datum and where PROJ puts it read back, and PROJ's own string for the CRS), writes why it misses and what a user can do (`known-issues.ts`, `out/KNOWN_ISSUES.md`), and fails when `KNOWN_ISSUES.md` differs |
+| `issues` | asks PROJ about each CRS that misses or isn't supported (which operation it uses at each point, reading from the CRS, and its method, where the point is on the CRS's own datum, and PROJ's own string for the CRS), writes why it misses and what a user can do (`known-issues.ts`, `out/KNOWN_ISSUES.md`), and fails when `KNOWN_ISSUES.md` differs |
 
 PROJ's `build_db.py` is the script PROJ's maintainers run for each EPSG release. On EPSG v13.108 it gives exactly the
 data PROJ committed for that version (PROJ commit 4f49290). So a new EPSG release can be checked before PROJ takes it
 in.
+
+## Which way it measures
+
+The fixture starts each point on WGS 84 and has PROJ place it in the CRS, then reads those coordinates back to WGS 84
+with PROJ. The library is held to that reading back, because it reads a GeoTIFF the same way: from the CRS's
+coordinates to WGS 84.
+
+This matters because the two directions don't meet exactly, even in PROJ. PROJ drops the height at each datum shift, so
+a shift doesn't quite reverse; its Helmert transformations with rotations don't reverse exactly; and at some points it
+picks another transformation on the way back (NAD27 / BLM 8N, for example, goes forward with NAD27 to WGS 84 (7) and
+back with (13)). PROJ itself, sent back, can land centimetres, and at a few points tens or hundreds of metres, from where it started.
+Measured against the starting point, the library would carry that asymmetry as misses of its own: 17 CRSs did, on
+EPSG v13.108.
 
 ## Running it
 
