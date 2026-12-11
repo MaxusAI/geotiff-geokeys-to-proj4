@@ -10,6 +10,7 @@ import { datumMeridians, datumsGenerator } from "@/mappings-generation/generator
 import { verticalCsGenerator } from "@/mappings-generation/generators/verticalCsGenerator";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
 import { conversionsGenerator } from "@/mappings-generation/generators/conversionsGenerator";
+import { resolveSpecialCases } from "@/shared/special-cases/resolveSpecialCases";
 import proj4 from "proj4";
 import {
   type ToCrs,
@@ -135,6 +136,8 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
   dependencies: [datumsGenerator, verticalCsGenerator, unitsGenerator, conversionsGenerator, shiftsGenerator],
 
   onEach: (row, fetchedCRS) => {
+    // Combine compound CRS into a single object
+
     // Due to sorting, compound CRS come last
     if (row.type === "compound") {
       const horizontalCRS = fetchedCRS[row.compound_horizontal_crs!];
@@ -160,12 +163,23 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
       return verticalCsGenerator.state[row.cs_id!] ?? verticalCsGenerator.state[row.base_crs_cs_code!];
     }
 
+    // Get datum
+
+    const datum = datumsGenerator.state[row.datum!] ?? datumsGenerator.state[row.base_datum!];
+
+    if (!datum) {
+      return;
+    }
+
+    // Get conversion and its method
+
     let conversion = conversionsGenerator.state[row.conversion!];
 
-    if (conversionsGenerator.state[row.conversion!]) {
+    if (conversion !== undefined) {
       crsConversions[row.id] = row.conversion!;
     }
 
+    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
     if (!conversion) {
       if (row.type === "projected") {
         return;
@@ -174,18 +188,19 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
       conversion = "+proj=" + (row.type === "geocentric" ? "geocent" : "longlat");
     }
 
-    const datum = datumsGenerator.state[row.datum!] ?? datumsGenerator.state[row.base_datum!];
+    let method: number | undefined;
+    let conversionStr: string;
 
-    if (!datum) {
-      return;
+    if (typeof conversion === "object") {
+      method = conversion.m;
+      conversionStr = conversion.p;
+    } else {
+      conversionStr = conversion;
     }
 
-    const conversionKeys = proj4ToObj(conversion);
-    const datumKeys = proj4ToObj(datum);
+    // Begin building CRS
 
-    for (const key in datumKeys) {
-      conversionKeys[key] = datumKeys[key];
-    }
+    const projObj: Record<string, string | undefined> = { ...proj4ToObj(conversionStr), ...proj4ToObj(datum) };
 
     // The datum's shift to WGS 84 that PROJ uses for this CRS's area, if any
     const datumCode = row.datum ?? row.base_datum;
@@ -198,14 +213,17 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
       const geographic: Record<string, string | undefined> = { "+proj": "longlat" };
 
       for (const key of ["+ellps", "+a", "+b", "+rf", "+R", "+datum"]) {
-        if (conversionKeys[key] !== undefined) {
-          geographic[key] = conversionKeys[key];
+        if (projObj[key] !== undefined) {
+          geographic[key] = projObj[key];
         }
       }
 
-      const projected = { ...conversionKeys };
+      const projected = { ...projObj };
       delete projected["+towgs84"];
       delete projected["+axis"];
+      // Polar Stereographic (variants B and C) gets its +lat_0 and variant C its +y_0 at run time, from the geokeys.
+      // Here they come from the CRS's own parameters.
+      resolveSpecialCases(projected, method);
 
       try {
         const converter = proj4(objToProj4(geographic), objToProj4(projected));
@@ -221,24 +239,41 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
     const shift = datumCode !== null && box ? chooseShift(datumCode, box, from2D, toCrs) : undefined;
 
     if (shift?.towgs84) {
-      conversionKeys["+towgs84"] = shift.towgs84;
+      projObj["+towgs84"] = shift.towgs84;
     } else {
-      delete conversionKeys["+towgs84"];
+      delete projObj["+towgs84"];
     }
 
     // The datum's own prime meridian, not its string's, which can carry the rotation of another shift
     const pm = primeMeridian(datumCode === null ? undefined : datumMeridians[datumCode], shift);
 
     if (pm !== undefined) {
-      conversionKeys["+pm"] = pm;
+      projObj["+pm"] = pm;
     }
 
-    // Merge keys into a string
+    // Work on the final object
 
-    let projStr = objToProj4(conversionKeys);
+    const ret = (meta: Partial<CRSObj> = {}): string | CRSObj | undefined => {
+      meta.p = objToProj4(projObj);
+      meta.m = method;
+
+      let keysCount = 0;
+
+      for (const key in meta) {
+        const typedKey = key as keyof CRSObj;
+
+        if (meta[typedKey] === undefined) {
+          delete meta[typedKey];
+        } else {
+          keysCount++;
+        }
+      }
+
+      return keysCount === 1 ? meta.p! : (meta as CRSObj);
+    };
 
     if (!row.cs_name) {
-      return projStr;
+      return ret();
     }
 
     // Get orientation, i.e. +axis parameter
@@ -352,18 +387,18 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
     // east axes to east, north, and keeps any other order as EPSG gives it. So "neu" means Proj4's default, "enu", for a
     // GeoTIFF, and writing it would swap the coordinates. Both are left out, as PROJ leaves them out.
     if (isOrientationValid && orientation !== "enu" && orientation !== "neu") {
-      projStr += " +axis=" + orientation;
+      projObj["+axis"] = orientation;
     }
 
     if (!isAngle && uom.x == uom.y && uom.x) {
       if (uom.x !== 1) {
-        projStr += " +to_meter=" + uom.x;
+        projObj["+to_meter"] = uom.x + "";
       }
     } else if (uom.x || uom.y) {
-      return uom.x && uom.y ? { p: projStr, ...uom } : undefined;
+      return uom.x && uom.y ? ret(uom) : undefined;
     }
 
-    return projStr;
+    return ret();
   },
 
   onEnd: (crs) => {
