@@ -18,8 +18,8 @@ carry PROJ's own asymmetry.
 
 | | CRSs |
 |---|---|
-| Within 1 cm of PROJ | 7,251 |
-| More than 1 cm off | 221 |
+| Within 1 cm of PROJ | 7,261 |
+| More than 1 cm off | 211 |
 | Not supported | 19 |
 
 ## Why, and what you can do
@@ -30,7 +30,6 @@ carry PROJ's own asymmetry.
 | [The string's projection differs from PROJ's](#the-strings-projection-differs-from-projs) | 1 | Yes, in the library's string | Use PROJ for these CRSs |
 | [PROJ uses a method `+towgs84` can't carry exactly](#proj-uses-a-method-towgs84-cant-carry-exactly) | 11 | Not exactly: no `+towgs84` reproduces it, though one fitted to a small area can come close | Use PROJ, or give your data's region a `+towgs84` fitted to it |
 | [PROJ uses a Molodensky-Badekas transformation the library doesn't convert](#proj-uses-a-molodensky-badekas-transformation-the-library-doesnt-convert) | 28 | Only if the EPSG terms of use allow converting it (see the text) | Give your data's region the converted `+towgs84`, or use PROJ |
-| [PROJ uses a chain of transformations the library doesn't build yet](#proj-uses-a-chain-of-transformations-the-library-doesnt-build-yet) | 10 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
 | [PROJ runs a transformation with rotations backwards, which the library leaves out](#proj-runs-a-transformation-with-rotations-backwards-which-the-library-leaves-out) | 23 | Only if the EPSG terms of use allow reversing it (see the text) | Give your data's region its own `+towgs84`, or use PROJ |
 | [The library's datum shift differs from PROJ's at the centre](#the-librarys-datum-shift-differs-from-projs-at-the-centre) | 3 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
 | [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 82 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
@@ -129,25 +128,6 @@ none.
 | 24719 | La Canoa / UTM zone 19N | 420 m | La Canoa to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 24819 | PSAD56 / UTM zone 19N | 9.6 m | PSAD56 to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 24820 | PSAD56 / UTM zone 20N | 10 m | PSAD56 to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
-
-## PROJ uses a chain of transformations the library doesn't build yet
-
-At the centre of the CRS's area PROJ uses Helmert transformations a `+towgs84` could carry, chained in the
-direction EPSG gives them (such as via ETRS89), but the library carries no shift: its generator sums the steps of
-other chains, and doesn't build this one.
-
-| EPSG | Name | Off by | PROJ at the centre | PROJ at the other point |
-|---|---|---|---|---|
-| 3396 | PD/83 / 3-degree Gauss-Kruger zone 3 | 160 m | PD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 3397 | PD/83 / 3-degree Gauss-Kruger zone 4 | 170 m | PD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 3398 | RD/83 / 3-degree Gauss-Kruger zone 4 | 180 m | RD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 3399 | RD/83 / 3-degree Gauss-Kruger zone 5 | 190 m | RD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 4745 | RD/83 | 180 m | RD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 4746 | PD/83 | 170 m | PD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 5666 | PD/83 / 3-degree Gauss-Kruger zone 3 (E-N) | 160 m | PD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 5667 | PD/83 / 3-degree Gauss-Kruger zone 4 (E-N) | 170 m | PD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 5668 | RD/83 / 3-degree Gauss-Kruger zone 4 (E-N) | 180 m | RD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
-| 5669 | RD/83 / 3-degree Gauss-Kruger zone 5 (E-N) | 190 m | RD/83 to ETRS89 (1) + ETRS89 to WGS 84 (1) | the same |
 
 ## PROJ runs a transformation with rotations backwards, which the library leaves out
 
