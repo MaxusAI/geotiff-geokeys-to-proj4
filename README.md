@@ -47,25 +47,9 @@ Or just this library: `npm i geotiff-geokeys-to-proj4`.
 
 ### Tested versions
 
-| | Tested with | |
-|---|---|---|
-| proj4js | 2.23.0, npm's latest release, and proj4js's main branch (weekly) | Older versions put more CRSs more than 1 cm from PROJ (below) |
-| geotiff.js | 2.1.0, 3.0.5, and npm's latest release (weekly) | Older versions aren't tested: their writer can't create two of the test's files |
-| EPSG dataset | v13.109, in the mappings | See [Your PROJ may have an older EPSG dataset](#your-proj-may-have-an-older-epsg-dataset) |
-
-The PROJ round trip's known misses ([KNOWN_ISSUES.md](KNOWN_ISSUES.md)) are measured with proj4js 2.23.0. With older
-proj4js, on the same placements by PROJ (7,491 CRSs, PROJ 9.9.0 with EPSG v13.108, measured on 11 December 2026):
-
-| proj4js | CRSs within 1 cm of PROJ | More CRSs off than with 2.23.0 |
-|---|---|---|
-| 2.23.0, and main at eeb627c | 7,200 | none |
-| 2.21.0, 2.22.0 | 7,165 | 35: the 32 Colombia urban CRSs fail (proj4js has their projection since 2.23.0), and 3 others |
-| 2.20.9 | 7,092 | 108: as above, plus 72 Lambert Conformal Conic CRSs more than 100 m off, and 1 other |
-| 2.16.2, 2.17.0, 2.19.10 | 6,914 | 286: as above, plus 174 Transverse Mercator CRSs 1 cm to 5 m off, 3 Equal Earth CRSs more than 100 m off, and 1 other |
-| 2.11.0, 2.12.1, 2.13.2, 2.14.0, 2.15.0 | 6,986 | 214: as 2.16.2 to 2.19.10, without the Lambert Conformal Conic ones |
-| 2.7.5, 2.8.1, 2.9.2, 2.10.0 | 6,986 | 214: as 2.11.0 to 2.15.0, but the 3 Equal Earth CRSs fail |
-
-`npm test` passes with every one of them; only the round trip tells them apart.
+proj4js 2.23.0 or newer and geotiff.js 2.1.0 or newer; the mappings come from EPSG v13.109. Older proj4js versions put
+more CRSs more than 1 cm from PROJ, and your PROJ may have an older EPSG dataset: [COMPATIBILITY.md](COMPATIBILITY.md)
+has the details.
 
 ## Example usage
 
@@ -276,15 +260,10 @@ those it doesn't support: why, whether the library could fix it, and what you ca
 
 ### Your PROJ may have an older EPSG dataset
 
-The mappings come from the EPSG dataset in `src/sql/EPSG`, v13.109 at the moment. PROJ, and so pyproj, GDAL and QGIS,
-carries its own copy of the dataset, which can be older: PROJ 9.9.0 ships v13.102, which lacks 1,478 current EPSG CRSs
-this library knows (EPSG:10878, for example), and PROJ 9.9.1's release candidate (10 December 2026) has v13.108. PROJ
-can't take v13.109 in yet: two current operations in it share a name, which PROJ's checks don't allow. Where your PROJ
-lacks a CRS, or has an older definition of it, the library and PROJ can disagree. [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
-names the versions the round trip compared.
-
-To see which version your PROJ has, query its `proj.db`: `SELECT value FROM metadata WHERE key = 'EPSG.VERSION'`. With
-pyproj: `pyproj.database.get_database_metadata("EPSG.VERSION")`.
+The mappings come from EPSG v13.109, while PROJ, and so pyproj, GDAL and QGIS, carries its own copy of the dataset,
+which can be older. Then the library and PROJ can disagree on a CRS.
+[COMPATIBILITY.md](COMPATIBILITY.md#your-proj-may-have-an-older-epsg-dataset) says which PROJ has which version, and how
+to check yours.
 
 ### Arbitrary geokeys precedence
 
