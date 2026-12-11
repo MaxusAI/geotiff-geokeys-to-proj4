@@ -10,30 +10,35 @@ PROJ 9.9.0 with EPSG v13.108 (PROJ's data at 4f49290) and no grid files.
 The library's mappings come from EPSG v13.109, which PROJ's data doesn't have yet, so CRSs added to EPSG after
 v13.108 aren't measured (see [the round trip's README](tools/proj-roundtrip/README.md#when-proj-cant-take-an-epsg-version-in)).
 
+The library and PROJ are both read the way a GeoTIFF reader goes, from the CRS to WGS 84: the reference is where
+PROJ itself reads each point back, not where the round trip started it. The two directions don't meet exactly
+(PROJ drops the height at each datum shift, its Helmert transformations with rotations don't reverse exactly, and
+it can pick another transformation on the way back), and measured against the starting point the library would
+carry PROJ's own asymmetry.
+
 | | CRSs |
 |---|---|
-| Within 1 cm of PROJ | 7,232 |
-| More than 1 cm off | 240 |
+| Within 1 cm of PROJ | 7,245 |
+| More than 1 cm off | 227 |
 | Not supported | 19 |
 
 ## Why, and what you can do
 
 | Cause | CRSs | Can the library fix it? | What you can do |
 |---|---|---|---|
-| [Only the round trip's own measurement floor](#only-the-round-trips-own-measurement-floor) | 17 | Not needed: the library agrees with PROJ | Nothing |
 | [proj4js computes the string differently from PROJ](#proj4js-computes-the-string-differently-from-proj) | 1 | In proj4js, or in the library's string (see the last column) | Use PROJ for these CRSs; report them to proj4js |
 | [The string's projection differs from PROJ's](#the-strings-projection-differs-from-projs) | 1 | Yes, in the library's string | Use PROJ for these CRSs |
 | [PROJ uses a method `+towgs84` can't carry exactly](#proj-uses-a-method-towgs84-cant-carry-exactly) | 11 | Not exactly: no `+towgs84` reproduces it, though one fitted to a small area can come close | Use PROJ, or give your data's region a `+towgs84` fitted to it |
 | [PROJ uses a Molodensky-Badekas transformation the library doesn't convert](#proj-uses-a-molodensky-badekas-transformation-the-library-doesnt-convert) | 28 | Only if the EPSG terms of use allow converting it (see the text) | Give your data's region the converted `+towgs84`, or use PROJ |
 | [PROJ uses a chain of transformations the library doesn't build yet](#proj-uses-a-chain-of-transformations-the-library-doesnt-build-yet) | 10 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
 | [PROJ runs a transformation with rotations backwards, which the library leaves out](#proj-runs-a-transformation-with-rotations-backwards-which-the-library-leaves-out) | 23 | Only if the EPSG terms of use allow reversing it (see the text) | Give your data's region its own `+towgs84`, or use PROJ |
-| [The library's datum shift differs from PROJ's at the centre](#the-librarys-datum-shift-differs-from-projs-at-the-centre) | 14 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
-| [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 76 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
-| [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 40 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
-| [The library applies no datum shift, PROJ does](#the-library-applies-no-datum-shift-proj-does) | 19 | Only by departing from PROJ's choice at the centre | Give your data's region its own `+towgs84`, or use PROJ |
+| [The library's datum shift differs from PROJ's at the centre](#the-librarys-datum-shift-differs-from-projs-at-the-centre) | 16 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
+| [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 79 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
+| [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 38 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
+| [The library applies no datum shift, PROJ does](#the-library-applies-no-datum-shift-proj-does) | 20 | Only by departing from PROJ's choice at the centre | Give your data's region its own `+towgs84`, or use PROJ |
 | [Not supported by the library](#not-supported-by-the-library) | 19 | Yes, in the library's mappings, where proj4js has the projection | Use PROJ |
 
-The tables show the operations PROJ uses from WGS 84 to the CRS, written from the CRS to WGS 84 and without the
+The tables show the operations PROJ uses from the CRS to WGS 84, as a GeoTIFF reader goes, without the
 projection and the conversions between geographic and geocentric coordinates: "(reversed)" marks a step run
 against the direction EPSG gives it, and "no shift (ballpark)" is PROJ's fallback where no transformation applies.
 
@@ -43,43 +48,15 @@ round trip runs PROJ without grids on purpose, so its answers don't depend on wh
 Who this affects: software that reads GeoTIFFs through this library with proj4js, such as web maps. GDAL, QGIS and
 pyproj read the EPSG code with PROJ itself, so they are the reference here, not affected.
 
-## Only the round trip's own measurement floor
-
-Read from the CRS to WGS 84, as a GeoTIFF reader does, the library lands within 1 cm of PROJ. The round trip
-made its points the other way, from WGS 84 to the CRS, and PROJ itself, sent back, lands as far from where it
-started: its Helmert transformations with rotations don't reverse exactly, a translation doesn't once the height
-is dropped (PROJ keeps it at zero in each direction), and at some points it picks another transformation on the
-way back.
-
-| EPSG | Name | Off by |
-|---|---|---|
-| 2997 | ST71 Belep / UTM zone 58S | 3.4 cm |
-| 3058 | Helle 1954 / Jan Mayen Grid | 8 cm |
-| 3303 | Fatu Iva 72 / UTM zone 7S | 22 cm |
-| 4408 | NAD27 / BLM 8N (ftUS) | 30 m |
-| 4643 | ST71 Belep | 3.4 cm |
-| 4657 | Reykjavik 1900 | 4.3 cm |
-| 4660 | Helle 1954 | 8 cm |
-| 4688 | Fatu Iva 72 | 22 cm |
-| 4723 | GCGD59 | 1.1 cm |
-| 4735 | Kusaie 1951 | 1.8 cm |
-| 6128 | Grand Cayman National Grid 1959 | 1.1 cm |
-| 6204 | Macedonia State Coordinate System | 1.5 cm |
-| 9945 | Macedonia State Coordinate System truncated | 1.5 cm |
-| 24878 | PSAD56 / UTM zone 18S | 1.5 cm |
-| 26708 | NAD27 / UTM zone 8N | 30 m |
-| 28193 | Palestine 1923 / Israeli CS Grid | 1.3 cm |
-| 30179 | Tokyo / Japan Plane Rectangular CS XIX | 1.3 cm |
-
 ## proj4js computes the string differently from PROJ
 
-PROJ, reading the library's string, lands within 1 cm of its own placement; proj4js, reading the same string,
-doesn't. The last column is how far proj4js puts the projection, without any datum shift, from PROJ's when it
-reads PROJ's own Proj4 string for the CRS instead.
+PROJ, reading the library's string, lands within 1 cm of where it reads the point back from the EPSG code;
+proj4js, reading the same string, doesn't. The last column is how far proj4js puts the projection, without any
+datum shift, from PROJ's when it reads PROJ's own Proj4 string for the CRS instead.
 
 | EPSG | Name | Method | Off by | Projection, proj4js with PROJ's string |
 |---|---|---|---|---|
-| 23700 | HD72 / EOV | Hotine Oblique Mercator (variant B) | 6.6 cm | under 1 mm |
+| 23700 | HD72 / EOV | Hotine Oblique Mercator (variant B) | 6.5 cm | under 1 mm |
 
 ## The string's projection differs from PROJ's
 
@@ -213,9 +190,10 @@ longitude rotation, or a shift where PROJ applies none.
 
 | EPSG | Name | Off by | PROJ at the centre | PROJ at the other point |
 |---|---|---|---|---|
+| 3069 | NAD27 / Wisconsin Transverse Mercator | 1.4 m | NAD27 to WGS 84 (6) | the same |
 | 4805 | MGI (Ferro) | 350 m | MGI (Ferro) to WGS 84 (1) | no shift (ballpark) |
 | 5337 | Aratu / UTM zone 25S | 230 m | Aratu to WGS 84 (20) | no shift (ballpark) |
-| 5643 | ED50 / SPBA LCC | 61 cm | ED50 to WGS 84 (2) | the same |
+| 5643 | ED50 / SPBA LCC | 1.2 m | ED50 to WGS 84 (17) | the same |
 | 20824 | Aratu / UTM zone 24S | 230 m | Aratu to WGS 84 (16) | no shift (ballpark) |
 | 21148 | Batavia / UTM zone 48S | 4.6 m | Batavia to WGS 84 (2) | the same |
 | 21150 | Batavia / UTM zone 50S | 4.2 m | Batavia to WGS 84 (1) | the same |
@@ -226,6 +204,7 @@ longitude rotation, or a shift where PROJ applies none.
 | 26759 | NAD27 / Florida West | 4.7 m | NAD27 to WGS 84 (4) | the same |
 | 26760 | NAD27 / Florida North | 5.1 m | NAD27 to WGS 84 (4) | the same |
 | 26782 | NAD27 / Louisiana South | 4.1 m | NAD27 to WGS 84 (6) | the same |
+| 32053 | NAD27 / Wisconsin Central | 1.4 m | NAD27 to WGS 84 (6) | the same |
 | 32099 | NAD27 / Louisiana Offshore | 3.8 m | NAD27 to WGS 84 (6) | the same |
 
 ## PROJ uses another transformation at the other point
@@ -235,6 +214,7 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 
 | EPSG | Name | Off by | PROJ at the centre | PROJ at the other point |
 |---|---|---|---|---|
+| 2065 | S-JTSK (Ferro) / Krovak | 1.9 m | S-JTSK (Ferro) to S-JTSK (1) + S-JTSK to WGS 84 (4) | S-JTSK (Ferro) to S-JTSK (1) + S-JTSK to WGS 84 (5) |
 | 2399 | Pulkovo 1942(83) / 3-degree Gauss-Kruger zone 5 | 3.3 m | Pulkovo 1942(83) to WGS 84 (1) | Pulkovo 1942(83) to WGS 84 (5) |
 | 2736 | Tete / UTM zone 36S | 22 m | Tete to WGS 84 (4) | Tete to WGS 84 (3) |
 | 2940 | Pulkovo 1942 / CS63 zone K3 | 2.7 m | Pulkovo 1942 to WGS 84 (20) | Pulkovo 1942 to WGS 84 (10) |
@@ -242,7 +222,6 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 | 3000 | Segara / NEIEZ | 7.1 m | Segara to WGS 84 (1) | Segara to WGS 84 (2) |
 | 3004 | Monte Mario / Italy zone 2 | 7.2 m | Monte Mario to WGS 84 (4) | Monte Mario to WGS 84 (3) |
 | 3063 | Azores Central 1995 / UTM zone 26N | 43 cm | Azores Central 1995 to WGS 84 (9) | Azores Central 1995 to WGS 84 (7) |
-| 3069 | NAD27 / Wisconsin Transverse Mercator | 1.4 m | NAD27 to WGS 84 (4) | NAD27 to WGS 84 (6) |
 | 3388 | Pulkovo 1942 / Caspian Sea Mercator | 4.8 m | Pulkovo 1942 to WGS 84 (10) | Pulkovo 1942 to WGS 84 (16) |
 | 3835 | Pulkovo 1942(83) / Gauss-Kruger zone 3 | 3.5 m | Pulkovo 1942(83) to WGS 84 (1) | Pulkovo 1942(83) to WGS 84 (5) |
 | 3906 | MGI 1901 | 1.1 m | MGI 1901 to WGS 84 (13) | MGI 1901 to WGS 84 (4) |
@@ -267,14 +246,15 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 | 4618 | SAD69 | 9.3 m | SAD69 to WGS 84 (16) | SAD69 to WGS 84 (1) |
 | 4630 | IGN72 Nuku Hiva | 160 m | IGN72 Nuku Hiva to WGS 84 (1) | IGN72 Nuku Hiva to WGS 84 (7) |
 | 4665 | Azores Central 1995 | 43 cm | Azores Central 1995 to WGS 84 (9) | Azores Central 1995 to WGS 84 (7) |
-| 5513 | S-JTSK / Krovak | 10 m | S-JTSK to WGS 84 (4) | S-JTSK to WGS 84 (3) |
-| 5514 | S-JTSK / Krovak East North | 10 m | S-JTSK to WGS 84 (4) | S-JTSK to WGS 84 (3) |
+| 5221 | S-JTSK (Ferro) / Krovak East North | 1.9 m | S-JTSK (Ferro) to S-JTSK (1) + S-JTSK to WGS 84 (4) | S-JTSK (Ferro) to S-JTSK (1) + S-JTSK to WGS 84 (5) |
+| 5513 | S-JTSK / Krovak | 1.9 m | S-JTSK to WGS 84 (4) | S-JTSK to WGS 84 (5) |
+| 5514 | S-JTSK / Krovak East North | 1.9 m | S-JTSK to WGS 84 (4) | S-JTSK to WGS 84 (5) |
 | 5665 | Pulkovo 1942(83) / Gauss-Kruger zone 3 (E-N) | 3.5 m | Pulkovo 1942(83) to WGS 84 (1) | Pulkovo 1942(83) to WGS 84 (5) |
 | 5675 | Pulkovo 1942(83) / 3-degree Gauss-Kruger zone 5 (E-N) | 3.3 m | Pulkovo 1942(83) to WGS 84 (1) | Pulkovo 1942(83) to WGS 84 (5) |
 | 5678 | DHDN / 3-degree Gauss-Kruger zone 4 (E-N) | 1.6 m | DHDN to WGS 84 (3) | DHDN to WGS 84 (2) |
 | 6316 | MGI 1901 / Balkans zone 7 | 1.6 km | MGI 1901 to WGS 84 (15) | MGI 1901 to WGS 84 (14) |
 | 7991 | NAD27 / MTM zone 10 | 18 m | NAD27 to WGS 84 (12) | NAD27 to WGS 84 (4) |
-| 8679 | MGI 1901 / Balkans zone 8 | 2.7 m | MGI 1901 to WGS 84 (15) | MGI 1901 to WGS 84 (10) |
+| 8679 | MGI 1901 / Balkans zone 8 | 2.6 m | MGI 1901 to WGS 84 (15) | MGI 1901 to WGS 84 (10) |
 | 9207 | VN-2000 / TM-3 104-30 | 83 cm | VN-2000 to WGS 84 (1) | VN-2000 to WGS 84 (2) |
 | 20136 | Adindan / UTM zone 36N | 4.8 m | Adindan to WGS 84 (4) | Adindan to WGS 84 (7) |
 | 20252 | AGD66 / AMG zone 52 | 2 m | AGD66 to WGS 84 (15) | AGD66 to WGS 84 (18) |
@@ -289,6 +269,7 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 | 22192 | Campo Inchauspe / Argentina 2 | 4.2 m | Campo Inchauspe to WGS 84 (2) | Campo Inchauspe to WGS 84 (1) |
 | 23033 | ED50 / UTM zone 33N | 99 cm | ED50 to WGS 84 (7) | ED50 to WGS 84 (2) |
 | 23034 | ED50 / UTM zone 34N | 2.8 m | ED50 to WGS 84 (7) | ED50 to WGS 84 (1) |
+| 23035 | ED50 / UTM zone 35N | 9.6 m | ED50 to WGS 84 (1) | ED50 to WGS 84 (30) |
 | 24377 | Kalianpur 1962 / India zone IIa | 4.9 m | Kalianpur 1962 to WGS 84 (1) | Kalianpur 1962 to WGS 84 (2) |
 | 24720 | La Canoa / UTM zone 20N | 5.6 m | La Canoa to WGS 84 (18) | La Canoa to WGS 84 (13) |
 | 24879 | PSAD56 / UTM zone 19S | 14 m | PSAD56 to WGS 84 (15) | PSAD56 to WGS 84 (16) |
@@ -299,8 +280,10 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 | 26711 | NAD27 / UTM zone 11N | 17 m | NAD27 to WGS 84 (13) | NAD27 to WGS 84 (6) |
 | 26718 | NAD27 / UTM zone 18N | 14 m | NAD27 to WGS 84 (13) | NAD27 to WGS 84 (4) |
 | 26719 | NAD27 / UTM zone 19N | 26 m | NAD27 to WGS 84 (13) | NAD27 to WGS 84 (12) |
+| 26722 | NAD27 / UTM zone 22N | 12 m | NAD27 to WGS 84 (3) | NAD27 to WGS 84 (12) |
 | 26731 | NAD27 / Alaska zone 1 | 30 m | NAD27 to WGS 84 (13) | NAD27 to WGS 84 (7) |
 | 26740 | NAD27 / Alaska zone 10 | 58 m | NAD27 to WGS 84 (21) | NAD27 to WGS 84 (22) |
+| 26794 | NAD27 / Mississippi East | 1.4 m | NAD27 to WGS 84 (4) | NAD27 to WGS 84 (6) |
 | 28232 | Pointe Noire / UTM zone 32S | 1.7 m | Pointe Noire to WGS 84 (1) | Pointe Noire to WGS 84 (3) |
 | 29189 | SAD69 / UTM zone 19S | 10 m | SAD69 to WGS 84 (17) | SAD69 to WGS 84 (18) |
 | 29871 | Timbalai 1948 / RSO Borneo (ch) | 3.4 m | Timbalai 1948 to WGS 84 (5) | Timbalai 1948 to WGS 84 (1) |
@@ -309,7 +292,6 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 | 31468 | DHDN / 3-degree Gauss-Kruger zone 4 | 1.6 m | DHDN to WGS 84 (3) | DHDN to WGS 84 (2) |
 | 32010 | NAD27 / New Hampshire | 19 m | NAD27 to WGS 84 (12) | NAD27 to WGS 84 (4) |
 | 32045 | NAD27 / Vermont | 19 m | NAD27 to WGS 84 (12) | NAD27 to WGS 84 (4) |
-| 32053 | NAD27 / Wisconsin Central | 1.4 m | NAD27 to WGS 84 (4) | NAD27 to WGS 84 (6) |
 | 32054 | NAD27 / Wisconsin South | 1.4 m | NAD27 to WGS 84 (4) | NAD27 to WGS 84 (6) |
 
 ## PROJ applies no datum shift at the other point
@@ -319,7 +301,6 @@ area, where PROJ falls back to its "ballpark" (no shift), while the library's on
 
 | EPSG | Name | Off by | PROJ at the centre | PROJ at the other point |
 |---|---|---|---|---|
-| 2065 | S-JTSK (Ferro) / Krovak | 100 m | S-JTSK (Ferro) to S-JTSK (1) + S-JTSK to WGS 84 (4) | no shift (ballpark) |
 | 2081 | Chos Malal 1914 / Argentina 2 | 110 m | Chos Malal 1914 to WGS 84 (3) | no shift (ballpark) |
 | 2403 | Beijing 1954 / 3-degree Gauss-Kruger zone 27 | 45 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |
 | 2404 | Beijing 1954 / 3-degree Gauss-Kruger zone 28 | 37 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |
@@ -351,7 +332,6 @@ area, where PROJ falls back to its "ballpark" (no shift), while the library's on
 | 4663 | Porto Santo 1995 | 550 m | Porto Santo 1995 to WGS 84 (3) | no shift (ballpark) |
 | 4680 | Nouakchott 1965 | 510 m | Nouakchott 1965 to WGS 84 (1) | no shift (ballpark) |
 | 4818 | S-JTSK (Ferro) | 100 m | S-JTSK (Ferro) to WGS 84 (2) | no shift (ballpark) |
-| 5221 | S-JTSK (Ferro) / Krovak East North | 100 m | S-JTSK (Ferro) to S-JTSK (1) + S-JTSK to WGS 84 (4) | no shift (ballpark) |
 | 5663 | Pulkovo 1942(58) / Gauss-Kruger zone 3 (E-N) | 130 m | Pulkovo 1942(58) to WGS 84 (1) | no shift (ballpark) |
 | 5672 | Pulkovo 1942(58) / 3-degree Gauss-Kruger zone 5 (E-N) | 130 m | Pulkovo 1942(58) to WGS 84 (1) | no shift (ballpark) |
 | 21414 | Beijing 1954 / Gauss-Kruger zone 14 | 47 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |
@@ -376,6 +356,7 @@ transformations don't cover), so the library, like PROJ there, applies no shift;
 | 4281 | Palestine 1923 | 76 m | no shift (ballpark) | Palestine 1923 to WGS 84 (1) |
 | 4421 | NAD83 / BLM 1N (ftUS) | 90 cm | no shift (ballpark) | NAD83 to WGS 84 (2) |
 | 5171 | Tokyo 1892 / Korea East Belt | 330 m | no shift (ballpark) | Tokyo 1892 to Korean 1985 (1) + Korean 1985 to WGS 84 (1) |
+| 5172 | Tokyo 1892 / Korea East Sea Belt | 300 m | no shift (ballpark) | Tokyo 1892 to Korean 1985 (1) + Korean 1985 to WGS 84 (1) |
 | 7142 | Palestine 1923 / Palestine Grid modified | 76 m | no shift (ballpark) | Palestine 1923 to WGS 84 (1) |
 | 20823 | Aratu / UTM zone 23S | 230 m | no shift (ballpark) | Aratu to WGS 84 (13) |
 | 21421 | Beijing 1954 / Gauss-Kruger zone 21 | 72 m | no shift (ballpark) | Beijing 1954 to WGS 84 (2) |
