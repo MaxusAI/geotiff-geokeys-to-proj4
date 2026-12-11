@@ -138,7 +138,8 @@ setting `PROJ_DATA_REF` to that commit compares the same version again.
 On `master`, `src/sql/EPSG` holds the EPSG version PROJ's data has (`PROJ_DATA_REF`), so the round trip compares the
 library and PROJ on the same EPSG data and this doesn't happen there. A newer EPSG version waits on the `epsg-next`
 branch, where this fallback applies, until PROJ takes it in; then `PROJ_DATA_REF` moves to PROJ's commit that has it,
-and the version goes to `master`.
+and the version goes to `master`. `epsg-next` takes `master` in with a merge; its round trip then writes its own
+`KNOWN_ISSUES.md`, tested-with block and badges (`MISSES=write`), which say that it falls back.
 
 ## Without Docker
 

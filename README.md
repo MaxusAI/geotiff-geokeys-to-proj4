@@ -58,9 +58,9 @@ Or just this library: `npm i geotiff-geokeys-to-proj4`.
 
 ### Tested versions
 
-proj4js 2.23.0 or newer and geotiff.js 2.1.0 or newer; the mappings come from EPSG v13.108. Older proj4js versions put
-more CRSs more than 1 cm from PROJ, and your PROJ may have an older EPSG dataset: [COMPATIBILITY.md](COMPATIBILITY.md)
-has the details.
+proj4js 2.23.0 or newer and geotiff.js 2.1.0 or newer; the mappings come from the EPSG version PROJ has taken in (the
+badges above). Older proj4js versions put more CRSs more than 1 cm from PROJ, and your PROJ may have an older EPSG
+dataset: [COMPATIBILITY.md](COMPATIBILITY.md) has the details.
 
 ## Example usage
 
@@ -271,8 +271,8 @@ those it doesn't support: why, whether the library could fix it, and what you ca
 
 ### Your PROJ may have an older EPSG dataset
 
-The mappings come from the EPSG version PROJ's maintainers have taken in (v13.108), while PROJ, and so pyproj, GDAL and
-QGIS, carries its own copy of the dataset, which can be older. Then the library and PROJ can disagree on a CRS.
+The mappings come from the EPSG version PROJ's maintainers have taken in, while PROJ, and so pyproj, GDAL and QGIS,
+carries its own copy of the dataset, which can be older. Then the library and PROJ can disagree on a CRS.
 [COMPATIBILITY.md](COMPATIBILITY.md#your-proj-may-have-an-older-epsg-dataset) says which PROJ has which version, and how
 to check yours.
 

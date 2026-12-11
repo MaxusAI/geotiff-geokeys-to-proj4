@@ -272,7 +272,7 @@ step_issues() {
   local write=()
   [ "${MISSES:-keep}" != "write" ] || write=(--write)
   npx tsx "$here/tested-with.ts" "$out/placements.json" "$out/tested-with.md" "$repo/COMPATIBILITY.md" \
-    "$repo/README.md" "${write[@]}" || rc=1
+    "$repo/README.md" ${write[@]+"${write[@]}"} || rc=1
   return "$rc"
 }
 
