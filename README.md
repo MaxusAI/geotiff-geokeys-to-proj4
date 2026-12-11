@@ -1,5 +1,10 @@
 # geotiff-geokeys-to-proj4
 
+> **This is MaxusAI's working fork of [matafokka/geotiff-geokeys-to-proj4](https://github.com/matafokka/geotiff-geokeys-to-proj4).**
+> We use it to try our pull requests to that library together, checked against PROJ, before each one goes upstream on
+> its own, and we'll delete it once they're all there. To use the library, use the original repository, or install
+> `geotiff-geokeys-to-proj4` from npm, which is published from it.
+
 <!-- badges: written by tools/proj-roundtrip from its last run; don't edit them by hand -->
 
 [![PROJ round trip](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/proj-roundtrip.yml/badge.svg?branch=master)](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/proj-roundtrip.yml)
