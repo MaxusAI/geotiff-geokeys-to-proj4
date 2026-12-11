@@ -124,22 +124,26 @@ and npm's latest release.
 ## When PROJ can't take an EPSG version in
 
 PROJ checks the EPSG data it imports, and a new EPSG release can fail those checks until PROJ adapts to it. EPSG
-v13.109 does: it adds the Helmert transformation EPSG:26016 under the same name as the concatenated operation
-EPSG:12172, `ITRF2020 to ETRS89-CHE [CHTRS95] (1)`. Both are current, and PROJ requires current operations to have
-different names. PROJ's development data (the default `PROJ_DATA_REF`) and its 9.9.1 release candidate have v13.108;
-PROJ 9.9.0, the latest release, ships v13.102.
+v13.109 did: it added the Helmert transformation EPSG:26016 under the same name as the concatenated operation
+EPSG:12172, `ITRF2020 to ETRS89-CHE [CHTRS95] (1)`. Both were current, and PROJ requires current operations to have
+different names. EPSG v13.111 renamed EPSG:26016 `(2)` (change request 2026.235, from a PROJ contributor), and PROJ's
+`build_db.py` imports it. PROJ's development data (the default `PROJ_DATA_REF`) and its 9.9.1 release candidate
+have v13.108; PROJ 9.9.0, the latest release, ships v13.102.
 
-With `PROJ_EPSG=auto`, the round trip then holds the library to PROJ's own data instead, and goes on. The `projdb`
-step says so, the summary shows PROJ's error, a GitHub Actions run shows a warning, and `KNOWN_ISSUES.md` names both
-EPSG versions. CRSs added to EPSG after PROJ's version aren't measured, and one EPSG has changed since is measured
-against PROJ's older definition. `PROJ_EPSG=import` stops at the error instead. Once PROJ has taken the version in,
-setting `PROJ_DATA_REF` to that commit compares the same version again.
+When the import fails and `PROJ_EPSG=auto`, the round trip holds the library to PROJ's own data instead, and goes
+on. The `projdb` step says so, the summary shows PROJ's error, a GitHub Actions run shows a warning, and
+`KNOWN_ISSUES.md` names both EPSG versions. CRSs added to EPSG after PROJ's version aren't measured, and one EPSG has
+changed since is measured against PROJ's older definition. `PROJ_EPSG=import` stops at the error instead. Once PROJ's
+maintainers have committed the version to PROJ's data, setting `PROJ_DATA_REF` to that commit compares the same
+version again.
 
 On `master`, `src/sql/EPSG` holds the EPSG version PROJ's data has (`PROJ_DATA_REF`), so the round trip compares the
 library and PROJ on the same EPSG data and this doesn't happen there. A newer EPSG version waits on the `epsg-next`
-branch, where this fallback applies, until PROJ takes it in; then `PROJ_DATA_REF` moves to PROJ's commit that has it,
+branch until PROJ's maintainers take it in (there the round trip imports it, and falls back as above when PROJ's
+checks refuse it); then `PROJ_DATA_REF` moves to PROJ's commit that has it,
 and the version goes to `master`. `epsg-next` takes `master` in with a merge; its round trip then writes its own
-`KNOWN_ISSUES.md`, tested-with block and badges (`MISSES=write`), which say that it falls back.
+`KNOWN_ISSUES.md`, tested-with block and badges (`MISSES=write`), which say which EPSG version PROJ read, and that it
+fell back when it did.
 
 ## Without Docker
 

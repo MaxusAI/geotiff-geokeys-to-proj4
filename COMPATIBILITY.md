@@ -51,11 +51,12 @@ Orthographic and Laborde), and a seventh (Azimuthal Equidistant) before 2.16.
 
 ## Your PROJ may have an older EPSG dataset
 
-The mappings come from the EPSG version that PROJ's maintainers have taken into PROJ's data, the one in the table above
-(on PROJ's development branch, and in PROJ 9.9.1's release candidate of 10 December 2026, v13.108), so the round trip
-compares the library and PROJ on the same EPSG data. A newer EPSG version waits on the `epsg-next` branch until PROJ
-takes it in: v13.109 does, as two current operations in it share a name, which PROJ's checks don't allow. It changes
-none of the library's strings.
+On `master`, the mappings come from the EPSG version that PROJ's maintainers have taken into PROJ's data (v13.108 on
+PROJ's development branch, and in PROJ 9.9.1's release candidate of 10 December 2026), so the round trip compares the
+library and PROJ on the same EPSG data. A newer EPSG version waits on the `epsg-next` branch until they take it in.
+There the round trip imports it into PROJ's data itself, and falls back to PROJ's own data when PROJ's checks refuse it:
+they refused v13.109, in which two current operations shared a name, and accept v13.111, in which EPSG renamed one.
+v13.111 changes none of the library's strings. Each branch's table above shows the versions it was tested with.
 
 PROJ, and so pyproj, GDAL and QGIS, carries its own copy of the dataset, and a released PROJ can be older: PROJ 9.9.0
 ships v13.102, which lacks 1,478 current EPSG CRSs this library knows (EPSG:10878, for example), and pyproj's wheels can
