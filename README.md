@@ -9,8 +9,8 @@
 
 [![PROJ round trip](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/proj-roundtrip.yml/badge.svg?branch=master)](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/proj-roundtrip.yml)
 [![geotiff.js versions](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/geotiff-js.yml/badge.svg?branch=master)](https://github.com/MaxusAI/geotiff-geokeys-to-proj4/actions/workflows/geotiff-js.yml)
-[![EPSG v13.109](https://img.shields.io/badge/EPSG-v13.109-blue)](COMPATIBILITY.md#tested-versions)
-[![PROJ 9.9.0 (EPSG v13.108)](https://img.shields.io/badge/PROJ-9.9.0%20%28EPSG%20v13.108%29-blue)](COMPATIBILITY.md#tested-versions)
+[![EPSG v13.111](https://img.shields.io/badge/EPSG-v13.111-blue)](COMPATIBILITY.md#tested-versions)
+[![PROJ 9.9.0 (EPSG v13.111)](https://img.shields.io/badge/PROJ-9.9.0%20%28EPSG%20v13.111%29-blue)](COMPATIBILITY.md#tested-versions)
 [![proj4js 2.23.0](https://img.shields.io/badge/proj4js-2.23.0-blue)](COMPATIBILITY.md#tested-versions)
 [![geotiff.js 3.0.5](https://img.shields.io/badge/geotiff.js-3.0.5-blue)](COMPATIBILITY.md#tested-versions)
 

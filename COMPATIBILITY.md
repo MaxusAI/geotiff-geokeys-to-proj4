@@ -13,8 +13,8 @@ The round trip writes this from its last run, and CI fails when it no longer mat
 
 | | Version |
 |---|---|
-| EPSG dataset, in the mappings | v13.109 |
-| PROJ, the reference | 9.9.0, reading EPSG v13.108 (PROJ's data at 4f49290), with no grid files |
+| EPSG dataset, in the mappings | v13.111 |
+| PROJ, the reference | 9.9.0, reading EPSG v13.111 (PROJ's data at 4f49290 with EPSG v13.111 imported), with no grid files |
 | proj4js | 2.23.0 |
 | geotiff.js | 3.0.5 |
 
