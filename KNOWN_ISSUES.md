@@ -12,8 +12,8 @@ v13.108 aren't measured (see [the round trip's README](tools/proj-roundtrip/READ
 
 | | CRSs |
 |---|---|
-| Within 1 cm of PROJ | 7,200 |
-| More than 1 cm off | 272 |
+| Within 1 cm of PROJ | 7,232 |
+| More than 1 cm off | 240 |
 | Not supported | 19 |
 
 ## Why, and what you can do
@@ -22,13 +22,13 @@ v13.108 aren't measured (see [the round trip's README](tools/proj-roundtrip/READ
 |---|---|---|---|
 | [Only the round trip's own measurement floor](#only-the-round-trips-own-measurement-floor) | 17 | Not needed: the library agrees with PROJ | Nothing |
 | [proj4js computes the string differently from PROJ](#proj4js-computes-the-string-differently-from-proj) | 1 | In proj4js, or in the library's string (see the last column) | Use PROJ for these CRSs; report them to proj4js |
-| [The string's projection differs from PROJ's](#the-strings-projection-differs-from-projs) | 35 | Yes, in the library's string | Use PROJ for these CRSs |
+| [The string's projection differs from PROJ's](#the-strings-projection-differs-from-projs) | 1 | Yes, in the library's string | Use PROJ for these CRSs |
 | [PROJ uses a method `+towgs84` can't carry exactly](#proj-uses-a-method-towgs84-cant-carry-exactly) | 11 | Not exactly: no `+towgs84` reproduces it, though one fitted to a small area can come close | Use PROJ, or give your data's region a `+towgs84` fitted to it |
 | [PROJ uses a Molodensky-Badekas transformation the library doesn't convert](#proj-uses-a-molodensky-badekas-transformation-the-library-doesnt-convert) | 28 | Only if the EPSG terms of use allow converting it (see the text) | Give your data's region the converted `+towgs84`, or use PROJ |
 | [PROJ uses a chain of transformations the library doesn't build yet](#proj-uses-a-chain-of-transformations-the-library-doesnt-build-yet) | 10 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
 | [PROJ runs a transformation with rotations backwards, which the library leaves out](#proj-runs-a-transformation-with-rotations-backwards-which-the-library-leaves-out) | 23 | Only if the EPSG terms of use allow reversing it (see the text) | Give your data's region its own `+towgs84`, or use PROJ |
 | [The library's datum shift differs from PROJ's at the centre](#the-librarys-datum-shift-differs-from-projs-at-the-centre) | 14 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
-| [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 74 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
+| [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 76 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
 | [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 40 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
 | [The library applies no datum shift, PROJ does](#the-library-applies-no-datum-shift-proj-does) | 19 | Only by departing from PROJ's choice at the centre | Give your data's region its own `+towgs84`, or use PROJ |
 | [Not supported by the library](#not-supported-by-the-library) | 19 | Yes, in the library's mappings, where proj4js has the projection | Use PROJ |
@@ -88,45 +88,10 @@ point on the CRS's own datum, and PROJ itself, reading the string, is off too, s
 projection differently from EPSG's definition. The last column is how far proj4js puts the projection from
 PROJ's when it reads PROJ's own Proj4 string for the CRS instead: where that is within 1 cm, the library can
 write the projection as PROJ does.
-22 of these 35 use Hotine Oblique Mercator (variant A).
 
 | EPSG | Name | Method | Off by | Projection, proj4js with PROJ's string |
 |---|---|---|---|---|
-| 3078 | NAD83 / Michigan Oblique Mercator | Hotine Oblique Mercator (variant A) | 7,800 km | under 1 mm |
-| 3079 | NAD83(HARN) / Michigan Oblique Mercator | Hotine Oblique Mercator (variant A) | 7,800 km | under 1 mm |
-| 3167 | Kertau (RSO) / RSO Malaya (ch) | Hotine Oblique Mercator (variant A) | 550 km | under 1 mm |
-| 3168 | Kertau (RSO) / RSO Malaya (m) | Hotine Oblique Mercator (variant A) | 550 km | under 1 mm |
-| 3375 | GDM2000 / Peninsula RSO | Hotine Oblique Mercator (variant A) | 550 km | under 1 mm |
-| 3376 | GDM2000 / East Malaysia BRSO | Hotine Oblique Mercator (variant A) | 740 km | under 1 mm |
-| 3388 | Pulkovo 1942 / Caspian Sea Mercator | Mercator (variant B) | 1,000 km | under 1 mm |
-| 3468 | NAD83(NSRS2007) / Alaska zone 1 | Hotine Oblique Mercator (variant A) | 7,300 km | under 1 mm |
-| 3591 | NAD83(NSRS2007) / Michigan Oblique Mercator | Hotine Oblique Mercator (variant A) | 7,800 km | under 1 mm |
-| 3994 | WGS 84 / Mercator 41 | Mercator (variant B) | 1,800 km | under 1 mm |
-| 5247 | GDBD2009 / Brunei BRSO | Hotine Oblique Mercator (variant A) | 740 km | under 1 mm |
-| 5472 | Panama-Colon 1911 / Panama Polyconic | American Polyconic | 3,800 km | under 1 mm |
-| 5641 | SIRGAS 2000 / Brazil Mercator | Mercator (variant B) | 230 m | under 1 mm |
-| 6394 | NAD83(2011) / Alaska zone 1 | Hotine Oblique Mercator (variant A) | 7,300 km | under 1 mm |
-| 6497 | NAD83(2011) / Michigan Oblique Mercator | Hotine Oblique Mercator (variant A) | 7,800 km | under 1 mm |
-| 6808 | NAD83(CORS96) / Oregon Columbia River West zone (m) | Hotine Oblique Mercator (variant A) | 7,200 km | under 1 mm |
-| 6809 | NAD83(CORS96) / Oregon Columbia River West zone (ft) | Hotine Oblique Mercator (variant A) | 7,200 km | under 1 mm |
-| 6810 | NAD83(2011) / Oregon Columbia River West zone (m) | Hotine Oblique Mercator (variant A) | 7,200 km | under 1 mm |
-| 6811 | NAD83(2011) / Oregon Columbia River West zone (ft) | Hotine Oblique Mercator (variant A) | 7,200 km | under 1 mm |
-| 6840 | NAD83(CORS96) / Oregon Coast zone (m) | Hotine Oblique Mercator (variant A) | 7,300 km | under 1 mm |
-| 6841 | NAD83(CORS96) / Oregon Coast zone (ft) | Hotine Oblique Mercator (variant A) | 7,300 km | under 1 mm |
-| 6842 | NAD83(2011) / Oregon Coast zone (m) | Hotine Oblique Mercator (variant A) | 7,300 km | under 1 mm |
-| 6843 | NAD83(2011) / Oregon Coast zone (ft) | Hotine Oblique Mercator (variant A) | 7,300 km | under 1 mm |
-| 8441 | Tananarive / Laborde Grid | Laborde Oblique Mercator | 4,900 km | under 1 mm |
 | 9311 | NAD27 / US National Atlas Equal Area | Lambert Azimuthal Equal Area (Spherical) | 12 km | fails |
-| 24370 | Kalianpur 1880 / India zone 0 | Lambert Conic Conformal (1SP) | 2,100 km | under 1 mm |
-| 24371 | Kalianpur 1880 / India zone I | Lambert Conic Conformal (1SP) | 2,100 km | under 1 mm |
-| 24372 | Kalianpur 1880 / India zone IIa | Lambert Conic Conformal (1SP) | 1,700 km | under 1 mm |
-| 24373 | Kalianpur 1880 / India zone IIIa | Lambert Conic Conformal (1SP) | 1,800 km | under 1 mm |
-| 24374 | Kalianpur 1880 / India zone IVa | Lambert Conic Conformal (1SP) | 1,700 km | under 1 mm |
-| 24382 | Kalianpur 1880 / India zone IIb | Lambert Conic Conformal (1SP) | 2,000 km | under 1 mm |
-| 26731 | NAD27 / Alaska zone 1 | Hotine Oblique Mercator (variant A) | 7,300 km | under 1 mm |
-| 26931 | NAD83 / Alaska zone 1 | Hotine Oblique Mercator (variant A) | 7,300 km | under 1 mm |
-| 29701 | Tananarive (Paris) / Laborde Grid | Laborde Oblique Mercator | 4,600 km | under 1 mm |
-| 29874 | Timbalai 1948 / RSO Sarawak LSD (m) | Hotine Oblique Mercator (variant A) | 740 km | under 1 mm |
 
 ## PROJ uses a method `+towgs84` can't carry exactly
 
@@ -278,6 +243,7 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 | 3004 | Monte Mario / Italy zone 2 | 7.2 m | Monte Mario to WGS 84 (4) | Monte Mario to WGS 84 (3) |
 | 3063 | Azores Central 1995 / UTM zone 26N | 43 cm | Azores Central 1995 to WGS 84 (9) | Azores Central 1995 to WGS 84 (7) |
 | 3069 | NAD27 / Wisconsin Transverse Mercator | 1.4 m | NAD27 to WGS 84 (4) | NAD27 to WGS 84 (6) |
+| 3388 | Pulkovo 1942 / Caspian Sea Mercator | 4.8 m | Pulkovo 1942 to WGS 84 (10) | Pulkovo 1942 to WGS 84 (16) |
 | 3835 | Pulkovo 1942(83) / Gauss-Kruger zone 3 | 3.5 m | Pulkovo 1942(83) to WGS 84 (1) | Pulkovo 1942(83) to WGS 84 (5) |
 | 3906 | MGI 1901 | 1.1 m | MGI 1901 to WGS 84 (13) | MGI 1901 to WGS 84 (4) |
 | 4127 | Tete | 22 m | Tete to WGS 84 (4) | Tete to WGS 84 (3) |
@@ -333,6 +299,7 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 | 26711 | NAD27 / UTM zone 11N | 17 m | NAD27 to WGS 84 (13) | NAD27 to WGS 84 (6) |
 | 26718 | NAD27 / UTM zone 18N | 14 m | NAD27 to WGS 84 (13) | NAD27 to WGS 84 (4) |
 | 26719 | NAD27 / UTM zone 19N | 26 m | NAD27 to WGS 84 (13) | NAD27 to WGS 84 (12) |
+| 26731 | NAD27 / Alaska zone 1 | 30 m | NAD27 to WGS 84 (13) | NAD27 to WGS 84 (7) |
 | 26740 | NAD27 / Alaska zone 10 | 58 m | NAD27 to WGS 84 (21) | NAD27 to WGS 84 (22) |
 | 28232 | Pointe Noire / UTM zone 32S | 1.7 m | Pointe Noire to WGS 84 (1) | Pointe Noire to WGS 84 (3) |
 | 29189 | SAD69 / UTM zone 19S | 10 m | SAD69 to WGS 84 (17) | SAD69 to WGS 84 (18) |
