@@ -974,8 +974,6 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "2982": "+proj=tmerc +lat_0=0 +lon_0=165 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=-11.64,-348.6,291.98",
   "2983": "+proj=tmerc +lat_0=0 +lon_0=165 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
   "2984": "+proj=lcc +lat_0=-21.5 +lon_0=166 +lat_1=-20.666666666667 +lat_2=-22.333333333333 +x_0=400000 +y_0=300000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0",
-  "2985": "+proj=stere +lat_ts=-67 +lon_0=140 +x_0=300000 +y_0=-2299363.487830601 +lat_0=-90 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=365,194,166",
-  "2986": "+proj=stere +lat_ts=-67 +lon_0=140 +x_0=300000 +y_0=-2299363.487830601 +lat_0=-90 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=325,154,172",
   "2987": "+proj=tmerc +lat_0=0 +lon_0=-57 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=clrk66 +a=6378206.4 +b=6356583.8 +pm=0 +towgs84=11.363,424.148,373.13",
   "2988": "+proj=tmerc +lat_0=0 +lon_0=-177 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=intl +a=6378388 +b=6356911.9461279465 +pm=0 +towgs84=253,-132,-127",
   "2989": "+proj=tmerc +lat_0=0 +lon_0=-63 +k_0=0.9996 +x_0=500000 +y_0=0 +ellps=WGS84 +a=6378137 +b=6356752.314245179 +pm=0",
@@ -4548,7 +4546,6 @@ export const UncompressedCRS: Record<string, string | number | CRSObj | undefine
   "7079": "+proj=tmerc +lat_0=0 +lon_0=69 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7080": "+proj=tmerc +lat_0=0 +lon_0=75 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7081": "+proj=tmerc +lat_0=0 +lon_0=81 +k_0=0.9996 +x_0=500000 +y_0=10000000 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
-  "7082": "+proj=stere +lat_ts=-67 +lon_0=140 +x_0=300000 +y_0=-2299235.007854324 +lat_0=-90 +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7084": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
   "7085": {
     "p": "+proj=longlat +ellps=GRS80 +a=6378137 +b=6356752.314140356 +pm=0 +towgs84=0,0,0",
