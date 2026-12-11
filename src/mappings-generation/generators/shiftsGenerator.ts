@@ -4,6 +4,7 @@ import type { Generator } from "@/mappings-generation/generators/mappingGenerato
 import { once } from "@/shared/utils/misc";
 import { conversionsGenerator, operationParameters } from "@/mappings-generation/generators/conversionsGenerator";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
+import { toDeg } from "@/mappings-generation/generators/utils/toDeg";
 
 // Datum shifts to WGS 84 ("+towgs84") from the EPSG dataset's own transformations, chosen the way PROJ chooses one.
 //
@@ -14,7 +15,8 @@ import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator"
 // 1. Candidates are the transformations from the CRS's datum to WGS 84 whose area of use overlaps the CRS's area:
 //    EPSG's Helmert transformations, EPSG's concatenated operations made of them, or, if EPSG links the datum to
 //    WGS 84 in no way at all, a chain through another datum. A longitude rotation in a chain only changes the prime
-//    meridian, which is "+pm". Superseded and deprecated transformations are left out, as PROJ leaves them out.
+//    meridian, which is "+pm"; where it rotates by another amount than the datum's prime meridian, its own amount is
+//    written. Superseded and deprecated transformations are left out, as PROJ leaves them out.
 //    For a projected or geographic 2D CRS, geocentric and geographic 3D transformations count only when no geographic
 //    2D one overlaps its area: PROJ goes through the datum's geocentric and 3D CRS only when it finds nothing between
 //    the geographic 2D CRS.
@@ -22,8 +24,9 @@ import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator"
 //    better accuracy, then fewer transformations, then a shift of zero (fewer pipeline steps), then the shorter name,
 //    then the name that sorts last.
 // 3. At the centre, the first candidate whose area contains it is taken, unless a later one is more accurate, or as
-//    accurate with a smaller area (an offshore one doesn't replace another). If none contains the centre, PROJ uses
-//    no shift there ("ballpark"), and neither does the string.
+//    accurate with a smaller area. An offshore one doesn't replace another: one whose area's description (not its
+//    shorter name) says "- offshore", as PROJ reads it. If none contains the centre, PROJ uses no shift there
+//    ("ballpark"), and neither does the string.
 //
 // Values are written as EPSG gives them, changed only as the EPSG Dataset Terms of Use permit (Table 1): units are
 // converted to metres, arc-seconds and parts per million, Coordinate Frame rotations have their signs reversed to
@@ -50,9 +53,17 @@ import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator"
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L140-L160
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L119-L127
 // - The choice at a point (pj_get_suggested_operation; the generator leaves out its special cases for unknown area
-//   names, NAD83 HARN, GDA94 and GDA2020), and what counts as offshore:
+//   names, NAD83 HARN, GDA94 and GDA2020), and what counts as offshore, read from the area's description:
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/trans.cpp#L47-L175
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/coord_operation.cpp#L88
+//   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L4585-L4586
+//   https://github.com/OSGeo/PROJ/blob/9.9.0/scripts/build_db.py#L138
+// - The area PROJ gives a chain through another datum, which it builds from a projected CRS and then inverts, and
+//   names after the step whose area lies within the other's:
+//   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L3703-L3707
+//   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L529-L555
+//   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/metadata.cpp#L284-L331
+//   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/metadata.cpp#L889-L910
 // - No shift where nothing covers the point (the "ballpark" geographic offset):
 //   https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L2298-L2349
 // - Coordinate Frame rotations written as Position Vector ones, as PROJ writes +towgs84:
@@ -76,6 +87,9 @@ export interface Shift {
 
   /** Name of the transformation (used for ranking only, as PROJ does) */
   name: string;
+
+  /** Longitude rotation in degrees, if the transformation rotates longitude first */
+  lon?: number;
 
   /** Number of transformations PROJ concatenates for it, relative to PROJ's count (used for ranking only) */
   steps: number;
@@ -103,6 +117,9 @@ const HELMERT = [...TRANSLATIONS, ...POSITION_VECTOR, ...COORDINATE_FRAME];
 
 /** Changes only the prime meridian */
 const LONGITUDE_ROTATION = 9601;
+
+/** Longitude offset, the parameter of a longitude rotation */
+const LONGITUDE_OFFSET = 8602;
 
 /**
  * Methods between geographic 2D CRS: translations, Position Vector, Coordinate Frame, longitude rotation. The 2D rule
@@ -136,12 +153,16 @@ interface OpRow {
   s: number | null;
   e: number | null;
   n: number | null;
-  extent_name: string | null;
+  area: string | null;
 }
 
 interface Step {
   /** Parameters in the forward direction: dX, dY, dZ, rX, rY, rZ, dS. Undefined for a longitude rotation. */
   v?: number[];
+
+  /** Longitude rotation in degrees, before the parameters. Undefined if there is none. */
+  lon?: number;
+
   acc: number | null;
   name: string;
   steps: number;
@@ -195,6 +216,12 @@ function toParameters(row: OpRow) {
   return values;
 }
 
+/** A longitude rotation in degrees, or undefined if its value or unit is unknown */
+function toRotation(row: OpRow) {
+  const offset = operationParameters[row.code]?.find((p) => p.f1 === LONGITUDE_OFFSET);
+  return offset && offset.f2 !== null && offset.f3 !== null ? toDeg(offset.f2, offset.f3) : undefined;
+}
+
 /** The parameters from the other end, or undefined if they can't be reversed exactly */
 function reverse(v: number[]) {
   return v.slice(3).some((x) => x !== 0) ? undefined : v.map((x) => clean(-x));
@@ -202,6 +229,21 @@ function reverse(v: number[]) {
 
 function sum(a: number[], b: number[]) {
   return a.map((x, i) => clean(x + b[i]));
+}
+
+/**
+ * One step after the other, or undefined if a longitude rotation would come after a shift: "+pm" is applied before
+ * "+towgs84", so a rotation can only come first. (No EPSG concatenated operation has one later.)
+ */
+function chain(a: Pick<Step, "v" | "lon">, b: Pick<Step, "v" | "lon">): Pick<Step, "v" | "lon"> | undefined {
+  if (b.lon !== undefined && a.v?.some((x) => x !== 0)) {
+    return;
+  }
+
+  return {
+    v: a.v && b.v ? sum(a.v, b.v) : (a.v ?? b.v),
+    lon: a.lon === undefined ? b.lon : b.lon === undefined ? a.lon : a.lon + b.lon,
+  };
 }
 
 function toTowgs84(v: number[]) {
@@ -247,6 +289,21 @@ function intersect(a: Box, b: Box): Box | undefined {
   }
 
   return best;
+}
+
+/** Whether the inner box lies within the outer one, as PROJ tells: a box around the world contains any other */
+function within(outer: Box, inner: Box) {
+  if (inner.s < outer.s || inner.n > outer.n) {
+    return false;
+  }
+
+  if (outer.w === -180 && outer.e === 180) {
+    return inner.w !== inner.e;
+  }
+
+  const [ow, oe] = span(outer);
+  const [iw, ie] = span(inner);
+  return [-360, 0, 360].some((k) => iw + k >= ow && ie + k <= oe);
 }
 
 function contains(box: Box, lon: number, lat: number) {
@@ -331,7 +388,7 @@ async function generate() {
       ext.bbox_south_bound_lat AS s,
       ext.bbox_east_bound_lon AS e,
       ext.bbox_north_bound_lat AS n,
-      ext.extent_name
+      ext.extent_description AS area
     FROM ${ARGS.schema}.epsg_coordoperation op
       LEFT JOIN LATERAL (
         SELECT e.* FROM ${ARGS.schema}.epsg_usage u
@@ -389,13 +446,17 @@ async function generate() {
       steps: 1,
       geog2D: GEOG2D.has(row.method),
       box: { w: row.w, s: row.s, e: row.e, n: row.n },
-      offshore: (row.extent_name ?? "").includes("- offshore"),
+      offshore: (row.area ?? "").includes("- offshore"),
       source: row.source,
       target: row.target,
     };
 
     if (row.method === LONGITUDE_ROTATION) {
-      steps[row.code] = step;
+      const lon = toRotation(row);
+
+      if (lon !== undefined) {
+        steps[row.code] = { ...step, lon };
+      }
     } else {
       const v = toParameters(row);
 
@@ -434,8 +495,14 @@ async function generate() {
 
     const back = step.v ? reverse(step.v) : undefined;
 
-    if (!step.v || back) {
-      add(to, from, { ...step, v: back, name: "Inverse of " + step.name });
+    // A rotation and a shift reversed would put the rotation last
+    if ((!step.v || back) && (step.lon === undefined || !back?.some((x) => x !== 0))) {
+      add(to, from, {
+        ...step,
+        v: back,
+        lon: step.lon === undefined ? undefined : -step.lon,
+        name: "Inverse of " + step.name,
+      });
     }
   }
 
@@ -467,34 +534,29 @@ async function generate() {
       continue;
     }
 
-    let v = [0, 0, 0, 0, 0, 0, 0];
-    let ok = true;
+    let sofar: Pick<Step, "v" | "lon"> | undefined = { v: [0, 0, 0, 0, 0, 0, 0] };
     let geog2D = true;
 
     for (const stepCode of path) {
       const step = steps[stepCode];
+      sofar = step ? chain(sofar, step) : undefined;
 
-      if (!step) {
-        ok = false;
+      if (!step || !sofar) {
         break;
-      }
-
-      if (step.v) {
-        v = sum(v, step.v);
       }
 
       geog2D &&= step.geog2D;
     }
 
-    if (ok) {
+    if (sofar) {
       addBothWays({
-        v,
+        ...sofar,
         acc: op.accuracy,
         name: op.name,
         steps: path.length,
         geog2D,
         box: { w: op.w, s: op.s, e: op.e, n: op.n },
-        offshore: (op.extent_name ?? "").includes("- offshore"),
+        offshore: (op.area ?? "").includes("- offshore"),
         source: op.source,
         target: op.target,
       });
@@ -522,19 +584,27 @@ async function generate() {
         for (const first of direct[key]!) {
           for (const second of direct[`${via}>${WGS84_DATUM}`] ?? []) {
             const box = intersect(first.box, second.box);
+            const both = second.v ? chain(first, second) : undefined;
 
-            if (!box || !second.v) {
+            if (!box || !both) {
               continue;
             }
 
             found.push({
-              v: first.v ? sum(first.v, second.v) : second.v,
+              ...both,
               acc: first.acc !== null && second.acc !== null ? first.acc + second.acc : null,
               name: first.name + " + " + second.name,
               steps: first.steps + second.steps,
               geog2D: first.geog2D && second.geog2D,
               box,
-              offshore: first.offshore || second.offshore,
+              // PROJ names a chain's area after the step whose area lies within the other's, or gives it no name, so
+              // only that step can make the chain offshore. Where both areas are the same, that's the step to WGS 84
+              // for a projected CRS (PROJ joins the steps from the CRS, then inverts them) and the datum's own step for
+              // a geographic one; the generator takes the projected CRS's. (No two such steps in EPSG v13.108 differ
+              // in being offshore.)
+              offshore: within(first.box, second.box)
+                ? second.offshore
+                : within(second.box, first.box) && first.offshore,
             });
           }
         }
@@ -548,6 +618,7 @@ async function generate() {
         t: toTowgs84(step.v!),
         acc: step.acc,
         name: step.name,
+        lon: step.lon,
         steps: step.steps,
         geog2D: step.geog2D,
         box: step.box,
@@ -557,6 +628,18 @@ async function generate() {
   }
 }
 
+/** A datum's way to WGS 84 */
+export interface Choice {
+  /** "+towgs84" value; empty if PROJ shifts nothing there */
+  towgs84: string;
+
+  /**
+   * Longitude rotation in degrees that PROJ applies first, if its transformation has one: the "+pm" to write where it
+   * differs from the datum's prime meridian
+   */
+  pm?: number;
+}
+
 /**
  * Chooses a datum's shift to WGS 84 for an area, as PROJ would at the area's centre.
  *
@@ -564,10 +647,10 @@ async function generate() {
  * @param box Area of use of the CRS (or of the datum)
  * @param from2D Whether the CRS is projected or geographic 2D (or it's a datum): then geocentric and geographic 3D
  * transformations count only when no geographic 2D one overlaps the area, as PROJ looks for them only then
- * @returns "+towgs84" value; an empty string if PROJ shifts nothing there; or `undefined` if the EPSG dataset has no
+ * @returns The shift, with no "+towgs84" value if PROJ shifts nothing there; or `undefined` if the EPSG dataset has no
  * transformation for this datum
  */
-export function chooseShift(datum: number, box: Box, from2D = true): string | undefined {
+export function chooseShift(datum: number, box: Box, from2D = true): Choice | undefined {
   const overlapping = (shiftsOfDatum[datum] ?? [])
     .map((shift) => ({ shift, overlap: intersect(shift.box, box) }))
     .filter((c) => c.overlap)
@@ -645,7 +728,21 @@ export function chooseShift(datum: number, box: Box, from2D = true): string | un
   }
 
   // None contains the centre: there PROJ uses its "ballpark" transformation, which doesn't shift the datum
-  return best ? best.shift.t : "";
+  return best ? { towgs84: best.shift.t, pm: best.shift.lon } : { towgs84: "" };
+}
+
+/**
+ * The "+pm" value to write: the datum's prime meridian, or the longitude rotation of PROJ's transformation where that
+ * differs from it. (EPSG:3913, "MGI (Ferro) to MGI 1901 (1)", rotates by 17°39'46.02" W where Ferro is at 17°40' W.)
+ *
+ * @param pm The datum's "+pm" value in degrees, if any
+ * @param shift The chosen shift
+ */
+export function primeMeridian(pm: string | undefined, shift: Choice | undefined) {
+  const lon = shift?.pm;
+
+  // The same angle given in another unit can differ in its last digits: only a real difference counts
+  return lon === undefined || Math.abs(lon - Number(pm ?? 0)) < 1e-9 ? pm : String(lon);
 }
 
 export const shiftsGenerator: Generator<never> = {

@@ -18,8 +18,8 @@ carry PROJ's own asymmetry.
 
 | | CRSs |
 |---|---|
-| Within 1 cm of PROJ | 7,245 |
-| More than 1 cm off | 227 |
+| Within 1 cm of PROJ | 7,251 |
+| More than 1 cm off | 221 |
 | Not supported | 19 |
 
 ## Why, and what you can do
@@ -32,9 +32,9 @@ carry PROJ's own asymmetry.
 | [PROJ uses a Molodensky-Badekas transformation the library doesn't convert](#proj-uses-a-molodensky-badekas-transformation-the-library-doesnt-convert) | 28 | Only if the EPSG terms of use allow converting it (see the text) | Give your data's region the converted `+towgs84`, or use PROJ |
 | [PROJ uses a chain of transformations the library doesn't build yet](#proj-uses-a-chain-of-transformations-the-library-doesnt-build-yet) | 10 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
 | [PROJ runs a transformation with rotations backwards, which the library leaves out](#proj-runs-a-transformation-with-rotations-backwards-which-the-library-leaves-out) | 23 | Only if the EPSG terms of use allow reversing it (see the text) | Give your data's region its own `+towgs84`, or use PROJ |
-| [The library's datum shift differs from PROJ's at the centre](#the-librarys-datum-shift-differs-from-projs-at-the-centre) | 16 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
-| [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 79 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
-| [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 38 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
+| [The library's datum shift differs from PROJ's at the centre](#the-librarys-datum-shift-differs-from-projs-at-the-centre) | 3 | Yes, in the library's generator | Give your data's region its own `+towgs84`, or use PROJ |
+| [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 82 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
+| [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 42 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
 | [The library applies no datum shift, PROJ does](#the-library-applies-no-datum-shift-proj-does) | 20 | Only by departing from PROJ's choice at the centre | Give your data's region its own `+towgs84`, or use PROJ |
 | [Not supported by the library](#not-supported-by-the-library) | 19 | Yes, in the library's mappings, where proj4js has the projection | Use PROJ |
 
@@ -191,21 +191,8 @@ longitude rotation, or a shift where PROJ applies none.
 | EPSG | Name | Off by | PROJ at the centre | PROJ at the other point |
 |---|---|---|---|---|
 | 3069 | NAD27 / Wisconsin Transverse Mercator | 1.4 m | NAD27 to WGS 84 (6) | the same |
-| 4805 | MGI (Ferro) | 350 m | MGI (Ferro) to WGS 84 (1) | no shift (ballpark) |
-| 5337 | Aratu / UTM zone 25S | 230 m | Aratu to WGS 84 (20) | no shift (ballpark) |
-| 5643 | ED50 / SPBA LCC | 1.2 m | ED50 to WGS 84 (17) | the same |
-| 20824 | Aratu / UTM zone 24S | 230 m | Aratu to WGS 84 (16) | no shift (ballpark) |
-| 21148 | Batavia / UTM zone 48S | 4.6 m | Batavia to WGS 84 (2) | the same |
-| 21150 | Batavia / UTM zone 50S | 4.2 m | Batavia to WGS 84 (1) | the same |
-| 23029 | ED50 / UTM zone 29N | 170 m | ED50 to WGS 84 (17) | no shift (ballpark) |
-| 23030 | ED50 / UTM zone 30N | 1.5 m | ED50 to WGS 84 (6) | ED50 to WGS 84 (17) |
-| 23031 | ED50 / UTM zone 31N | 2.1 m | ED50 to WGS 84 (1) | ED50 to WGS 84 (17) |
-| 23032 | ED50 / UTM zone 32N | 92 cm | ED50 to WGS 84 (7) | ED50 to WGS 84 (17) |
-| 26759 | NAD27 / Florida West | 4.7 m | NAD27 to WGS 84 (4) | the same |
-| 26760 | NAD27 / Florida North | 5.1 m | NAD27 to WGS 84 (4) | the same |
-| 26782 | NAD27 / Louisiana South | 4.1 m | NAD27 to WGS 84 (6) | the same |
+| 5643 | ED50 / SPBA LCC | 1.6 m | ED50 to WGS 84 (17) | the same |
 | 32053 | NAD27 / Wisconsin Central | 1.4 m | NAD27 to WGS 84 (6) | the same |
-| 32099 | NAD27 / Louisiana Offshore | 3.8 m | NAD27 to WGS 84 (6) | the same |
 
 ## PROJ uses another transformation at the other point
 
@@ -267,6 +254,9 @@ would at the centre of the CRS's area, and matches PROJ there. At the other poin
 | 21896 | Bogota 1975 / Colombia West zone | 9.5 m | Bogota 1975 to WGS 84 (7) | Bogota 1975 to WGS 84 (9) |
 | 21897 | Bogota 1975 / Colombia Bogota zone | 8.1 m | Bogota 1975 to WGS 84 (10) | Bogota 1975 to WGS 84 (9) |
 | 22192 | Campo Inchauspe / Argentina 2 | 4.2 m | Campo Inchauspe to WGS 84 (2) | Campo Inchauspe to WGS 84 (1) |
+| 23030 | ED50 / UTM zone 30N | 1 m | ED50 to WGS 84 (6) | ED50 to WGS 84 (17) |
+| 23031 | ED50 / UTM zone 31N | 96 cm | ED50 to WGS 84 (1) | ED50 to WGS 84 (17) |
+| 23032 | ED50 / UTM zone 32N | 2.4 m | ED50 to WGS 84 (7) | ED50 to WGS 84 (17) |
 | 23033 | ED50 / UTM zone 33N | 99 cm | ED50 to WGS 84 (7) | ED50 to WGS 84 (2) |
 | 23034 | ED50 / UTM zone 34N | 2.8 m | ED50 to WGS 84 (7) | ED50 to WGS 84 (1) |
 | 23035 | ED50 / UTM zone 35N | 9.6 m | ED50 to WGS 84 (1) | ED50 to WGS 84 (30) |
@@ -331,13 +321,17 @@ area, where PROJ falls back to its "ballpark" (no shift), while the library's on
 | 4420 | NAD83 / BLM 60N (ftUS) | 1 m | NAD83 to WGS 84 (2) | no shift (ballpark) |
 | 4663 | Porto Santo 1995 | 550 m | Porto Santo 1995 to WGS 84 (3) | no shift (ballpark) |
 | 4680 | Nouakchott 1965 | 510 m | Nouakchott 1965 to WGS 84 (1) | no shift (ballpark) |
+| 4805 | MGI (Ferro) | 33 m | MGI (Ferro) to WGS 84 (1) | no shift (ballpark) |
 | 4818 | S-JTSK (Ferro) | 100 m | S-JTSK (Ferro) to WGS 84 (2) | no shift (ballpark) |
+| 5337 | Aratu / UTM zone 25S | 230 m | Aratu to WGS 84 (20) | no shift (ballpark) |
 | 5663 | Pulkovo 1942(58) / Gauss-Kruger zone 3 (E-N) | 130 m | Pulkovo 1942(58) to WGS 84 (1) | no shift (ballpark) |
 | 5672 | Pulkovo 1942(58) / 3-degree Gauss-Kruger zone 5 (E-N) | 130 m | Pulkovo 1942(58) to WGS 84 (1) | no shift (ballpark) |
+| 20824 | Aratu / UTM zone 24S | 220 m | Aratu to WGS 84 (16) | no shift (ballpark) |
 | 21414 | Beijing 1954 / Gauss-Kruger zone 14 | 47 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |
 | 21415 | Beijing 1954 / Gauss-Kruger zone 15 | 32 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |
 | 21454 | Beijing 1954 / Gauss-Kruger CM 81E | 47 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |
 | 21455 | Beijing 1954 / Gauss-Kruger CM 87E | 32 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |
+| 23029 | ED50 / UTM zone 29N | 170 m | ED50 to WGS 84 (17) | no shift (ballpark) |
 | 27039 | Nahrwan 1967 / UTM zone 39N | 220 m | Nahrwan 1967 to WGS 84 (12) | no shift (ballpark) |
 
 ## The library applies no datum shift, PROJ does
