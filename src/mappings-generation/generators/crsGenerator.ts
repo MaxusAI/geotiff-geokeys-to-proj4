@@ -10,7 +10,7 @@ import { datumMeridians, datumsGenerator } from "@/mappings-generation/generator
 import { verticalCsGenerator } from "@/mappings-generation/generators/verticalCsGenerator";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
 import { conversionsGenerator } from "@/mappings-generation/generators/conversionsGenerator";
-import { resolveSpecialCases } from "@/shared/special-cases/resolveSpecialCases";
+import { finalizeProj4 } from "@/lib/finalizeProj4";
 import proj4 from "proj4";
 import {
   type ToCrs,
@@ -221,15 +221,29 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
       const projected = { ...projObj };
       delete projected["+towgs84"];
       delete projected["+axis"];
-      // Polar Stereographic (variants B and C) gets its +lat_0 and variant C its +y_0 at run time, from the geokeys.
-      // Here they come from the CRS's own parameters.
-      resolveSpecialCases(projected, method);
+      // The datum's own prime meridian: the datum string's +pm can be its shift's longitude rotation instead
+      const meridian = datumCode === null ? undefined : datumMeridians[datumCode];
+
+      if (meridian === undefined) {
+        delete projected["+pm"];
+      } else {
+        projected["+pm"] = meridian;
+      }
+
+      // Finalized as the library finalizes its strings, but on the datum's own prime meridian and without the shift:
+      // Polar Stereographic (variants B and C) gets its +lat_0 and variant C its +y_0, and some methods' parameters are
+      // rewritten for proj4js
+      finalizeProj4(projected, { ProjectedCSTypeGeoKey: Number(row.id) }, method, {});
 
       try {
         const converter = proj4(objToProj4(geographic), objToProj4(projected));
         toCrs = (lon, lat) => {
-          const [x, y] = converter.forward([lon, lat]);
-          return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : undefined;
+          try {
+            const [x, y] = converter.forward([lon, lat]);
+            return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : undefined;
+          } catch {
+            return undefined;
+          }
         };
       } catch {
         toCrs = undefined;
