@@ -77,7 +77,8 @@ function getFiles() {
   ];
 
   for (const { name, compressed, uncompressed } of withP) {
-    const fixtures = new FileFixtures(name);
+    const file = new FileFixtures(name);
+    files.push(file);
 
     for (const key in compressed) {
       const value = compressed[key];
@@ -85,11 +86,11 @@ function getFiles() {
 
       switch (typeof value) {
         case "string":
-          fixtures.fixtures.push({ epsgIndex: key, compressed: value, uncompressed: origValue as typeof value });
+          file.fixtures.push({ epsgIndex: key, compressed: value, uncompressed: origValue as typeof value });
           break;
 
         case "object":
-          fixtures.fixtures.push({ epsgIndex: key, compressed: value.p, uncompressed: (origValue as typeof value).p });
+          file.fixtures.push({ epsgIndex: key, compressed: value.p, uncompressed: (origValue as typeof value).p });
           break;
       }
     }
