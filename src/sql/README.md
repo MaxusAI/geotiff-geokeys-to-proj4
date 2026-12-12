@@ -6,7 +6,7 @@ These files are in git mostly for making the data more open.
 
 **Structure:**
 
-1. `EPSG` - scripts downloaded from https://epsg.org/: the EPSG Geodetic Parameter Dataset v13.108 (2026-11-30), as
+1. `EPSG` - scripts downloaded from https://epsg.org/: the EPSG Geodetic Parameter Dataset v13.111 (2026-12-11), as
    downloaded.
 
 ---

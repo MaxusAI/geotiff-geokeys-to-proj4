@@ -16,7 +16,8 @@ export const referenceConversions = measured("Reference conversions", () => {
   const codesByString = new Map<string, string[]>();
 
   for (const code in conversionsGenerator.state) {
-    const str = conversionsGenerator.state[code];
+    const value = conversionsGenerator.state[code];
+    const str = typeof value === "object" ? value.p : value;
 
     if (str !== undefined) {
       codesByString.set(str, [...(codesByString.get(str) ?? []), code]);

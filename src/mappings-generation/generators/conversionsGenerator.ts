@@ -7,6 +7,8 @@ import { radToDeg } from "@/shared/utils/math";
 import { toDeg } from "@/mappings-generation/generators/utils/toDeg";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
 import { objToProj4 } from "@/shared/utils/proj4";
+import type { ConversionObj } from "@/mappings-generation/types/ConversionObj";
+import { isSpecialCaseMethod } from "@/shared/special-cases/resolveSpecialCases";
 
 /** A coordinate operation's parameter: its EPSG code, its value and the EPSG code of its unit */
 export interface OperationParameter {
@@ -23,18 +25,12 @@ interface Row extends WithEpsgId {
 /** Parameters of every coordinate operation that has any, conversions and transformations alike, by operation code */
 export const operationParameters: Record<string, OperationParameter[] | undefined> = {};
 
-/**
- * Polar Stereographic (variant C) conversions, by code. EPSG puts their false origin on the standard parallel, so
- * Proj4's +y_0 depends on the ellipsoid, which only a CRS names. The CRS generator writes them for EPSG CRS with +y_0
- * adjusted; the ProjectionGeoKey mapping leaves them out, since a user-defined ellipsoid isn't known here.
- */
-export const variantCConversions: Record<string, string | undefined> = {};
-
 const angularUnitsSubstrings = ["lat", "lon", "alpha", "gamma"];
 
-export const conversionsGenerator = mappingGenerator<Row, string>({
+export const conversionsGenerator = mappingGenerator<Row, string | ConversionObj>({
   name: "ProjectionGeoKey",
-  type: "string",
+  type: "string | ConversionObj",
+  before: ['import type { ConversionObj } from "@/mappings-generation/types/ConversionObj"'],
 
   jsdoc: [
     "Maps EPSG conversions to their Proj4 definitions.",
@@ -111,29 +107,12 @@ export const conversionsGenerator = mappingGenerator<Row, string>({
       params["+" + paramDef] = value;
     }
 
-    // Exceptions
+    const proj = method + " " + objToProj4(params);
 
-    // Polar Stereographic (variants B and C). If +lat_0 is not set, use North or South Pole by default.
-    // Infer the Pole's hemisphere by the sign of latitude of true scale.
-    // Since the projection covers only one hemisphere, this inference is correct.
-
-    if ((row.method === 9829 || row.method === 9830) && params["+lat_0"] === undefined) {
-      const latTs = params["+lat_ts"];
-
-      if (latTs === undefined) {
-        throw new Error("Cannot infer +lat_0 for Polar Stereographic: latitude of true scale is not set.");
-      }
-
-      params["+lat_0"] = Math.sign(latTs) * 90;
+    if (isSpecialCaseMethod(row.method)) {
+      return { p: proj, m: row.method };
     }
 
-    const proj4 = method + " " + objToProj4(params);
-
-    if (row.method === 9830) {
-      variantCConversions[row.id] = proj4;
-      return;
-    }
-
-    return proj4;
+    return proj;
   },
 });
