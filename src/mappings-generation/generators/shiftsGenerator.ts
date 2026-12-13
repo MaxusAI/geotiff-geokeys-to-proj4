@@ -346,10 +346,18 @@ export function boxOfDatum(code: number | string) {
   return boxes["epsg_datum:" + code];
 }
 
-async function generate() {
-  // The transformations' parameters and their units come from these
-  await Promise.all([conversionsGenerator.generate(), unitsGenerator.generate()]);
+/** A step, with the CRSs it goes between */
+type SourcedStep = Step & { source: number; target: number };
 
+/** Shifts between pairs of datums, in both directions where that's exact. Key: "from>to". */
+type Direct = Record<string, Step[] | undefined>;
+
+interface Supersession {
+  code: number;
+  by: number;
+}
+
+async function readDatumsOfCrs() {
   const crsRows = await query<{ code: number; datum: number | null }>(`
     SELECT crs.coord_ref_sys_code AS code, COALESCE(crs.datum_code, base.datum_code) AS datum
     FROM ${ARGS.schema}.epsg_coordinatereferencesystem crs
@@ -359,7 +367,9 @@ async function generate() {
   for (const row of crsRows) {
     datumOfCrs[row.code] = row.datum ?? undefined;
   }
+}
 
+async function readAreas() {
   const boxRows = await query<{ t: string; code: number } & Box>(`
     SELECT u.object_table_name AS t, u.object_code AS code, e.bbox_west_bound_lon AS w, e.bbox_south_bound_lat AS s,
       e.bbox_east_bound_lon AS e, e.bbox_north_bound_lat AS n
@@ -380,8 +390,10 @@ async function generate() {
       boxes[key] = box;
     }
   }
+}
 
-  // Single transformations and concatenated operations, with their first area of use
+// Single transformations and concatenated operations, with their first area of use
+async function readOperations() {
   const opRows = await query<OpRow>(`
     SELECT
       op.coord_op_code AS code,
@@ -410,14 +422,35 @@ async function generate() {
     )
   `);
 
+  const ops: Record<number, OpRow | undefined> = {};
+
+  for (const row of opRows) {
+    ops[row.code] = row;
+  }
+
+  return ops;
+}
+
+// The steps of each concatenated operation, in order
+async function readPaths() {
   const pathRows = await query<{ concat: number; step: number }>(`
     SELECT concat_operation_code AS concat, single_operation_code AS step
     FROM ${ARGS.schema}.epsg_coordoperationpath ORDER BY concat_operation_code, op_path_step
   `);
 
-  // Datums that EPSG links to WGS 84 directly, by an operation that needs no grid file (PROJ looks for a chain only
-  // when there's no such link: without the grid, it leaves out the operations that need one, such as NTv2's). A
-  // concatenated operation needs one if any of its steps does.
+  const pathsOf: Record<number, number[]> = {};
+
+  for (const row of pathRows) {
+    (pathsOf[row.concat] ??= []).push(row.step);
+  }
+
+  return pathsOf;
+}
+
+// Datums that EPSG links to WGS 84 directly, by an operation that needs no grid file (PROJ looks for a chain only
+// when there's no such link: without the grid, it leaves out the operations that need one, such as NTv2's). A
+// concatenated operation needs one if any of its steps does.
+async function readDatumsLinkedWithoutGrid() {
   const linkedRows = await query<{ source: number; target: number }>(`
     SELECT source_crs_code AS source, target_crs_code AS target FROM ${ARGS.schema}.epsg_coordoperation
     WHERE deprecated = 0 AND coord_op_type IN ('transformation', 'concatenated operation')
@@ -432,117 +465,116 @@ async function generate() {
       )
   `);
 
-  const linked = new Set(linkedRows.map((r) => datumOfCrs[WGS84.has(r.source) ? r.target : r.source]));
+  return new Set(linkedRows.map((r) => datumOfCrs[WGS84.has(r.source) ? r.target : r.source]));
+}
 
-  // PROJ leaves out a transformation that another one between the same CRS supersedes
-  const supersessionRows = await query<{ code: number; by: number }>(`
+// PROJ leaves out a transformation that another one between the same CRS supersedes
+function readSupersessions() {
+  return query<Supersession>(`
     SELECT object_code AS code, superseded_by AS by FROM ${ARGS.schema}.epsg_supersession
     WHERE object_table_name = 'epsg_coordoperation'
   `);
+}
 
-  const ops: Record<number, OpRow | undefined> = {};
-  const steps: Record<number, (Step & { source: number; target: number }) | undefined> = {};
-
-  for (const row of opRows) {
-    ops[row.code] = row;
-
-    if (
-      row.deprecated !== 0 ||
-      row.w === null ||
-      row.s === null ||
-      row.e === null ||
-      row.n === null ||
-      row.method === null
-    ) {
-      continue;
-    }
-
-    const step = {
-      acc: row.accuracy,
-      name: row.name,
-      steps: 1,
-      geog2D: GEOG2D.has(row.method),
-      box: { w: row.w, s: row.s, e: row.e, n: row.n },
-      offshore: (row.area ?? "").includes("- offshore"),
-      source: row.source,
-      target: row.target,
-    };
-
-    if (row.method === LONGITUDE_ROTATION) {
-      const lon = toRotation(row);
-
-      if (lon !== undefined) {
-        steps[row.code] = { ...step, lon };
-      }
-    } else {
-      const v = toParameters(row);
-
-      if (v) {
-        steps[row.code] = { ...step, v };
-      }
-    }
+function toStep(row: OpRow): SourcedStep | undefined {
+  if (
+    row.deprecated !== 0 ||
+    row.w === null ||
+    row.s === null ||
+    row.e === null ||
+    row.n === null ||
+    row.method === null
+  ) {
+    return;
   }
 
-  function isSuperseded(code: number) {
-    const op = ops[code];
-    return supersessionRows.some((r) => {
-      const by = ops[r.code === code ? r.by : -1];
-      return by && by.deprecated === 0 && by.source === op?.source && by.target === op?.target;
-    });
+  const step = {
+    acc: row.accuracy,
+    name: row.name,
+    steps: 1,
+    geog2D: GEOG2D.has(row.method),
+    box: { w: row.w, s: row.s, e: row.e, n: row.n },
+    offshore: (row.area ?? "").includes("- offshore"),
+    source: row.source,
+    target: row.target,
+  };
+
+  if (row.method === LONGITUDE_ROTATION) {
+    const lon = toRotation(row);
+    return lon === undefined ? undefined : { ...step, lon };
+  }
+
+  const v = toParameters(row);
+  return v ? { ...step, v } : undefined;
+}
+
+function isSuperseded(code: number, ops: Record<number, OpRow | undefined>, supersessions: Supersession[]) {
+  const op = ops[code];
+  return supersessions.some((r) => {
+    const by = ops[r.code === code ? r.by : -1];
+    return by && by.deprecated === 0 && by.source === op?.source && by.target === op?.target;
+  });
+}
+
+function singleTransformations(ops: Record<number, OpRow | undefined>, supersessions: Supersession[]) {
+  const steps: Record<number, SourcedStep | undefined> = {};
+
+  for (const row of Object.values(ops)) {
+    const step = row && toStep(row);
+
+    if (step) {
+      steps[row.code] = step;
+    }
   }
 
   for (const code of Object.keys(steps).map(Number)) {
-    if (isSuperseded(code)) {
+    if (isSuperseded(code, ops, supersessions)) {
       delete steps[code];
     }
   }
 
-  // Shifts between pairs of datums, in both directions where that's exact. Key: "from>to".
-  const direct: Record<string, Step[] | undefined> = {};
-  function add(from: number | undefined, to: number | undefined, step: Step) {
-    if (from !== undefined && to !== undefined && from !== to) {
-      (direct[`${from}>${to}`] ??= []).push(step);
-    }
+  return steps;
+}
+
+function add(direct: Direct, from: number | undefined, to: number | undefined, step: Step) {
+  if (from !== undefined && to !== undefined && from !== to) {
+    (direct[`${from}>${to}`] ??= []).push(step);
   }
+}
 
-  function addBothWays(step: Step & { source: number; target: number }) {
-    const from = WGS84.has(step.source) ? WGS84_DATUM : datumOfCrs[step.source];
-    const to = WGS84.has(step.target) ? WGS84_DATUM : datumOfCrs[step.target];
-    add(from, to, step);
+function addBothWays(direct: Direct, step: SourcedStep) {
+  const from = WGS84.has(step.source) ? WGS84_DATUM : datumOfCrs[step.source];
+  const to = WGS84.has(step.target) ? WGS84_DATUM : datumOfCrs[step.target];
+  add(direct, from, to, step);
 
-    const back = step.v ? reverse(step.v) : undefined;
+  const back = step.v ? reverse(step.v) : undefined;
 
-    // A rotation and a shift reversed would put the rotation last
-    if ((!step.v || back) && (step.lon === undefined || !back?.some((x) => x !== 0))) {
-      add(to, from, {
-        ...step,
-        v: back,
-        lon: step.lon === undefined ? undefined : -step.lon,
-        name: "Inverse of " + step.name,
-      });
-    }
+  // A rotation and a shift reversed would put the rotation last
+  if ((!step.v || back) && (step.lon === undefined || !back?.some((x) => x !== 0))) {
+    add(direct, to, from, {
+      ...step,
+      v: back,
+      lon: step.lon === undefined ? undefined : -step.lon,
+      name: "Inverse of " + step.name,
+    });
   }
+}
 
-  for (const step of Object.values(steps)) {
-    if (step) {
-      addBothWays(step);
-    }
-  }
-
-  // EPSG's concatenated operations whose steps are all Helmert transformations or longitude rotations
-  const pathsOf: Record<number, number[]> = {};
-
-  for (const row of pathRows) {
-    (pathsOf[row.concat] ??= []).push(row.step);
-  }
-
+// EPSG's concatenated operations whose steps are all Helmert transformations or longitude rotations
+function addConcatenated(
+  direct: Direct,
+  ops: Record<number, OpRow | undefined>,
+  steps: Record<number, SourcedStep | undefined>,
+  pathsOf: Record<number, number[]>,
+  supersessions: Supersession[],
+) {
   for (const [code, path] of Object.entries(pathsOf)) {
     const op = ops[Number(code)];
 
     if (
       !op ||
       op.deprecated !== 0 ||
-      isSuperseded(Number(code)) ||
+      isSuperseded(Number(code), ops, supersessions) ||
       op.w === null ||
       op.s === null ||
       op.e === null ||
@@ -570,7 +602,7 @@ async function generate() {
     }
 
     if (sofar && at === op.target) {
-      addBothWays({
+      addBothWays(direct, {
         ...sofar,
         acc: op.accuracy,
         name: op.name,
@@ -583,6 +615,70 @@ async function generate() {
       });
     }
   }
+}
+
+// A datum's ways to WGS 84 through one other datum
+function chainsThroughAnotherDatum(datum: number, direct: Direct) {
+  const found: Step[] = [];
+
+  for (const key of Object.keys(direct)) {
+    const [from, via] = key.split(">").map(Number);
+
+    if (from !== datum || via === WGS84_DATUM) {
+      continue;
+    }
+
+    for (const first of direct[key]!) {
+      for (const second of direct[`${via}>${WGS84_DATUM}`] ?? []) {
+        const box = intersect(first.box, second.box);
+        const both = second.v ? chain(first, second) : undefined;
+
+        if (!box || !both) {
+          continue;
+        }
+
+        found.push({
+          ...both,
+          acc: first.acc !== null && second.acc !== null ? first.acc + second.acc : null,
+          name: first.name + " + " + second.name,
+          steps: first.steps + second.steps,
+          geog2D: first.geog2D && second.geog2D,
+          box,
+          // PROJ names a chain's area after the step whose area lies within the other's, or gives it no name, so
+          // only that step can make the chain offshore. Where both areas are the same, that's the step to WGS 84
+          // for a projected CRS (PROJ joins the steps from the CRS, then inverts them) and the datum's own step for
+          // a geographic one; the generator takes the projected CRS's. (No two such steps in EPSG v13.108 differ
+          // in being offshore.)
+          offshore: within(first.box, second.box) ? second.offshore : within(second.box, first.box) && first.offshore,
+        });
+      }
+    }
+  }
+
+  return found;
+}
+
+async function generate() {
+  // The transformations' parameters and their units come from these
+  await Promise.all([conversionsGenerator.generate(), unitsGenerator.generate()]);
+
+  await readDatumsOfCrs();
+  await readAreas();
+  const ops = await readOperations();
+  const pathsOf = await readPaths();
+  const linked = await readDatumsLinkedWithoutGrid();
+  const supersessions = await readSupersessions();
+
+  const steps = singleTransformations(ops, supersessions);
+  const direct: Direct = {};
+
+  for (const step of Object.values(steps)) {
+    if (step) {
+      addBothWays(direct, step);
+    }
+  }
+
+  addConcatenated(direct, ops, steps, pathsOf, supersessions);
 
   // Each datum's ways to WGS 84: directly, or, if there's none, through one other datum
   const datums = new Set(Object.keys(direct).map((key) => Number(key.split(">")[0])));
@@ -595,41 +691,7 @@ async function generate() {
     let found = direct[`${datum}>${WGS84_DATUM}`]?.filter((step) => step.v) ?? [];
 
     if (!found.length && !linked.has(datum)) {
-      for (const key of Object.keys(direct)) {
-        const [from, via] = key.split(">").map(Number);
-
-        if (from !== datum || via === WGS84_DATUM) {
-          continue;
-        }
-
-        for (const first of direct[key]!) {
-          for (const second of direct[`${via}>${WGS84_DATUM}`] ?? []) {
-            const box = intersect(first.box, second.box);
-            const both = second.v ? chain(first, second) : undefined;
-
-            if (!box || !both) {
-              continue;
-            }
-
-            found.push({
-              ...both,
-              acc: first.acc !== null && second.acc !== null ? first.acc + second.acc : null,
-              name: first.name + " + " + second.name,
-              steps: first.steps + second.steps,
-              geog2D: first.geog2D && second.geog2D,
-              box,
-              // PROJ names a chain's area after the step whose area lies within the other's, or gives it no name, so
-              // only that step can make the chain offshore. Where both areas are the same, that's the step to WGS 84
-              // for a projected CRS (PROJ joins the steps from the CRS, then inverts them) and the datum's own step for
-              // a geographic one; the generator takes the projected CRS's. (No two such steps in EPSG v13.108 differ
-              // in being offshore.)
-              offshore: within(first.box, second.box)
-                ? second.offshore
-                : within(second.box, first.box) && first.offshore,
-            });
-          }
-        }
-      }
+      found = chainsThroughAnotherDatum(datum, direct);
     }
 
     found = found.filter((step) => step.v);
@@ -661,6 +723,77 @@ export interface Choice {
   pm?: number;
 }
 
+/** A candidate shift, with its overlap with the CRS's area and its own area, both as pseudo areas */
+interface Candidate {
+  shift: Shift;
+  overlap: number;
+  area: number;
+}
+
+// PROJ's SortFunction::compare:
+// https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L922-L1160
+function compare(a: Candidate, b: Candidate) {
+  const accA = a.shift.acc;
+  const accB = b.shift.acc;
+
+  // Known accuracy first (#L982-L990)
+  if ((accA === null) !== (accB === null)) {
+    return accA === null ? 1 : -1;
+  }
+
+  // The larger overlap with the CRS's area (#L1003-L1016)
+  if (a.overlap !== b.overlap) {
+    return b.overlap - a.overlap;
+  }
+
+  // The better accuracy (#L1018-L1024)
+  if (accA !== null && accB !== null && accA !== accB) {
+    return accA - accB;
+  }
+
+  // Fewer transformations: "the less intermediate steps, the better" (#L1059-L1065)
+  if (a.shift.steps !== b.shift.steps) {
+    return a.shift.steps - b.shift.steps;
+  }
+
+  // A shift of zero takes fewer steps in PROJ's pipeline, which PROJ prefers next (#L1067-L1077)
+  const zeroA = /^[0,]+$/.test(a.shift.t);
+  const zeroB = /^[0,]+$/.test(b.shift.t);
+
+  if (zeroA !== zeroB) {
+    return zeroA ? -1 : 1;
+  }
+
+  // The shorter name, then the name that sorts last (#L1123-L1159)
+  if (a.shift.name.length !== b.shift.name.length) {
+    return a.shift.name.length - b.shift.name.length;
+  }
+
+  return a.shift.name > b.shift.name ? -1 : a.shift.name < b.shift.name ? 1 : 0;
+}
+
+// PROJ's choice at a point: the first that contains it, unless a later one is more accurate, or as accurate with a
+// smaller area; an offshore one never replaces another.
+// https://github.com/OSGeo/PROJ/blob/9.9.0/src/trans.cpp#L150-L165
+function suggestedOperation(candidates: Candidate[], lon: number, lat: number) {
+  let best: Candidate | undefined;
+
+  for (const c of candidates) {
+    if (!contains(c.shift.box, lon, lat)) {
+      continue;
+    }
+
+    const acc = c.shift.acc ?? -1;
+    const bestAcc = best?.shift.acc ?? -1;
+
+    if (!best || (((acc >= 0 && acc < bestAcc) || (acc === bestAcc && c.area < best.area)) && !c.shift.offshore)) {
+      best = c;
+    }
+  }
+
+  return best;
+}
+
 /**
  * Chooses a datum's shift to WGS 84 for an area, as PROJ would at the area's centre.
  *
@@ -672,7 +805,7 @@ export interface Choice {
  * transformation for this datum
  */
 export function chooseShift(datum: number, box: Box, from2D = true): Choice | undefined {
-  const overlapping = (shiftsOfDatum[datum] ?? [])
+  const overlapping: Candidate[] = (shiftsOfDatum[datum] ?? [])
     .map((shift) => ({ shift, overlap: intersect(shift.box, box) }))
     .filter((c) => c.overlap)
     .map(({ shift, overlap }) => ({ shift, overlap: pseudoArea(overlap!), area: pseudoArea(shift.box) }));
@@ -687,66 +820,10 @@ export function chooseShift(datum: number, box: Box, from2D = true): Choice | un
     return;
   }
 
-  // PROJ's SortFunction::compare:
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L922-L1160
-  candidates.sort((a, b) => {
-    const accA = a.shift.acc;
-    const accB = b.shift.acc;
+  candidates.sort(compare);
 
-    // Known accuracy first (#L982-L990)
-    if ((accA === null) !== (accB === null)) {
-      return accA === null ? 1 : -1;
-    }
-
-    // The larger overlap with the CRS's area (#L1003-L1016)
-    if (a.overlap !== b.overlap) {
-      return b.overlap - a.overlap;
-    }
-
-    // The better accuracy (#L1018-L1024)
-    if (accA !== null && accB !== null && accA !== accB) {
-      return accA - accB;
-    }
-
-    // Fewer transformations: "the less intermediate steps, the better" (#L1059-L1065)
-    if (a.shift.steps !== b.shift.steps) {
-      return a.shift.steps - b.shift.steps;
-    }
-
-    // A shift of zero takes fewer steps in PROJ's pipeline, which PROJ prefers next (#L1067-L1077)
-    const zeroA = /^[0,]+$/.test(a.shift.t);
-    const zeroB = /^[0,]+$/.test(b.shift.t);
-
-    if (zeroA !== zeroB) {
-      return zeroA ? -1 : 1;
-    }
-
-    // The shorter name, then the name that sorts last (#L1123-L1159)
-    if (a.shift.name.length !== b.shift.name.length) {
-      return a.shift.name.length - b.shift.name.length;
-    }
-
-    return a.shift.name > b.shift.name ? -1 : a.shift.name < b.shift.name ? 1 : 0;
-  });
-
-  // PROJ's choice at a point: the first that contains it, unless a later one is more accurate, or as accurate with a
-  // smaller area; an offshore one never replaces another.
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/trans.cpp#L150-L165
   const [lon, lat] = centre(box);
-  let best: (typeof candidates)[number] | undefined;
-
-  for (const c of candidates) {
-    if (!contains(c.shift.box, lon, lat)) {
-      continue;
-    }
-
-    const acc = c.shift.acc ?? -1;
-    const bestAcc = best?.shift.acc ?? -1;
-
-    if (!best || (((acc >= 0 && acc < bestAcc) || (acc === bestAcc && c.area < best.area)) && !c.shift.offshore)) {
-      best = c;
-    }
-  }
+  const best = suggestedOperation(candidates, lon, lat);
 
   // None contains the centre: there PROJ uses its "ballpark" transformation, which doesn't shift the datum
   return best ? { towgs84: best.shift.t, pm: best.shift.lon } : { towgs84: "" };
