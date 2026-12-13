@@ -10,36 +10,28 @@ import { toDeg } from "@/mappings-generation/generators/utils/toDeg";
 //
 // PROJ (what pyproj, GDAL and QGIS use) transforms a point with the best transformation whose area of use contains it.
 // A Proj4 string carries a single shift for the whole CRS, so the one PROJ uses at the centre of the CRS's area of use
-// is taken. Left out: the transformations PROJ adds of its own, such as "ETRS89 to ETRF89" between a datum ensemble
-// and one of its members; only EPSG's are read, so a string can lack a zero shift PROJ applies, as for about 40
-// current geographic 2D and projected CRSs such as ETRF89 (EPSG:9059), ETRS89-DEU (EPSG:10284), WGS 84 (G1762)
-// (EPSG:9057) and ITRF2008 (EPSG:8999) (checked with PROJ 9.9.0 on its EPSG v13.108 data).
+// is taken. Left out: the transformations PROJ adds of its own, such as "ETRS89 to ETRF89"; only EPSG's are read, so a
+// string can lack a zero shift that PROJ applies, as for ETRF89 (EPSG:9059).
 //
-// Reading this next to PROJ 9.9.0: each piece has a short comment right above it. "PROJ:" names the PROJ function it
-// follows and the lines, linked at the end of the comment; a bare "#L..." points into the PROJ file named last before
-// it. "Differs:" says where the generator does something else, "Left out:" names PROJ rules it skips, and "Not from
-// PROJ:" marks a piece of its own, with the reason. Notes "as of EPSG v13.111" were checked against that data, mostly
-// by regenerating the mappings with PROJ's way instead.
-//
-// The pieces follow what PROJ does when a GeoTIFF reader asks it for WGS 84 coordinates (proj_create_crs_to_crs(), as
-// in "cs2cs EPSG:<code> EPSG:4326"), except the point test in contains(). The tests' PROJ points were made the other
-// way, with "cs2cs EPSG:4326 EPSG:<code>", which for a projected CRS PROJ answers by inverting this direction, in
-// createOperations() (coordinateoperationfactory.cpp#L3703-L3707).
-// https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L3703-L3707
+// Reading this next to PROJ 9.9.0: "PROJ:" names the PROJ function a piece follows, with a link for each PROJ file at
+// the end of its comment; a bare "#L..." points into the file named last before it. "Differs:" says where the generator
+// does something else, "Left out:" names PROJ rules it skips, and "Not from PROJ:" marks a piece of its own, with the
+// reason. The pieces follow what PROJ does when asked for WGS 84 coordinates, as in "cs2cs EPSG:<code> EPSG:4326",
+// except the point test in contains(). The tests' PROJ points were made the other way, which for a projected CRS PROJ
+// answers by inverting the operation in this direction (see the offshore note in chainsThroughAnotherDatum()).
 //
 // 1. Read EPSG's transformations that a "+towgs84" or "+pm" can express, to WGS 84 and between datums, leaving out the
 //    deprecated and superseded ones: readOperations(), singleTransformations(), addBothWays(), addConcatenated().
-// 2. Where EPSG has no direct operation between the datum and WGS 84 that runs without a grid file
-//    (readDatumsLinkedWithoutGrid()), chain two through another datum: chainsThroughAnotherDatum().
-// 3. Keep those whose area overlaps the CRS's area, and from a projected or geographic 2D CRS only the geographic 2D
-//    ones if any of them overlaps: chooseShift().
+// 2. Where a datum has no direct link to WGS 84 that runs without a grid file, chain two through another datum:
+//    readDatumsLinkedWithoutGrid(), chainsThroughAnotherDatum().
+// 3. Keep those that overlap the CRS's or datum's area (from a datum or a projected or geographic 2D CRS, only the
+//    geographic 2D ones if any): chooseShift().
 // 4. Rank them: compare(), which follows PROJ's SortFunction::compare.
-// 5. At a point, take the first whose area contains it, unless a later one is more accurate, or as accurate with a
-//    smaller area; an offshore one never replaces another: suggestedOperation(), which follows PROJ's
-//    pj_get_suggested_operation(). Where none contains it, shift nothing: chooseShift().
+// 5. Take the one PROJ takes at the centre, or none where none contains it: suggestedOperation(), which follows PROJ's
+//    pj_get_suggested_operation().
 //
-// Steps 1 and 2 run once, in generate(). Steps 3 to 5 run for each CRS and datum, in chooseShift(), which
-// crsGenerator.ts and datumsGenerator.ts call.
+// Steps 1 and 2 run once, in generate(); steps 3 to 5 for each CRS and datum, in chooseShift(), which crsGenerator.ts
+// and datumsGenerator.ts call.
 //
 // Values are written as EPSG gives them, changed only as the EPSG Dataset Terms of Use permit (Table 1): units are
 // converted to metres, arc-seconds and parts per million, Coordinate Frame rotations have their signs reversed to
@@ -99,10 +91,9 @@ const LONGITUDE_ROTATION = 9601;
 const LONGITUDE_OFFSET = 8602;
 
 /**
- * Methods between geographic 2D CRS: translations, Position Vector, Coordinate Frame, longitude rotation. The 2D rule
- * keys on them: a concatenated operation or a chain counts as 2D when all its steps do. (As of EPSG v13.111, in its
- * non-deprecated operations, the only ones used here, a method and its CRS's kind agree, and no concatenated operation
- * mixes them with the geocentric or 3D methods read here.)
+ * Methods between geographic 2D CRSs: translations, Position Vector, Coordinate Frame, longitude rotation. Differs: the
+ * 2D rule (see chooseShift()) keys on them, where PROJ keys on the CRSs' kind; a concatenated operation or a chain
+ * counts as 2D when all its steps do.
  */
 const GEOG2D = new Set([9603, 9606, 9607, LONGITUDE_ROTATION]);
 
@@ -172,8 +163,7 @@ function format(x: number) {
  * PROJ: Transformation::getTOWGS84Parameters(), its Helmert part (transformation.cpp#L194-L316). It reverses the signs
  * of a Coordinate Frame transformation's rotations (#L206-L220, #L251), and gives translations in metres, rotations in
  * arc-seconds and the scale difference in parts per million (#L259-L305). Differs: a parameter missing here counts as
- * 0, where PROJ gives up (#L306-L315); as of EPSG v13.111, no Helmert transformation read here lacks one, so this
- * changes no string.
+ * 0, where PROJ gives up (#L306-L315).
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/transformation.cpp#L194-L316
  */
 function toParameters(row: OpRow) {
@@ -221,11 +211,9 @@ function toRotation(row: OpRow) {
  *
  * PROJ: AuthorityFactory::createFromCoordinateReferenceSystemCodes() runs an operation backwards when it needs to
  * (factory.cpp#L7517-L7524). Differs: only translations alone are reversed here, by changing their signs, which is
- * exact. The exact reverse of a 7-parameter transformation isn't the same 7 parameters with their signs changed, and
- * the header's rule allows a value to be changed only in the ways it lists. As of EPSG v13.111, this leaves 42 current
- * CRSs and 6 datum mappings with no shift where PROJ runs a 7-parameter transformation backwards, such as
- * EPSG:6988–6991, whose only link to WGS 84 is "WGS 84 to IG05/12 Intermediate CRS" (counted by regenerating with
- * every transformation reversed by changing its signs).
+ * exact; a 7-parameter transformation with its signs changed isn't its exact reverse, and the header's rule allows no
+ * other change. So where PROJ runs one backwards, as for EPSG:6988–6991, linked to WGS 84 only by EPSG:9189 ("WGS 84
+ * to IG05/12 Intermediate CRS"), its shift isn't written.
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L7517-L7524
  */
 function reverse(v: number[]) {
@@ -238,8 +226,7 @@ function reverse(v: number[]) {
  * Not from PROJ: PROJ runs the steps of a concatenated operation or a chain one after the other, and a Proj4 string
  * holds a single "+towgs84", so the steps' parameters are summed, one of the changes the header lists. The sum is exact
  * when every step after the first is translations alone; otherwise it leaves out the products of a later step's
- * rotations and scale difference with the earlier steps' values. As of EPSG v13.111, for the shifts chosen with such a
- * sum, a bound worked out from their values keeps that under 5 mm.
+ * rotations and scale difference with the earlier steps' values.
  */
 function sum(a: number[], b: number[]) {
   return a.map((x, i) => clean(x + b[i]));
@@ -247,10 +234,7 @@ function sum(a: number[], b: number[]) {
 
 /**
  * One step after the other, or undefined if a longitude rotation would come after a shift: "+pm" is applied before
- * "+towgs84", so a rotation can only come first. (As of EPSG v13.111, no EPSG concatenated operation has one later,
- * and no chain through another datum is dropped this way.)
- *
- * Not from PROJ: see sum().
+ * "+towgs84", so a rotation can only come first. Not from PROJ: see sum().
  */
 function chain(a: Pick<Step, "v" | "lon">, b: Pick<Step, "v" | "lon">): Pick<Step, "v" | "lon"> | undefined {
   if (b.lon !== undefined && a.v?.some((x) => x !== 0)) {
@@ -294,10 +278,9 @@ function pseudoArea(box: Box) {
  *
  * PROJ: GeographicBoundingBox::Private::intersection() (metadata.cpp#L423-L493), worked out here with shifts of 360°
  * instead of its cases. Where one box crosses the antimeridian and the other doesn't, PROJ keeps the larger part
- * (#L471-L483), and so does this.
- * Differs: apart from rounding in the last digits, boxes that only touch along a parallel don't overlap here (PROJ
- * gives them an overlap of zero area), and against a box around the world, a box across the antimeridian keeps only its
- * larger part here (PROJ keeps it whole). As of EPSG v13.111, using PROJ's exact intersection changes no string.
+ * (#L471-L483), and so does this. Differs: apart from rounding in the last digits, boxes that only touch along a
+ * parallel don't overlap here (PROJ gives them an overlap of zero area), and against a box around the world, a box
+ * across the antimeridian keeps only its larger part here (PROJ keeps it whole).
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/metadata.cpp#L423-L493
  */
 function intersect(a: Box, b: Box): Box | undefined {
@@ -330,7 +313,7 @@ function intersect(a: Box, b: Box): Box | undefined {
  * that has a width.
  *
  * PROJ: GeographicBoundingBox::contains() (metadata.cpp#L284-L331), worked out here with shifts of 360° like
- * intersect(). As of EPSG v13.111, it gives PROJ's answer for every pair of boxes it's given.
+ * intersect().
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/metadata.cpp#L284-L331
  */
 function within(outer: Box, inner: Box) {
@@ -352,11 +335,9 @@ function within(outer: Box, inner: Box) {
  *
  * PROJ: pj_get_suggested_operation() (trans.cpp#L92-L96), in the coordinates of the CRS it starts from, against the
  * box that add_coord_op_to_list() reprojects into them (crs_to_crs.cpp#L134-L136). Here the point is tested in
- * longitude and latitude, as PROJ does going from WGS 84 to a CRS, which needs no reprojected boxes and is the
- * direction the tests' PROJ points were made in.
- * Differs: reading a projected CRS into WGS 84, PROJ's reprojected box takes in a little more near its edges. As of
- * EPSG v13.111, that makes PROJ take another shift at the centre for four current CRSs (EPSG:3069, 5643, 9311 and
- * 32053); one string can follow only one direction.
+ * longitude and latitude, as PROJ does going from WGS 84 to a CRS, the direction the tests' PROJ points were made in.
+ * Differs: reading a projected CRS into WGS 84, PROJ's reprojected box takes in a little more near its edges, so it
+ * can take another shift at the centre, as for EPSG:3069; one string can follow only one direction.
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/trans.cpp#L92-L96
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L134-L136
  */
@@ -410,8 +391,8 @@ interface Supersession {
   by: number;
 }
 
-// Reading EPSG's tables. The queries are the generator's own: PROJ reads its database, proj.db, which build_db.py fills
-// from the same tables.
+// Reading EPSG's tables. The queries are the generator's own: PROJ reads its database, proj.db, which is filled from
+// the same tables.
 
 /** The datum of each CRS, a projected CRS's through its base CRS */
 async function readDatumsOfCrs() {
@@ -438,11 +419,10 @@ async function readAreas() {
     WHERE u.object_table_name IN ('epsg_coordinatereferencesystem', 'epsg_datum') AND e.bbox_west_bound_lon IS NOT NULL
   `);
 
-  // The largest box, in square degrees, where a CRS or a datum has several. Differs: PROJ's getExtent() takes a CRS's
-  // first area of use (oputils.cpp#L490-L494), in the order createPropertiesSearchUsages() gives them: those whose
-  // scope says "large scale" first, then as proj.db holds them (factory.cpp#L4231-L4269; proj.db leaves the usage
-  // codes empty: commit.sql#L59-L60). The largest covers the most of where the CRS is used. As of EPSG v13.111, both
-  // give the same strings.
+  // The largest box, in square degrees, where a CRS or a datum has several: it covers the most of where the CRS is
+  // used. Differs: PROJ's getExtent() takes a CRS's first area of use (oputils.cpp#L490-L494), in the order
+  // createPropertiesSearchUsages() gives them: those whose scope says "large scale" first, then as proj.db holds them
+  // (factory.cpp#L4231-L4269), since proj.db leaves the usage codes empty (commit.sql#L59-L60).
   // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L490-L494
   // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L4231-L4269
   // https://github.com/OSGeo/PROJ/blob/9.9.0/data/sql/commit.sql#L59-L60
@@ -466,14 +446,11 @@ async function readAreas() {
  *
  * PROJ: getExtent() takes an operation's first area of use (oputils.cpp#L472-L476), in the order readAreas() describes,
  * and names an area by its description, not its shorter name (createPropertiesSearchUsages(), factory.cpp#L4231-L4233,
- * filled by build_db.py#L138). Differs: the first here is the one with the lowest usage code; as of EPSG v13.111, only
- * one operation read here has two areas, and its first is the same either way.
- * Left out: PROJ reads an accuracy of 999 as unknown (factory.cpp#L6603, and in three more places), which would count
- * in the ranking, the choice at a point and a chain's accuracy; as of EPSG v13.111, doing that here changes no string.
+ * filled by build_db.py#L138). Differs: the first here is the one with the lowest usage code. Left out: PROJ reads an
+ * accuracy of 999 as unknown (factory.cpp#L6603, and in three more places).
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L472-L476
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L4231-L4233
  * https://github.com/OSGeo/PROJ/blob/9.9.0/scripts/build_db.py#L138
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L6603
  */
 async function readOperations() {
   const opRows = await query<OpRow>(`
@@ -534,18 +511,13 @@ async function readPaths() {
  * this decides whether to look for a chain. Call it after readDatumsOfCrs().
  *
  * PROJ: without the grid files, as for the tests' PROJ points, proj_create_crs_to_crs_from_pj() leaves out the
- * operations that need one: from the start when told not to warn about missing grids, as PROJ's own proj.ini does
- * (data/proj.ini#L38, read at filemanager.cpp#L2101-L2106; crs_to_crs.cpp#L570-L576), and otherwise in a second search
- * when none of the operations it found, apart from the ballpark one, can run (#L612-L615, #L668-L718,
- * factory.cpp#L7525-L7528). An operation needs a grid when one of its parameters is a file
- * (SingleOperation::gridsNeeded(), singleoperation.cpp#L1755-L1781), and a concatenated operation when one of its steps
- * does.
+ * operations that need one: from the start when told neither to warn nor to fail on missing grids, as the proj.ini
+ * that PROJ installs does (proj.ini#L38), and otherwise in a second search (crs_to_crs.cpp#L570-L576, #L612-L615,
+ * #L668-L718).
+ * An operation needs a grid when one of its parameters is a file (SingleOperation::gridsNeeded(),
+ * singleoperation.cpp#L1755-L1781), and a concatenated operation when one of its steps does.
  * https://github.com/OSGeo/PROJ/blob/9.9.0/data/proj.ini#L38
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/filemanager.cpp#L2101-L2106
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L570-L576
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L612-L615
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L668-L718
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L7525-L7528
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/singleoperation.cpp#L1755-L1781
  */
 async function readDatumsLinkedWithoutGrid() {
@@ -623,9 +595,8 @@ function toStep(row: OpRow): SourcedStep | undefined {
  *
  * PROJ: createFromCoordinateReferenceSystemCodes() leaves such an operation out (factory.cpp#L7312-L7317,
  * #L7489-L7505). Differs: PROJ also asks for both to be of the same kind, such as both Helmert transformations or both
- * concatenated operations (#L7316). As of EPSG v13.111, that changes no string.
+ * concatenated operations (#L7316).
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L7312-L7317
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L7489-L7505
  */
 function isSuperseded(code: number, ops: Record<number, OpRow | undefined>, supersessions: Supersession[]) {
   const op = ops[code];
@@ -657,11 +628,8 @@ function singleTransformations(ops: Record<number, OpRow | undefined>, supersess
 }
 
 /**
- * Adds a step from one datum to another. Differs: for a direct operation, PROJ looks up the operations of the CRS it's
- * given, and reaches a datum's other CRSs only through createOperationsWithDatumPivot() when it finds nothing between
- * the geographic 2D CRSs (see chooseShift()); its datum search for chains keys by datum as here (see
- * chainsThroughAnotherDatum()). As of EPSG v13.111, no datum has two geographic 2D CRSs that both link to WGS 84
- * directly, so this changes no string.
+ * Adds a step from one datum to another. Differs: PROJ's search for direct operations keys by CRS (see chooseShift());
+ * its datum search for chains keys by datum, as here (see chainsThroughAnotherDatum()).
  */
 function add(direct: Direct, from: number | undefined, to: number | undefined, step: Step) {
   if (from !== undefined && to !== undefined && from !== to) {
@@ -675,12 +643,9 @@ function add(direct: Direct, from: number | undefined, to: number | undefined, s
  * PROJ: createFromCoordinateReferenceSystemCodes() uses an operation from either end, running it backwards from its
  * target (factory.cpp#L7517-L7524), named "Inverse of" and the operation's name (createPropertiesForInverse(),
  * oputils.cpp#L317-L318), with the same area (#L237-L238). Differs: only an exact reverse is added here (see
- * reverse()), and none that would put a longitude rotation after a shift. As of EPSG v13.111, the second leaves out 14
- * reverses: 12 would start at WGS 84, which no chain does, and two at ED50 and WGS 72, which link to WGS 84 directly,
- * so it changes no string.
+ * reverse()), and none that would put a longitude rotation after a shift.
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L7517-L7524
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L317-L318
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L237-L238
  */
 function addBothWays(direct: Direct, step: SourcedStep) {
   const from = WGS84.has(step.source) ? WGS84_DATUM : datumOfCrs[step.source];
@@ -706,10 +671,8 @@ function addBothWays(direct: Direct, step: SourcedStep) {
  * PROJ: createFromCoordinateReferenceSystemCodes() reads them as it reads single transformations, with the same rules
  * for deprecated and superseded ones; getExtent() takes their own area (oputils.cpp#L472-L476), and getStepCount()
  * counts their steps for the ranking (coordinateoperationfactory.cpp#L1183-L1190). Differs: the steps' parameters are
- * summed into one (see sum()), and each step has to be a single transformation kept here (not deprecated or superseded,
- * with an area, and with parameters and units it can read), where PROJ uses the steps EPSG lists. Of these operations,
- * as of EPSG v13.111, only EPSG:4837 uses a step not kept here (EPSG:1672, superseded), and it's left out anyway (see
- * below). It goes between Amersfoort and ED50, which both link to WGS 84 directly, so it changes no string.
+ * summed into one (see sum()), and each step has to be one that singleTransformations() keeps, where PROJ uses the
+ * steps EPSG lists.
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L472-L476
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L1183-L1190
  */
@@ -773,33 +736,21 @@ function addConcatenated(
  * A datum's ways to WGS 84 through one other datum: a step to that datum, then one from it to WGS 84, where their areas
  * overlap. generate() says when PROJ looks for these, and when the generator does.
  *
- * PROJ: createFromCRSCodesWithIntermediates() joins two operations that meet at the same CRS, if neither is deprecated
- * and their areas intersect (factory.cpp#L7744-L7751, #L7812-L7818, and three more cases with a step used backwards),
- * and createBetweenGeodeticCRSWithDatumBasedIntermediates() joins two that meet at the same datum (#L8494-L8525), which
- * PROJ tries in the cases generate() gives and a few more (coordinateoperationfactory.cpp#L4465-L4518). The chain gets
- * the steps' accuracies added up, unknown if one is (getAccuracy(), oputils.cpp#L586-L638), their names joined by " + "
- * (computeConcatenatedName(), #L445-L460) and the overlap of their areas (getExtent(), #L529-L555), and getStepCount()
- * counts its steps.
+ * PROJ: createBetweenGeodeticCRSWithDatumBasedIntermediates() joins two operations that meet at the same datum
+ * (factory.cpp#L8494-L8525). The chain gets the steps' accuracies added up, unknown if one is (getAccuracy(),
+ * oputils.cpp#L586-L638), their names joined by " + " (computeConcatenatedName(), #L445-L460) and the overlap of their
+ * areas (getExtent(), #L529-L555), and getStepCount() counts its steps.
+ * Differs: PROJ first tries createFromCRSCodesWithIntermediates(), which joins two operations that meet at the same
+ * CRS (factory.cpp#L7744-L7751, #L7812-L7818, and three more with one or both steps used backwards); the generator only
+ * joins them at the datum, which finds those and more.
  * Left out: from the datum search, the conversion steps it adds where a step doesn't start or end at the CRS next to
- * it, which count as steps and show in the name (factory.cpp#L8739-L8767); its skipping of a pivot datum published
- * before 1900 (#L8708-L8737); and its dropping of a chain whose step passes back through the source or target CRS
- * (#L7547-L7572). As of EPSG v13.111, emulating the first changes no string, no pivot datum here is dated before 1900,
- * and no chain here has such a step.
- * Differs: the generator does only the second search, which also finds the first one's chains; as of EPSG v13.111, no
- * datum has both chains that meet at a CRS and chains that meet only at the datum, so this changes no string. PROJ's
- * few more cases for the datum search otherwise need a datum linked to WGS 84 only through geocentric or 3D CRSs; as
- * of EPSG v13.111, the two such datums, Oman National Geodetic Datum 2017 and Georgia Geodetic Datum, each have one
- * static transformation whose area covers all their CRSs, so these cases don't arise.
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L7744-L7751
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L7812-L7818
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L4465-L4518
+ * it, which count as steps and show in the name (#L8739-L8767), its skipping of a pivot datum published before 1900
+ * (#L8708-L8737), and its dropping of a chain whose step passes back through the source or target CRS (#L7547-L7572);
+ * and the cases beyond those generate() gives in which PROJ runs the datum search
+ * (coordinateoperationfactory.cpp#L4465-L4518).
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L8494-L8525
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L8739-L8767
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L8708-L8737
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/factory.cpp#L7547-L7572
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L586-L638
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L445-L460
- * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/oputils.cpp#L529-L555
+ * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L4465-L4518
  */
 function chainsThroughAnotherDatum(datum: number, direct: Direct) {
   const found: Step[] = [];
@@ -828,11 +779,11 @@ function chainsThroughAnotherDatum(datum: number, direct: Direct) {
           geog2D: first.geog2D && second.geog2D,
           box,
           // PROJ names the overlap after the step whose area lies within the other's, or gives it no name where
-          // neither does (Extent::intersection()), so only that step can make the chain offshore. Where both areas are
-          // the same, PROJ keeps the second step's name: the step to WGS 84 when reading a CRS into WGS 84 or going
-          // from WGS 84 to a projected CRS (built the other way and inverted, which keeps the area), and the datum's
-          // own step from WGS 84 to a geographic CRS. The generator takes the step to WGS 84. As of EPSG v13.111, no
-          // two such steps differ in being offshore.
+          // neither does (Extent::intersection(), metadata.cpp#L889-L910), so only that step can make the chain
+          // offshore. Where both areas are the same, PROJ keeps the second step's name: the step to WGS 84 when reading
+          // a CRS into WGS 84 or going from WGS 84 to a projected CRS (built the other way and inverted, which keeps
+          // the area: coordinateoperationfactory.cpp#L3703-L3707), and the datum's own step from WGS 84 to a
+          // geographic CRS. The generator takes the step to WGS 84.
           // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/metadata.cpp#L889-L910
           // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L3703-L3707
           offshore: within(first.box, second.box) ? second.offshore : within(second.box, first.box) && first.offshore,
@@ -875,13 +826,9 @@ async function generate() {
   // another CRS: coordinateoperationfactory.cpp#L4447-L4463; through another datum: #L4465-L4473), or, through another
   // datum, when every direct operation left after the area filter has "Replaced by" in its remarks, which is also true
   // when none is left (#L4032-L4039, #L4472-L4473). Differs: the generator decides once for each datum, so it doesn't
-  // chain where none of the direct operations, of any method, overlaps the CRS's area, or where all those left say
-  // "Replaced by". As of EPSG v13.111, the first changes one string, the deprecated EPSG:26592, where PROJ chains
-  // through Monte Mario; the second shows up for CH1903 (EPSG:4149, 21781 and 21782), where PROJ still takes EPSG:1766,
-  // so no string changes there.
+  // chain where none of the direct operations, of any method, overlaps the CRS's area, as for the deprecated
+  // EPSG:26592, or where all those left say "Replaced by".
   // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L4447-L4463
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L4465-L4473
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L4032-L4039
   const datums = new Set(Object.keys(direct).map((key) => Number(key.split(">")[0])));
 
   for (const datum of datums) {
@@ -938,9 +885,7 @@ interface Candidate {
  * file it follows. Left out: its rules for operations PROJ can't export, approximate (ballpark) operations, ballpark
  * vertical ones, null operations and grids (#L932-L980, #L992-L1001, #L1026-L1041), none of which applies to the
  * candidates here; its ETRS89 hub rule (#L1043-L1057), which needs an ETRS89 CRS at both ends; and its special cases
- * for ballpark names and for two pairs of NTF (Paris) names (#L1082-L1121, #L1135-L1157). As of EPSG v13.111, no
- * candidate here is a ballpark one or has those NTF names in it: NTF (Paris) has EPSG's direct
- * "NTF (Paris) to WGS 84 (1)", so no chain is built for it.
+ * for ballpark names and for two pairs of NTF (Paris) names (#L1082-L1121, #L1135-L1157).
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L922-L1160
  */
 function compare(a: Candidate, b: Candidate) {
@@ -968,8 +913,7 @@ function compare(a: Candidate, b: Candidate) {
   }
 
   // A shift of zero takes fewer steps in PROJ's pipeline, which PROJ prefers next (#L1067-L1077). Differs: the
-  // generator only tells a zero shift from the rest, where PROJ counts the steps of its pipeline; as of EPSG v13.111,
-  // counting each candidate's transformations that shift or rotate instead changes no string.
+  // generator only tells a zero shift from the rest, where PROJ counts the steps of its pipeline.
   const zeroA = /^[0,]+$/.test(a.shift.t);
   const zeroB = /^[0,]+$/.test(b.shift.t);
 
@@ -993,8 +937,7 @@ function compare(a: Candidate, b: Candidate) {
  * PROJ: pj_get_suggested_operation() (trans.cpp#L47-L175), the test at #L149-L171. Left out: its preference for an area
  * with a name over one without (#L161-L162), its special cases for NAD83 HARN, GDA94 and GDA2020 (#L163,
  * coord_operation.cpp#L58-L75), and pj_create_prepared_operations()'s split of an area across the antimeridian into
- * two, each with its own pseudo area (crs_to_crs.cpp#L432-L449), where this compares the whole area's. As of EPSG
- * v13.111, adding any of them changes no string.
+ * two, each with its own pseudo area (crs_to_crs.cpp#L432-L449), where this compares the whole area's.
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/trans.cpp#L47-L175
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/coord_operation.cpp#L58-L75
  * https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L432-L449
@@ -1036,9 +979,6 @@ export function chooseShift(datum: number, box: Box, from2D = true): Choice | un
   // FilterResults::sort() compares the overlap (#L1444-L1473).
   // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L1368-L1373
   // https://github.com/OSGeo/PROJ/blob/9.9.0/src/crs_to_crs.cpp#L568-L569
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L171-L172
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L1263-L1291
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L1444-L1473
   const overlapping: Candidate[] = (shiftsOfDatum[datum] ?? [])
     .map((shift) => ({ shift, overlap: intersect(shift.box, box) }))
     .filter((c) => c.overlap)
@@ -1047,8 +987,7 @@ export function chooseShift(datum: number, box: Box, from2D = true): Choice | un
   // From a 2D CRS, geocentric and 3D transformations only when no geographic 2D one overlaps. PROJ:
   // createOperationsFromDatabase() goes through the datum's other geodetic CRSs (createOperationsWithDatumPivot())
   // only when it finds nothing between the geographic 2D CRSs (coordinateoperationfactory.cpp#L4404-L4419). Differs:
-  // PROJ does this for direct operations, before it looks for a chain; here chains are filtered the same way. As of
-  // EPSG v13.111, no datum's chains mix geographic 2D ones with geocentric or 3D ones, so this changes no string.
+  // PROJ does this for direct operations, before it looks for a chain; here chains are filtered the same way.
   // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L4404-L4419
   const geog2D = overlapping.filter((c) => c.shift.geog2D);
   const candidates = from2D && geog2D.length ? geog2D : overlapping;
@@ -1063,16 +1002,12 @@ export function chooseShift(datum: number, box: Box, from2D = true): Choice | un
   const best = suggestedOperation(candidates, lon, lat);
 
   // None contains the centre: there PROJ uses its "ballpark" transformation, which doesn't shift the datum. PROJ:
-  // createOperations() adds it with an area around the world (coordinateoperationfactory.cpp#L3669-L3674, through
-  // createOperationsGeodToGeod(), createOperationsGeogToGeog() and createBallparkGeographicOffset(), #L2298-L2349),
-  // unless an exact operation contains the whole area of interest (hasPerfectAccuracyResult(), #L3562-L3574,
-  // #L3652-L3656), and removeSyntheticNullTransforms() drops it when an operation that needs no grid contains the
-  // whole area of interest (#L1585-L1604). So it's there wherever no other operation contains the point.
+  // createOperations() adds it with an area around the world (coordinateoperationfactory.cpp#L3669-L3674;
+  // createBallparkGeographicOffset(), #L2298-L2349), unless an exact operation contains the whole area of interest
+  // (hasPerfectAccuracyResult(), #L3562-L3574, #L3652-L3656), and removeSyntheticNullTransforms() drops it when an
+  // operation that needs no grid contains the whole area of interest (#L1585-L1604). So it's there wherever no other
+  // operation contains the point.
   // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L3669-L3674
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L2298-L2349
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L3562-L3574
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L3652-L3656
-  // https://github.com/OSGeo/PROJ/blob/9.9.0/src/iso19111/operation/coordinateoperationfactory.cpp#L1585-L1604
   return best ? { towgs84: best.shift.t, pm: best.shift.lon } : { towgs84: "" };
 }
 
