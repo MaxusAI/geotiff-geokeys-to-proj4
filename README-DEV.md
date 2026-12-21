@@ -50,11 +50,11 @@ The `+towgs84` values come from [PROJ](https://proj.org/) itself. `tools/ask-pro
 uses to take each CRS to WGS 84, and the generators read its answers from the files named in `PROJ_CHOICES`, so
 `npm run gen:lib` and `npm run gen:lib:code` need them. To make them:
 
-1. Install PROJ 9.9.0 with its headers, and sqlite3. An older PROJ can fail on a newer `proj.db` (PROJ 9.4.0 stops
-   part-way through). If it isn't the system's PROJ, check with `ldd ask-proj` that the helper loads it (set
-   `LD_LIBRARY_PATH` if not).
+1. Install Python 3.12 or newer with pyproj 3.8.0 (`pip install pyproj==3.8.0`, best in a virtual environment), and
+   sqlite3. pyproj brings its own PROJ, 9.8.1 in pyproj 3.8.0. An older PROJ can fail on a newer `proj.db` (PROJ 9.4.0
+   stops part-way through). These mappings come out the same with pyproj 3.8.0 and with pyproj built on PROJ 9.9.0.
 
-1. Make a `proj.db` from the same EPSG version as `src/sql/EPSG` (PROJ 9.9.0's own `proj.db` holds EPSG v13.102).
+1. Make a `proj.db` from the same EPSG version as `src/sql/EPSG` (pyproj 3.8.0's own `proj.db` holds EPSG v12.029).
    These mappings used PROJ's source at commit 4f49290 with EPSG v13.111. In PROJ's source:
    - copy `PostgreSQL_Table_Script.sql` and `PostgreSQL_Data_Script.sql` from `src/sql/EPSG` to `scripts/`, and run
      `python3 build_db.py` in `scripts/`;
@@ -69,16 +69,17 @@ uses to take each CRS to WGS 84, and the generators read its answers from the fi
    used where the first can't be written.
 
    ```bash
-   cc -O2 -o ask-proj tools/ask-proj/ask-proj.c $(pkg-config --cflags --libs proj) -lm
    sqlite3 -separator $'\t' own/proj.db < tools/ask-proj/requests.sql > requests.tsv
    sqlite3 restricted/proj.db < tools/ask-proj/restrict.sql
    export PROJ_NETWORK=OFF PROJ_USER_WRITABLE_DIRECTORY="$(mktemp -d)"
-   PROJ_DATA=own ./ask-proj < requests.tsv > own.jsonl
-   PROJ_DATA=restricted ./ask-proj < requests.tsv > restricted.jsonl
+   python tools/ask-proj/ask-proj.py own < requests.tsv > own.jsonl
+   python tools/ask-proj/ask-proj.py restricted < requests.tsv > restricted.jsonl
    ```
 
-   Each pass asks about all EPSG geodetic and projected CRSs and takes a few minutes (about 6½ for these mappings).
-   PROJ prints some messages about grids it can't find; they're expected.
+   Each pass asks about all EPSG geodetic and projected CRSs and takes a few minutes (about 11 for these mappings
+   with pyproj 3.8.0, and 6 with pyproj built on PROJ 9.9.0).
+   The helper first prints the PROJ and EPSG versions it uses (PROJ 9.8.1 with pyproj 3.8.0, and the EPSG version
+   of `src/sql/EPSG`), and stops if PROJ can't read that `proj.db`.
 
 1. Generate with `PROJ_CHOICES=own.jsonl:restricted.jsonl` (`;` between them on Windows). The generator warns about
    any CRS with no answer.
