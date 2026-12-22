@@ -52,8 +52,8 @@ transformation it uses to take each CRS to WGS 84, and writes the shifts to
 only need this when the EPSG version changes. The generators warn if the file and the database have different versions.
 
 1. Install Python 3.12 or newer with pyproj 3.8.0 (`pip install pyproj==3.8.0`, best in a virtual environment). pyproj
-   brings its own PROJ, 9.8.1 in pyproj 3.8.0. An older PROJ can fail on a newer `proj.db`. The shifts come out the
-   same with pyproj 3.8.0 and with pyproj built on PROJ 9.9.0.
+   brings its own PROJ, 9.8.1 in pyproj 3.8.0. An older PROJ can fail on a newer `proj.db`. pyproj built on PROJ 9.9.0
+   gives the same shifts, except that EPSG:4347 (GDA94, 3D) has none instead of `0,0,0`.
 
 1. Make a `proj.db` from the same EPSG version as `src/sql/EPSG` (pyproj 3.8.0's own `proj.db` holds EPSG v12.029).
    These shifts used PROJ's source at commit 4f49290 with EPSG v13.111. In PROJ's source:
@@ -70,14 +70,13 @@ only need this when the EPSG version changes. The generators warn if the file an
    ```
 
    It asks about all EPSG geodetic and projected CRSs, and each datum at one of its CRSs, in as many processes as there
-   are CPUs (`--jobs` sets another number). Where a `+towgs84` can't express PROJ's choice, it asks again on a copy of
-   `proj.db` without most of the transformations a `+towgs84` can't express (`tools/ask-proj/restrict.sql` says which).
-   PROJ reads copies of `proj.db` in folders of their own, without the network, so its answers don't depend on which
-   grid files are installed. With 8 processes it took about 1½ minutes for these shifts with pyproj 3.8.0, and 1 with
-   pyproj built on PROJ 9.9.0. It stops if PROJ can't read that `proj.db`. Check what it prints:
+   are CPUs (`--jobs` sets another number). PROJ reads a copy of `proj.db` in a folder of its own, without the network,
+   so its answers don't depend on which grid files are installed. With 8 processes it took 2 to 2½ minutes with pyproj
+   3.8.0, and about 1 with pyproj built on PROJ 9.9.0. It stops if PROJ can't read that `proj.db`. Check what it prints:
    - first, the PROJ and EPSG versions it uses: the EPSG version has to be that of `src/sql/EPSG`;
    - at the end, how many answers it got of each kind. "fail" means PROJ couldn't transform the CRS or it has no area of
      use, so the CRS takes its datum's shift instead: 45 for these shifts with pyproj 3.8.0, and 43 with PROJ 9.9.0.
+     "unexpressible" means a `+towgs84` can't express PROJ's choice, so the CRS gets no shift: 25 and 26.
 
 1. Generate the mappings with `npm run gen:lib`, or `npm run gen:lib:code` if the database has that version already.
 
@@ -98,7 +97,6 @@ only one benchmark as to quickly preview the performance changes.
 ### Testing against PROJ
 
 `src/lib/__tests__/shifts.test.ts` checks CRSs against where [PROJ](https://proj.org/) (what pyproj, GDAL and QGIS use)
-puts them, one for each way PROJ chooses the datum shift: 12 at two points each, 5 at the centre of their area only, and
-two for a prime meridian taken from a longitude rotation. For one more (EPSG:24819), it checks the `+towgs84` itself.
-The points come with the CRSs, so the test doesn't need PROJ. If a CRS stops landing within 1 cm, its description says
-which of PROJ's rules it checks.
+puts them, one for each way PROJ chooses the datum shift: 14 at two points each, 5 at the centre of their area only, and
+two for a prime meridian taken from a longitude rotation. The points come with the CRSs, so the test doesn't need PROJ.
+If a CRS stops landing within 1 cm, its description says which of PROJ's rules it checks.

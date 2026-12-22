@@ -5,8 +5,7 @@ Run: python ask-proj.py <proj.db> [--jobs N]
 It asks about every EPSG geodetic and projected CRS, and each EPSG datum at one of its CRSs (requests.sql), what
 `cs2cs EPSG:<code> EPSG:<target>` does at the centre of the bounding box of the CRS's largest area of use: create the
 transformation, transform the point, and take the operation PROJ used. The target is WGS 84 in the same dimension
-(4326, 4979 or 4978). Where a "+towgs84" can't express that operation, it asks again on a copy of proj.db without
-most of the transformations a "+towgs84" can't express (restrict.sql says which), and keeps that answer.
+(4326, 4979 or 4978).
 
 Output: src/mappings-generation/predefined-mappings/projShifts.json, which the generators read. By EPSG code of the CRS
 or datum, it has:
@@ -15,8 +14,10 @@ or datum, it has:
   pm:      the longitude rotation of PROJ's transformation in degrees, where it isn't the datum's prime meridian
            (EPSG:3913, "MGI (Ferro) to MGI 1901 (1)", rotates by 17°39'46.02" W where Ferro is at 17°40' W)
 
-Values are written as PROJ reads them from EPSG: units are converted, Coordinate Frame rotations are written as Position
-Vector ones, a chain's steps are summed, and a transformation is reversed only where that's exact.
+Values are written as PROJ reads them from EPSG, with changes the EPSG Dataset Terms of Use list as permitted: units are
+converted, Coordinate Frame rotations are written as Position Vector ones, and a chain's steps are summed. Two more
+changes give values that aren't EPSG's data: a transformation is reversed as PROJ does it, and a Molodensky-Badekas
+one's translation is moved to the earth's centre.
 """
 
 import argparse
@@ -42,17 +43,20 @@ from pyproj.database import get_database_metadata
 from pyproj.exceptions import CRSError, ProjError
 from pyproj.transformer import TransformerGroup
 
-# EPSG's codes for the methods a "+towgs84" expresses exactly, each for 2D, geocentric and 3D CRSs
-TRANSLATION_METHODS = {9603, 1031, 1035}
-POSITION_VECTOR = {9606, 1033, 1037}
-COORDINATE_FRAME = {9607, 1032, 1038}  # +towgs84 takes Position Vector rotations, so the signs of these flip
-HELMERT = TRANSLATION_METHODS | POSITION_VECTOR | COORDINATE_FRAME
+# EPSG's codes for the methods a "+towgs84" expresses, each for 2D, geocentric and 3D CRSs. The last three codes of
+# POSITION_VECTOR and COORDINATE_FRAME are Molodensky-Badekas, which rotates about another point than the earth's centre
+TRANSLATIONS = {9603, 1031, 1035}
+POSITION_VECTOR = {9606, 1033, 1037, 1063, 1061, 1062}
+COORDINATE_FRAME = {9607, 1032, 1038, 9636, 1034, 1039}  # +towgs84 is a Position Vector one: these change signs
+HELMERT = TRANSLATIONS | POSITION_VECTOR | COORDINATE_FRAME
 LONGITUDE_ROTATION = 9601
 
-# EPSG's codes for those methods' parameters: X, Y and Z of the translation and the rotation, and the scale
+# EPSG's codes for those methods' parameters: X, Y and Z of the translation and the rotation, the scale, and X, Y and Z
+# of the point that Molodensky-Badekas rotates about
 TRANSLATION = (8605, 8606, 8607)
 ROTATION = (8608, 8609, 8610)
 SCALE = 8611
+ROTATION_POINT = (8617, 8618, 8667)
 
 # +towgs84's units: arc-seconds for the rotations, parts per million for the scale (translations are in metres)
 ARC_SECOND = math.pi / 180.0 / 3600.0
@@ -66,12 +70,8 @@ WHERE u.object_table_name IN ('geodetic_crs', 'projected_crs') AND u.object_auth
 ORDER BY s.scope NOT LIKE '%large scale%', u.auth_name, u.code"""
 
 # ok: a shift; ballpark: PROJ shifts nothing; nostep: no shift, as it's the same datum; unexpressible: a step that a
-# "+towgs84" can't express; inexact-inverse: a reversed rotation or scale; fail: no area of use, or PROJ can't transform
-# the CRS
-Status = Literal["ok", "ballpark", "nostep", "unexpressible", "inexact-inverse", "fail"]
-
-# The answers a "+towgs84" can write: a shift, or no shift
-EXPRESSIBLE: set[Status] = {"ok", "ballpark", "nostep"}
+# "+towgs84" can't express; fail: no area of use, or PROJ can't transform the CRS
+Status = Literal["ok", "ballpark", "nostep", "unexpressible", "fail"]
 
 # Where the generators read the shifts
 OUTPUT = Path(__file__).parents[2] / "src/mappings-generation/predefined-mappings/projShifts.json"
@@ -116,7 +116,6 @@ class Sums:
     rotation: int = 0
     ballpark: int = 0
     other: int = 0
-    inexact: int = 0
 
 
 def add_step(op: CoordinateOperation, sums: Sums) -> None:
@@ -139,41 +138,47 @@ def add_step(op: CoordinateOperation, sums: Sums) -> None:
         sums.rotation += 1
     elif op.name.startswith(("Null geographic offset", "Null geocentric translation")):
         pass  # PROJ's own null offset between the same datum: no shift
-    elif code in HELMERT and (v := towgs84(op, code)):
-        if wrapped:
-            # A transformation is reversed only where that's exact (translations only)
-            if any(v[3:]):
-                sums.inexact += 1
-                return
-            v[:3] = [-x for x in v[:3]]
-        sums.v = [x + y for x, y in zip(sums.v, v, strict=True)]
+    elif code in HELMERT:
+        sums.v = [x + y for x, y in zip(sums.v, towgs84(op, code, wrapped), strict=True)]
         sums.helmert += 1
     else:
         sums.other += 1
 
 
-def towgs84(op: CoordinateOperation, code: int) -> list[float] | None:
-    """The values as +towgs84 takes them, as PROJ's proj_coordoperation_get_towgs84_values() gives them (pyproj's
-    CoordinateOperation.towgs84 returns them in the transformation's own units and sign convention)"""
+def towgs84(op: CoordinateOperation, code: int, reverse: bool) -> list[float]:
+    """The values as +towgs84 takes them, of the transformation or of PROJ's reverse of it
+
+    Forward ones, except Molodensky-Badekas, are as PROJ's proj_coordoperation_get_towgs84_values() gives them (pyproj's
+    CoordinateOperation.towgs84 returns them in the transformation's own units and sign convention).
+    """
     si = {int(p.code): float(p.value) * p.unit_conversion_factor for p in op.params if p.code.isdigit()}
-    if not {*TRANSLATION} <= si.keys():
-        return None
-    translation = [si[c] for c in TRANSLATION]
-    if code in TRANSLATION_METHODS:
-        return [*translation, 0.0, 0.0, 0.0, 0.0]
-    if not {*ROTATION, SCALE} <= si.keys():
-        return None
+    # Methods without a rotation, a scale or a point have none of its parameters
     sign = -1.0 if code in COORDINATE_FRAME else 1.0
-    rotation = [sign * (si[c] / ARC_SECOND) for c in ROTATION]
-    return [*translation, *rotation, si[SCALE] / 1e-6]
+    r = [sign * si.get(c, 0.0) for c in ROTATION]
+    scale = si.get(SCALE, 0.0)
+    # The point p it rotates about: Molodensky-Badekas has its own, the others the earth's centre. PROJ takes X to
+    # t + p + (1 + scale) R (X - p), where R turns by r, and in reverse to p + R' (X - t - p) / (1 + scale), where R'
+    # turns by -r. A +towgs84 has no p, so its translation is what either gives for X = 0
+    p = [si.get(c, 0.0) for c in ROTATION_POINT]
+    moved = [si[c] + pi for c, pi in zip(TRANSLATION, p, strict=True)]
+    if reverse:
+        r = [-x for x in r]
+        translation = [pi - x / (1 + scale) for pi, x in zip(p, turn(r, moved), strict=True)]
+        scale = -scale / (1 + scale)
+    else:
+        translation = [x - (1 + scale) * y for x, y in zip(moved, turn(r, p), strict=True)]
+    return [*translation, *(x / ARC_SECOND for x in r), scale / 1e-6]
+
+
+def turn(r: list[float], x: list[float]) -> list[float]:
+    """x turned by the small angles r (radians), as +towgs84 does: x + r cross x"""
+    return [x[0] - r[2] * x[1] + r[1] * x[2], x[1] + r[2] * x[0] - r[0] * x[2], x[2] - r[1] * x[0] + r[0] * x[1]]
 
 
 def status_of(sums: Sums) -> Status:
     """What a "+towgs84" can make of the steps"""
     if sums.other:
         return "unexpressible"
-    if sums.inexact:
-        return "inexact-inverse"
     if sums.ballpark:
         return "ballpark"
     if not sums.helmert:
@@ -185,9 +190,9 @@ def status_of(sums: Sums) -> Status:
 db: sqlite3.Connection
 
 
-def start_worker(folder: Path) -> None:
+def start_worker(folder: str) -> None:
     global db
-    pyproj.datadir.set_data_dir(str(folder))
+    pyproj.datadir.set_data_dir(folder)
     db = sqlite3.connect(Path(folder, "proj.db").as_uri() + "?mode=ro", uri=True)
 
 
@@ -255,7 +260,7 @@ def ask(request: Request) -> Answer:
     for step in steps:
         add_step(step, sums)
     status = status_of(sums)
-    if status not in EXPRESSIBLE:
+    if status == "unexpressible":
         return Answer(status)
     # The same angle given in another unit can differ in its last digits: only a real difference counts
     rotated = sums.rotation and abs(sums.pm - pm_deg) > 1e-9
@@ -265,15 +270,6 @@ def ask(request: Request) -> Answer:
 def proj4_value(v: list[float]) -> str:
     """The "+towgs84" value: 3 numbers if there's no rotation or scale, else 7"""
     return ",".join(str(x).removesuffix(".0") for x in (v if any(v[3:]) else v[:3]))
-
-
-def ask_all(folder: Path, requests: list[Request], jobs: int | None) -> list[Answer]:
-    """PROJ's answers from the proj.db in folder, asked in parallel"""
-    # spawn, not fork: each worker starts its own PROJ, as on Windows and macOS
-    with ProcessPoolExecutor(
-        jobs, mp_context=multiprocessing.get_context("spawn"), initializer=start_worker, initargs=(folder,)
-    ) as pool:
-        return list(pool.map(ask, requests, chunksize=16))
 
 
 def main() -> None:
@@ -298,25 +294,19 @@ def main() -> None:
     print(f"PROJ {pyproj.proj_version_str}, EPSG {epsg}", file=sys.stderr)
 
     # ignore_cleanup_errors: Windows can't delete a file that's still open, and that shouldn't fail a finished run
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-        # proj.db alone in a folder: PROJ uses any grid files it finds, so its answers would depend on which are there
-        own, restricted, user = Path(tmp, "own"), Path(tmp, "restricted"), Path(tmp, "user")
-        for folder in own, restricted, user:
-            folder.mkdir()
-        shutil.copyfile(proj_db, own / "proj.db")  # copyfile: writable copies, even of a read-only proj.db
-        shutil.copyfile(proj_db, restricted / "proj.db")
-        with closing(sqlite3.connect(restricted / "proj.db")) as restricted_db:
-            restricted_db.executescript(Path(__file__).with_name("restrict.sql").read_text())
-        # No grids from the network or from PROJ's user folder either: the workers inherit these
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        # A copy of proj.db alone in a folder: PROJ uses any grid files it finds, in PROJ's user folder and on the
+        # network too, so its answers would depend on which are there. The workers inherit these variables
+        shutil.copyfile(proj_db, Path(folder, "proj.db"))
         os.environ["PROJ_NETWORK"] = "OFF"
-        os.environ["PROJ_USER_WRITABLE_DIRECTORY"] = str(user)
+        os.environ["PROJ_USER_WRITABLE_DIRECTORY"] = folder
 
         print(f"Asking PROJ about {len(requests)} CRSs and datums, in parallel", file=sys.stderr)
-        answers = ask_all(own, requests, args.jobs)
-        again = [i for i, answer in enumerate(answers) if answer.status not in EXPRESSIBLE]
-        print(f"Asking again about {len(again)}, without most of what a +towgs84 can't express", file=sys.stderr)
-        for i, answer in zip(again, ask_all(restricted, [requests[i] for i in again], args.jobs), strict=True):
-            answers[i] = answer
+        # spawn, not fork: each worker starts its own PROJ, as on Windows and macOS
+        with ProcessPoolExecutor(
+            args.jobs, mp_context=multiprocessing.get_context("spawn"), initializer=start_worker, initargs=(folder,)
+        ) as pool:
+            answers = list(pool.map(ask, requests, chunksize=16))
 
     counts = Counter(answer.status for answer in answers)
     print("Answers: " + ", ".join(f"{n} {status}" for status, n in counts.most_common()), file=sys.stderr)
