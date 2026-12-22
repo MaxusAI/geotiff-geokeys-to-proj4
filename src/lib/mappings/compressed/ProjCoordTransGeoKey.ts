@@ -7,4 +7,4 @@ import { decodePlainTextMap } from "@/shared/formats/plain-text-map"
 /**
  * See predefined ProjCoordTransGeoKey mappings
  */
-export const ProjCoordTransGeoKey: Record<string, string | undefined> = decodePlainTextMap("10:נ|11:Ӽ|12:ׅ|13:ˈ|14:ó|15:ó|16:ю|17:Ý|18:Ř|19:Ѿ=gnom|1:?|20:Ѿ=mill|21:ก|22:ʃ|23:ം|24:ܔ|25:ೇ|26:Ѿ=nzmg|27:͝|28:Ѿ=cea|3:٨|4:൞|6:҂ ֆ|7:Â|8:J|9815:ֆ|9:J")
+export const ProjCoordTransGeoKey: Record<string, string | undefined> = decodePlainTextMap("10:֦|11:՟|12:ǂ|13:Ҿ|14:ư|15:ư|16:ς|17:Ԯ|18:ف|19:ڋ=gnom|1:]|20:ڋ=mill|21:ࣗ|22:ҥ|23:ੳ|24:ܗ|25:ள|26:ڋ=nzmg|27:Ҙ|28:ڋ=cea|3:я|4:ࡡ|6:Ȣ Ҍ|7:ي|8:T|9815:Ȣ|9:T")

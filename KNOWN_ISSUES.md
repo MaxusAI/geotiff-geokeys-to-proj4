@@ -17,8 +17,8 @@ carry PROJ's own asymmetry.
 
 | | CRSs |
 |---|---|
-| Within 1 cm of PROJ | 7,282 |
-| More than 1 cm off | 207 |
+| Within 1 cm of PROJ | 7,332 |
+| More than 1 cm off | 157 |
 | Not supported | 2 |
 
 ## Why, and what you can do
@@ -27,10 +27,8 @@ carry PROJ's own asymmetry.
 |---|---|---|---|
 | [The string's projection differs from PROJ's](#the-strings-projection-differs-from-projs) | 1 | Yes, in the library's string | Use PROJ for these CRSs |
 | [PROJ uses a method `+towgs84` can't carry exactly](#proj-uses-a-method-towgs84-cant-carry-exactly) | 11 | Not exactly: no `+towgs84` reproduces it, though one fitted to a small area can come close | Use PROJ, or give your data's region a `+towgs84` fitted to it |
-| [PROJ uses a Molodensky-Badekas transformation the library doesn't convert](#proj-uses-a-molodensky-badekas-transformation-the-library-doesnt-convert) | 28 | Only if the EPSG terms of use allow converting it (see the text) | Give your data's region the converted `+towgs84`, or use PROJ |
-| [PROJ runs a transformation with rotations backwards, which the library leaves out](#proj-runs-a-transformation-with-rotations-backwards-which-the-library-leaves-out) | 23 | Only if the EPSG terms of use allow reversing it (see the text) | Give your data's region its own `+towgs84`, or use PROJ |
 | [PROJ uses another transformation at the other point](#proj-uses-another-transformation-at-the-other-point) | 82 | No: a Proj4 string has one `+towgs84` | Give your data's region its own `+towgs84` (e.g. `GeogTOWGS84GeoKey` in the file), or use PROJ |
-| [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 42 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
+| [PROJ applies no datum shift at the other point](#proj-applies-no-datum-shift-at-the-other-point) | 43 | Not needed: PROJ itself has no transformation there | Only if your data is there: give it a `+towgs84` |
 | [The library applies no datum shift, PROJ does](#the-library-applies-no-datum-shift-proj-does) | 20 | Only by departing from PROJ's choice at the centre | Give your data's region its own `+towgs84`, or use PROJ |
 | [Not supported by the library](#not-supported-by-the-library) | 2 | Yes, in the library's mappings, where proj4js has the projection | Use PROJ |
 
@@ -75,79 +73,6 @@ Helmert transformation it has instead, or none.
 | 10745 | Sint Eustatius DPnet long | 110 m | Sint Eustatius to WGS 84 (1) | the same | Coordinate Frame rotation full matrix (geog2D) |
 | 10758 | Bonaire | 80 cm | Bonaire to WGS 84 (1) | the same | Coordinate Frame rotation full matrix (geog2D) |
 | 10759 | Bonaire DPnet | 80 cm | Bonaire to WGS 84 (1) | the same | Coordinate Frame rotation full matrix (geog2D) |
-
-## PROJ uses a Molodensky-Badekas transformation the library doesn't convert
-
-At the centre of the CRS's area, where the library means to take PROJ's choice, PROJ's transformation to WGS 84 is
-a Molodensky-Badekas one: a Helmert transformation that rotates about a point other than the earth's centre. Moved
-to the earth's centre, it is a 7-parameter Helmert transformation, which a `+towgs84` carries to within
-millimetres. The library's generator changes EPSG's values only as the EPSG terms of use permit (units, the sign of
-rotations, summed chains, reversed translations), and doesn't convert this: it carries another transformation, or
-none.
-
-| EPSG | Name | Off by | PROJ at the centre | PROJ at the other point | Method |
-|---|---|---|---|---|---|
-| 2096 | Korean 1985 / East Belt | 390 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 2097 | Korean 1985 / Central Belt | 390 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 2098 | Korean 1985 / West Belt | 380 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 2317 | PSAD56 / ICN Regional | 9.5 m | PSAD56 to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 4162 | Korean 1985 | 390 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 4229 | Egypt 1907 | 5.7 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5167 | Korean 1985 / East Sea Belt | 380 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5168 | Korean 1985 / Central Belt Jeju | 410 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5169 | Tokyo 1892 / Korea West Belt | 4.7 m | Tokyo 1892 to Korean 1985 (1) + Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5170 | Tokyo 1892 / Korea Central Belt | 2.7 m | Tokyo 1892 to Korean 1985 (1) + Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5173 | Korean 1985 / Modified West Belt | 380 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5174 | Korean 1985 / Modified Central Belt | 390 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5175 | Korean 1985 / Modified Central Belt Jeju | 410 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5176 | Korean 1985 / Modified East Belt | 390 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5177 | Korean 1985 / Modified East Sea Belt | 380 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5178 | Korean 1985 / Unified CS | 390 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5456 | Ocotepeque 1935 / Costa Rica Norte | 69 cm | Ocotepeque 1935 to WGS 84 (2) | the same | Molodensky-Badekas (PV geog2D domain) |
-| 5457 | Ocotepeque 1935 / Costa Rica Sur | 1.5 m | Ocotepeque 1935 to WGS 84 (2) | the same | Molodensky-Badekas (PV geog2D domain) |
-| 8428 | Macao 1920 | 340 m | Macao 1920 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 8433 | Macao 1920 / Macao Grid | 340 m | Macao 1920 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 22991 | Egypt 1907 / Blue Belt | 5.4 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 22992 | Egypt 1907 / Red Belt | 5 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 22993 | Egypt 1907 / Purple Belt | 5.5 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 22994 | Egypt 1907 / Extended Purple Belt | 7 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 24718 | La Canoa / UTM zone 18N | 9.1 m | La Canoa to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 24719 | La Canoa / UTM zone 19N | 420 m | La Canoa to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 24819 | PSAD56 / UTM zone 19N | 9.6 m | PSAD56 to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 24820 | PSAD56 / UTM zone 20N | 10 m | PSAD56 to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
-
-## PROJ runs a transformation with rotations backwards, which the library leaves out
-
-At the centre of the CRS's area PROJ uses a Helmert transformation, or a chain, with a step marked "(reversed)":
-run against the direction EPSG gives it. The library reverses a transformation only when it is translations alone,
-whose reverse is exact, keeping to the changes the EPSG terms of use permit; these have rotations, so it carries no
-shift.
-
-| EPSG | Name | Off by | PROJ at the centre | PROJ at the other point |
-|---|---|---|---|---|
-| 6990 | IG05/12 Intermediate CRS | 78 m | WGS 84 to IG05/12 Intermediate CRS (reversed) | the same |
-| 6991 | Israeli Grid 05/12 | 78 m | WGS 84 to IG05/12 Intermediate CRS (reversed) | the same |
-| 7139 | IGD05/12 | 43 cm | IGD05/12 to IG05/12 Intermediate CRS + WGS 84 to IG05/12 Intermediate CRS (reversed) | no shift (ballpark) |
-| 8990 | ITRF90 | 42 cm | WGS 84 (Transit) to ITRF90 (1) (reversed) + WGS 84 to WGS 84 (Transit) (reversed) | the same |
-| 9470 | SRGI2013 | 24 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9475 | PZ-90.11 | 2.3 m | PZ-90 to PZ-90.11 (1) (reversed) + PZ-90 to WGS 84 (1) | the same |
-| 9476 | SRGI2013 / UTM zone 46N | 23 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9477 | SRGI2013 / UTM zone 47N | 22 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9478 | SRGI2013 / UTM zone 48N | 20 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9479 | SRGI2013 / UTM zone 49N | 17 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9480 | SRGI2013 / UTM zone 50N | 16 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9481 | SRGI2013 / UTM zone 51N | 15 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9482 | SRGI2013 / UTM zone 52N | 16 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9487 | SRGI2013 / UTM zone 47S | 25 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9488 | SRGI2013 / UTM zone 48S | 24 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9489 | SRGI2013 / UTM zone 49S | 24 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9490 | SRGI2013 / UTM zone 50S | 24 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9491 | SRGI2013 / UTM zone 51S | 25 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9492 | SRGI2013 / UTM zone 52S | 24 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9493 | SRGI2013 / UTM zone 53S | 27 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 9494 | SRGI2013 / UTM zone 54S | 30 cm | DGN95 to SRGI2013 (1) (reversed) + DGN95 to WGS 84 (1) | the same |
-| 10993 | Xrail84 | 40 m | ETRS89-GBR \[OSNet v2009\] to Xrail84 (1) (reversed) + ETRS89-GBR \[OSNet v2009\] to WGS 84 (1) | the same |
-| 10995 | Xrail84 / London Survey Grid TM | 40 m | ETRS89-GBR \[OSNet v2009\] to Xrail84 (1) (reversed) + ETRS89-GBR \[OSNet v2009\] to WGS 84 (1) | the same |
 
 ## PROJ uses another transformation at the other point
 
@@ -281,6 +206,7 @@ area, where PROJ falls back to its "ballpark" (no shift), while the library's on
 | 5337 | Aratu / UTM zone 25S | 230 m | Aratu to WGS 84 (20) | no shift (ballpark) |
 | 5663 | Pulkovo 1942(58) / Gauss-Kruger zone 3 (E-N) | 130 m | Pulkovo 1942(58) to WGS 84 (1) | no shift (ballpark) |
 | 5672 | Pulkovo 1942(58) / 3-degree Gauss-Kruger zone 5 (E-N) | 130 m | Pulkovo 1942(58) to WGS 84 (1) | no shift (ballpark) |
+| 7139 | IGD05/12 | 43 cm | IGD05/12 to IG05/12 Intermediate CRS + WGS 84 to IG05/12 Intermediate CRS (reversed) | no shift (ballpark) |
 | 20824 | Aratu / UTM zone 24S | 220 m | Aratu to WGS 84 (16) | no shift (ballpark) |
 | 21414 | Beijing 1954 / Gauss-Kruger zone 14 | 47 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |
 | 21415 | Beijing 1954 / Gauss-Kruger zone 15 | 32 m | Beijing 1954 to WGS 84 (4) | no shift (ballpark) |

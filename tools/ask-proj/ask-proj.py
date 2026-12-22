@@ -12,9 +12,9 @@ Output, one JSON object per line:
   {"key":..,"status":..,"op":..,"v":[dX,dY,dZ,rX,rY,rZ,dS] or null,"pm":deg or null,"lon":..,"lat":..}
   key: crs:<code> or datum:<code>
   status: ok (Helmert steps summed), ballpark (PROJ shifts nothing), nostep (no shift: same datum),
-          unexpressible (a step +towgs84 can't express exactly: only geocentric translations, Position Vector and
-          Coordinate Frame Helmerts and longitude rotations can), inexact-inverse (a reversed rotation or scale,
-          which isn't written either), fail (no area of use, or PROJ can't transform the CRS)
+          unexpressible (a step +towgs84 can't express: only geocentric translations, Position Vector, Coordinate
+          Frame and Molodensky-Badekas Helmerts and longitude rotations can), fail (no area of use, or PROJ can't
+          transform the CRS)
 """
 
 import argparse
@@ -40,17 +40,23 @@ from pyproj.database import get_database_metadata
 from pyproj.exceptions import CRSError, ProjError
 from pyproj.transformer import TransformerGroup
 
-# EPSG's codes for the methods a "+towgs84" expresses exactly, each for 2D, geocentric and 3D CRSs
+# EPSG's codes for the methods a "+towgs84" expresses, each for 2D, geocentric and 3D CRSs
 TRANSLATION_METHODS = {9603, 1031, 1035}
 POSITION_VECTOR = {9606, 1033, 1037}
 COORDINATE_FRAME = {9607, 1032, 1038}  # +towgs84 takes Position Vector rotations, so the signs of these flip
-HELMERT = TRANSLATION_METHODS | POSITION_VECTOR | COORDINATE_FRAME
+# Molodensky-Badekas: the same two, rotating about a point of their own instead of the earth's centre
+BADEKAS_POSITION_VECTOR = {1063, 1061, 1062}
+BADEKAS_COORDINATE_FRAME = {9636, 1034, 1039}
+BADEKAS = BADEKAS_POSITION_VECTOR | BADEKAS_COORDINATE_FRAME
+HELMERT = TRANSLATION_METHODS | POSITION_VECTOR | COORDINATE_FRAME | BADEKAS
 LONGITUDE_ROTATION = 9601
 
-# EPSG's codes for those methods' parameters: X, Y and Z of the translation and the rotation, and the scale
+# EPSG's codes for those methods' parameters: X, Y and Z of the translation and the rotation, the scale, and X, Y and Z
+# of the point that Molodensky-Badekas rotates about
 TRANSLATION = (8605, 8606, 8607)
 ROTATION = (8608, 8609, 8610)
 SCALE = 8611
+ROTATION_POINT = (8617, 8618, 8667)
 
 # +towgs84's units: arc-seconds for the rotations, parts per million for the scale (translations are in metres)
 ARC_SECOND = math.pi / 180.0 / 3600.0
@@ -63,7 +69,7 @@ WHERE u.object_table_name IN ('geodetic_crs', 'projected_crs') AND u.object_auth
   AND u.object_code = ? AND e.south_lat IS NOT NULL
 ORDER BY s.scope NOT LIKE '%large scale%', u.auth_name, u.code"""
 
-Status = Literal["ok", "ballpark", "nostep", "unexpressible", "inexact-inverse", "fail"]
+Status = Literal["ok", "ballpark", "nostep", "unexpressible", "fail"]
 
 # The answers a "+towgs84" can write: a shift, or no shift
 EXPRESSIBLE: set[Status] = {"ok", "ballpark", "nostep"}
@@ -99,7 +105,6 @@ class Sums:
     rotation: int = 0
     ballpark: int = 0
     other: int = 0
-    inexact: int = 0
 
 
 def add_step(op: CoordinateOperation, sums: Sums) -> None:
@@ -122,41 +127,54 @@ def add_step(op: CoordinateOperation, sums: Sums) -> None:
         sums.rotation += 1
     elif op.name.startswith(("Null geographic offset", "Null geocentric translation")):
         pass  # PROJ's own null offset between the same datum: no shift
-    elif code in HELMERT and (v := towgs84(op, code)):
-        if wrapped:
-            # A transformation is reversed only where that's exact (translations only)
-            if any(v[3:]):
-                sums.inexact += 1
-                return
-            v[:3] = [-x for x in v[:3]]
+    elif code in HELMERT and (v := towgs84(op, code, wrapped)):
         sums.v = [x + y for x, y in zip(sums.v, v, strict=True)]
         sums.helmert += 1
     else:
         sums.other += 1
 
 
-def towgs84(op: CoordinateOperation, code: int) -> list[float] | None:
-    """The values as +towgs84 takes them, as PROJ's proj_coordoperation_get_towgs84_values() gives them (pyproj's
-    CoordinateOperation.towgs84 returns them in the transformation's own units and sign convention)"""
+def towgs84(op: CoordinateOperation, code: int, reverse: bool) -> list[float] | None:
+    """The values as +towgs84 takes them, of the transformation or of PROJ's reverse of it
+
+    Forward ones are as PROJ's proj_coordoperation_get_towgs84_values() gives them (pyproj's CoordinateOperation.towgs84
+    returns them in the transformation's own units and sign convention).
+    """
     si = {int(p.code): float(p.value) * p.unit_conversion_factor for p in op.params if p.code.isdigit()}
-    if not {*TRANSLATION} <= si.keys():
+    needed = {*TRANSLATION}
+    if code not in TRANSLATION_METHODS:
+        needed |= {*ROTATION, SCALE}
+    if code in BADEKAS:
+        needed |= {*ROTATION_POINT}
+    if not needed <= si.keys():
         return None
-    translation = [si[c] for c in TRANSLATION]
-    if code in TRANSLATION_METHODS:
-        return [*translation, 0.0, 0.0, 0.0, 0.0]
-    if not {*ROTATION, SCALE} <= si.keys():
-        return None
-    sign = -1.0 if code in COORDINATE_FRAME else 1.0
-    rotation = [sign * (si[c] / ARC_SECOND) + 0.0 for c in ROTATION]  # + 0.0: no negative zero, as PROJ
-    return [*translation, *rotation, si[SCALE] / 1e-6]
+    sign = -1.0 if code in COORDINATE_FRAME | BADEKAS_COORDINATE_FRAME else 1.0
+    r = [sign * si.get(c, 0.0) for c in ROTATION]
+    scale = si.get(SCALE, 0.0)
+    # The point p it rotates about: Molodensky-Badekas has its own, the others the earth's centre. PROJ takes X to
+    # t + p + (1 + scale) R (X - p), where R turns by r, and in reverse to p + R' (X - t - p) / (1 + scale), where R'
+    # turns by -r. A +towgs84 has no p, so its translation is what either gives for X = 0
+    p = [si.get(c, 0.0) for c in ROTATION_POINT]
+    moved = [si[c] + pi for c, pi in zip(TRANSLATION, p, strict=True)]
+    if reverse:
+        r = [-x for x in r]
+        translation = [pi - x / (1 + scale) for pi, x in zip(p, turn(r, moved), strict=True)]
+        scale = -scale / (1 + scale)
+    else:
+        translation = [x - (1 + scale) * y for x, y in zip(moved, turn(r, p), strict=True)]
+    # + 0.0: no negative zero, as PROJ
+    return [*translation, *(x / ARC_SECOND + 0.0 for x in r), scale / 1e-6 + 0.0]
+
+
+def turn(r: list[float], x: list[float]) -> list[float]:
+    """x turned by the small angles r (radians), as +towgs84 does: x + r cross x"""
+    return [x[0] - r[2] * x[1] + r[1] * x[2], x[1] + r[2] * x[0] - r[0] * x[2], x[2] - r[1] * x[0] + r[0] * x[1]]
 
 
 def status_of(sums: Sums) -> Status:
     """What a "+towgs84" can make of the steps"""
     if sums.other:
         return "unexpressible"
-    if sums.inexact:
-        return "inexact-inverse"
     if sums.ballpark:
         return "ballpark"
     if not sums.helmert:
