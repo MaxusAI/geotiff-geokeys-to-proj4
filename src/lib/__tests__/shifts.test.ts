@@ -1,4 +1,4 @@
-// Checks 12 CRSs against where PROJ (what pyproj, GDAL and QGIS use) puts two points of each, one for each way PROJ
+// Checks 14 CRSs against where PROJ (what pyproj, GDAL and QGIS use) puts two points of each, one for each way PROJ
 // chooses the datum shift (+towgs84). The points are the centre of the CRS's area of use and a point a quarter of the
 // way from its south-west corner, put through `cs2cs EPSG:4326 EPSG:<code>` by PROJ 9.9.0 with EPSG v13.108 (PROJ with
 // v13.111 puts them within 0.01 mm of the same place) and no grid files. Each is [longitude, latitude, x, y], with x
@@ -76,6 +76,18 @@ const cases: [number, string, Point, Point][] = [
     [7.0875, 46.31, -27050.24803, -71206.23509],
   ],
   [
+    24819,
+    "Molodensky-Badekas transformation, written as a Position Vector one with its translation moved",
+    [-69, 6.705, 500210.03662, 741500.76086],
+    [-70.5, 3.7175, 333625.68356, 411404.40245],
+  ],
+  [
+    6991,
+    "Coordinate Frame rotation run in reverse",
+    [34.93, 31.365, 193346.08733, 585940.48221],
+    [34.55, 30.4075, 156570.00465, 479932.7468],
+  ],
+  [
     2402,
     "no transformation contains the centre of the CRS's area, so no shift",
     [78, 36.43, 26500000, 4033328.22102],
@@ -147,12 +159,6 @@ describe("Datum shifts against PROJ", () => {
     const point = projObj.convertCoordinates({ x, y });
     const [l, b] = proj4(projObj.proj4, "+proj=longlat +datum=WGS84 +no_defs").forward([point.x, point.y], true);
     expect(metres(lat, l - lon, b - lat)).toBeLessThan(0.01);
-  });
-
-  // PROJ's own choice for EPSG:24819, "PSAD56 to WGS 84 (13)", is a Molodensky-Badekas transformation, which a
-  // "+towgs84" can't express. The second pass (tools/ask-proj/restrict.sql) gives PROJ's next choice instead.
-  test("EPSG:24819 takes PROJ's next choice where its first can't be written", () => {
-    expect(toProj4({ ProjectedCSTypeGeoKey: 24819 }).proj4).toContain("+towgs84=-295,173,-371");
   });
 
   // EPSG:4805's transformation (EPSG:3966) starts with a longitude rotation of 17°39'46.02" W (EPSG:3913), where its

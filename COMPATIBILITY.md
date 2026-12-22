@@ -18,9 +18,9 @@ The round trip writes this from its last run, and CI fails when it no longer mat
 | proj4js | 2.23.0 |
 | geotiff.js | 3.0.5 |
 
-With these, 7,282 of the 7,491 current EPSG projected and 2D geographic CRSs PROJ
+With these, 7,332 of the 7,491 current EPSG projected and 2D geographic CRSs PROJ
 places land within 1 cm of PROJ, read back as a GeoTIFF is read; [KNOWN_ISSUES.md](KNOWN_ISSUES.md) explains the
-other 209.
+other 159.
 
 <!-- /tested-with -->
 

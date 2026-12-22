@@ -22,7 +22,7 @@
  * built with), with no grid files and no network: `PROJ_DATA` should point to a folder holding only `proj.db`, and
  * `PROJ_NETWORK=OFF`. Then the references don't depend on which grids happen to be installed. Without grids, PROJ uses
  * Helmert transformations for most datums, which a proj4 string can express, and for a few, methods it can't
- * (Molodensky-Badekas, geographic offsets).
+ * (such as geographic offsets).
  *
  * Usage: PROJ_DATA=<folder with proj.db> PROJ_NETWORK=OFF npx tsx tools/proj-roundtrip/build-fixture.ts [<file>]
  *

@@ -104,10 +104,9 @@ only one benchmark as to quickly preview the performance changes.
 ### Testing against PROJ
 
 `src/lib/__tests__/shifts.test.ts` checks CRSs against where [PROJ](https://proj.org/) (what pyproj, GDAL and QGIS use)
-puts them, one for each way PROJ chooses the datum shift: 12 at two points each, 6 at the centre of their area only, and
-two for a prime meridian taken from a longitude rotation. For one more (EPSG:24819), it checks the `+towgs84` itself.
-The points come with the CRSs, so the test doesn't need PROJ. If a CRS stops landing within 1 cm, its description says
-which of PROJ's rules it checks.
+puts them, one for each way PROJ chooses the datum shift: 14 at two points each, 6 at the centre of their area only, and
+two for a prime meridian taken from a longitude rotation. The points come with the CRSs, so the test doesn't need PROJ.
+If a CRS stops landing within 1 cm, its description says which of PROJ's rules it checks.
 
 `tools/proj-roundtrip` compares every current EPSG projected and 2D geographic CRS that PROJ places, opt-in and in
 containers: EPSG's PostgreSQL scripts into PostgreSQL and the mappings, the same scripts into PROJ's proj.db (with

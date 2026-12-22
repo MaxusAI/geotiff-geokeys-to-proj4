@@ -6,8 +6,8 @@
 //
 // Values are written as PROJ reads them from EPSG, with changes the EPSG Dataset Terms of Use list as permitted: units
 // converted, Coordinate Frame rotations written as Position Vector ones (PROJ's getTOWGS84Parameters() does both) and a
-// chain's steps summed. They don't list reversing a transformation, so a reversed one's values aren't EPSG's data.
-// ask-proj reverses only where that's exact, and leaves the others out.
+// chain's steps summed. ask-proj makes two more, whose results aren't EPSG's data: it reverses a transformation as PROJ
+// does, and moves a Molodensky-Badekas one's translation to the earth's centre.
 
 import { readFileSync } from "node:fs";
 import { ARGS } from "@/cli/args";
@@ -24,7 +24,7 @@ export interface Choice {
 /** One answer of ask-proj */
 interface Answer {
   key: string;
-  status: "ok" | "ballpark" | "nostep" | "unexpressible" | "inexact-inverse" | "fail";
+  status: "ok" | "ballpark" | "nostep" | "unexpressible" | "fail";
   op: string;
   v: number[] | null;
   pm: number | null;

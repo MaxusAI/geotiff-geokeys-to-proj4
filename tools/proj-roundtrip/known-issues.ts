@@ -321,7 +321,9 @@ async function towgs84Of(operation: string) {
     `SELECT method_name, tx * ${factor("translation_uom")}, ty * ${factor("translation_uom")}, ` +
       `tz * ${factor("translation_uom")}, coalesce(rx * ${factor("rotation_uom")}, 0), ` +
       `coalesce(ry * ${factor("rotation_uom")}, 0), coalesce(rz * ${factor("rotation_uom")}, 0), ` +
-      `coalesce(scale_difference * ${factor("scale_difference_uom")}, 0) ` +
+      `coalesce(scale_difference * ${factor("scale_difference_uom")}, 0), ` +
+      `coalesce(px * ${factor("pivot_uom")}, 0), coalesce(py * ${factor("pivot_uom")}, 0), ` +
+      `coalesce(pz * ${factor("pivot_uom")}, 0) ` +
       `FROM helmert_transformation WHERE name = '${q}' AND deprecated = 0 LIMIT 1`,
   );
 
@@ -332,16 +334,30 @@ async function towgs84Of(operation: string) {
   const [method, ...values] = found.split("|");
   const v = values.map(Number);
 
-  if (v.length !== 7 || !v.every(Number.isFinite)) {
+  if (v.length !== 10 || !v.every(Number.isFinite)) {
     return;
   }
 
-  const sign = /Coordinate Frame/.test(method) ? -1 : 1;
-  const params = [v[0], v[1], v[2], (sign * v[3]) / ARCSEC, (sign * v[4]) / ARCSEC, (sign * v[5]) / ARCSEC, v[6] * 1e6];
+  const sign = /Coordinate Frame|\(CF /.test(method) ? -1 : 1;
+  let r = v.slice(3, 6).map((x) => sign * x);
+  let scale = v[6];
+  const turn = ([x, y, z]: number[]) => [x - r[2] * y + r[1] * z, y + r[2] * x - r[0] * z, z - r[1] * x + r[0] * y];
 
-  // PROJ names the operation from the CRS to WGS 84: a transformation EPSG gives from the CRS's datum to WGS 84 is the
-  // +towgs84 as it is, and one EPSG gives from WGS 84, which PROJ runs as "Inverse of" it, is its negation
-  return transformations[0].startsWith("Inverse of ") ? params.map((x) => -x) : params;
+  // The point it rotates about, the earth's centre except for Molodensky-Badekas (ask-proj.py explains these formulas)
+  const point = v.slice(7);
+  const moved = point.map((x, i) => v[i] + x);
+  let t: number[];
+
+  // PROJ names the operation from the CRS to WGS 84: one EPSG gives from WGS 84 is "Inverse of" it
+  if (transformations[0].startsWith("Inverse of ")) {
+    r = r.map((x) => -x);
+    t = turn(moved).map((x, i) => point[i] - x / (1 + scale));
+    scale = -scale / (1 + scale);
+  } else {
+    t = turn(point).map((x, i) => moved[i] - (1 + scale) * x);
+  }
+
+  return [...t, ...r.map((x) => x / ARCSEC), scale * 1e6];
 }
 
 /** Whether a +towgs84 value carries the given parameters */
@@ -360,7 +376,7 @@ function sameShift(shift: string, params: number[]) {
  * `+towgs84`, and a longitude rotation in its `+pm`
  */
 const CARRIED =
-  /^((Geocentric translations|Position Vector transformation|Coordinate Frame rotation) \((geog2D|geog3D|geocentric) domain\)|Longitude rotation)$/;
+  /^((Geocentric translations|Position Vector transformation|Coordinate Frame rotation|Molodensky-Badekas) \(((CF|PV) )?(geog2D|geog3D|geocentric) domain\)|Longitude rotation)$/;
 
 //---------------------------//
 //  Why a CRS is off, if so  //
@@ -399,38 +415,13 @@ const CAUSES = {
       "Helmert transformation it has instead, or none.",
     ],
   },
-  notConverted: {
-    title: "PROJ uses a Molodensky-Badekas transformation the library doesn't convert",
-    fixable: "Only if the EPSG terms of use allow converting it (see the text)",
-    remedy: "Give your data's region the converted `+towgs84`, or use PROJ",
-    text: [
-      "At the centre of the CRS's area, where the library means to take PROJ's choice, PROJ's transformation to WGS 84 is",
-      "a Molodensky-Badekas one: a Helmert transformation that rotates about a point other than the earth's centre. Moved",
-      "to the earth's centre, it is a 7-parameter Helmert transformation, which a `+towgs84` carries to within",
-      "millimetres. The library's generator changes EPSG's values only as the EPSG terms of use permit (units, the sign of",
-      "rotations, summed chains, reversed translations), and doesn't convert this: it carries another transformation, or",
-      "none.",
-    ],
-  },
   notBuilt: {
     title: "PROJ uses a chain of transformations the library doesn't build yet",
     fixable: "Yes, in the library's generator",
     remedy: "Give your data's region its own `+towgs84`, or use PROJ",
     text: [
-      "At the centre of the CRS's area PROJ uses Helmert transformations a `+towgs84` could carry, chained in the",
-      "direction EPSG gives them (such as via ETRS89), but the library carries no shift: its generator sums the steps of",
-      "other chains, and doesn't build this one.",
-    ],
-  },
-  notReversed: {
-    title: "PROJ runs a transformation with rotations backwards, which the library leaves out",
-    fixable: "Only if the EPSG terms of use allow reversing it (see the text)",
-    remedy: "Give your data's region its own `+towgs84`, or use PROJ",
-    text: [
-      'At the centre of the CRS\'s area PROJ uses a Helmert transformation, or a chain, with a step marked "(reversed)":',
-      "run against the direction EPSG gives it. The library reverses a transformation only when it is translations alone,",
-      "whose reverse is exact, keeping to the changes the EPSG terms of use permit; these have rotations, so it carries no",
-      "shift.",
+      "At the centre of the CRS's area PROJ uses Helmert transformations a `+towgs84` could carry, but the library",
+      "carries no shift: its generator doesn't build this one.",
     ],
   },
   choseDifferently: {
@@ -521,14 +512,7 @@ async function causeAt(atCentre: boolean, op: string | undefined, centreOp: stri
     return { cause: (shift ? (atCentre ? "choseDifferently" : "noneHere") : "unexplained") as Cause };
   }
 
-  // Molodensky-Badekas is a Helmert transformation about another point, which a +towgs84 can carry once converted:
-  // at the centre that would be the fix; at the other point it is as carriable as any Helmert transformation
-  const convertible = (m: string) => /^Molodensky-Badekas /.test(m);
-  const others = [...new Set(used.filter((m) => !CARRIED.test(m) && (atCentre || !convertible(m))))];
-
-  if (atCentre && others.length && others.every(convertible)) {
-    return { cause: "notConverted" as Cause, methods: others };
-  }
+  const others = [...new Set(used.filter((m) => !CARRIED.test(m)))];
 
   if (others.length) {
     return { cause: "method" as Cause, methods: others.filter((m) => m !== "unknown") };
@@ -536,15 +520,7 @@ async function causeAt(atCentre: boolean, op: string | undefined, centreOp: stri
 
   if (!shift) {
     if (atCentre) {
-      const reversed = op!
-        .split(" + ")
-        .some(
-          (part) =>
-            part.startsWith("Inverse of ") &&
-            (methods.get(part.replace(/^Inverse of /, "").trim())?.length ?? 0) > 0 &&
-            !/Ballpark /.test(part),
-        );
-      return { cause: (reversed ? "notReversed" : "notBuilt") as Cause };
+      return { cause: "notBuilt" as Cause };
     }
 
     const centreUsed = centreOp ? await methodsOf(centreOp) : [];
@@ -837,9 +813,9 @@ async function main() {
     } else if (cause === "fails") {
       lines.push("| EPSG | Name | Off by |", "|---|---|---|");
       list.forEach((i) => lines.push(`| ${i.code} | ${cell(i.name)} | ${distance(i.metres)} |`));
-    } else if (cause === "method" || cause === "notConverted") {
+    } else if (cause === "method") {
       lines.push(
-        `| EPSG | Name | Off by | PROJ at the centre | PROJ at the other point | ${cause === "method" ? "Method a Proj4 string can't carry exactly" : "Method"} |`,
+        "| EPSG | Name | Off by | PROJ at the centre | PROJ at the other point | Method a Proj4 string can't carry exactly |",
         "|---|---|---|---|---|---|",
       );
       list.forEach((i) =>
