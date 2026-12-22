@@ -407,9 +407,10 @@ the updates.
 ### What data sources are used?
 
 1. **Main source:** [official EPSG database](https://epsg.org). The EPSG Geodetic Parameter Dataset is owned by IOGP
-   and used under its [terms of use](https://epsg.org/terms-of-use.html). Generated values are changed only as those
-   terms permit: units are converted, Coordinate Frame rotations are written as Position Vector ones, a transformation
-   with translations only is reversed by negating them, and the steps of a chain of transformations are summed.
+   and used under its [terms of use](https://epsg.org/terms-of-use.html). Generated values are changed as those terms
+   list: units are converted, Coordinate Frame rotations are written as Position Vector ones, and the steps of a chain
+   of transformations are summed. Where PROJ uses a transformation with translations only in reverse, they're negated.
+   The terms don't list that, so please don't attribute those values to EPSG.
 
 1. [PROJ](https://proj.org/)'s choice of transformation for each datum shift (see `tools/ask-proj`).
 

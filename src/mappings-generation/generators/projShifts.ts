@@ -4,9 +4,10 @@
 // "+towgs84" can't express its first. This file only turns those answers into "+towgs84" values. README-DEV says how
 // to run it.
 //
-// Values are written as PROJ reads them from EPSG, changed only as the EPSG Dataset Terms of Use permit: units
-// converted, Coordinate Frame rotations written as Position Vector ones (PROJ's getTOWGS84Parameters() does both), a
-// chain's steps summed, and a transformation reversed only where that's exact (ask-proj leaves the others out).
+// Values are written as PROJ reads them from EPSG, with changes the EPSG Dataset Terms of Use list as permitted: units
+// converted, Coordinate Frame rotations written as Position Vector ones (PROJ's getTOWGS84Parameters() does both) and a
+// chain's steps summed. They don't list reversing a transformation, so a reversed one's values aren't EPSG's data.
+// ask-proj reverses only where that's exact, and leaves the others out.
 
 import { readFileSync } from "node:fs";
 import { ARGS } from "@/cli/args";
