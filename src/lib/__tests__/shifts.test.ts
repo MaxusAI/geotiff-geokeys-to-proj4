@@ -1,12 +1,12 @@
-// Holds 13 CRSs to where PROJ (what pyproj, GDAL and QGIS use) puts two points of each, one for each way the
-// datum shift (+towgs84) is chosen (see shiftsGenerator.ts). The points are the centre of the CRS's area of use and a
-// point a quarter of the way from its south-west corner, put through `cs2cs EPSG:4326 EPSG:<code>` by PROJ 9.9.0 with
-// EPSG v13.108 and no grid files. Each is [longitude, latitude, x, y], with x and y as a GeoTIFF stores them. Then, at
-// the centre only, one CRS for each way PROJ passes over an offshore transformation, and one whose transformation
-// rotates longitude by another amount than its prime meridian. They are held to the starting point, not to where PROJ
-// reads it back as the round trip now is (tools/proj-roundtrip/README.md, "Which way it measures"); for these, the two
-// are less than 3.5 mm apart. The last centre, EPSG:3069, is where PROJ reads its point back, as PROJ chooses another
-// transformation reading from the CRS.
+// Checks 12 CRSs against where PROJ (what pyproj, GDAL and QGIS use) puts two points of each, one for each way PROJ
+// chooses the datum shift (+towgs84). The points are the centre of the CRS's area of use and a point a quarter of the
+// way from its south-west corner, put through `cs2cs EPSG:4326 EPSG:<code>` by PROJ 9.9.0 with EPSG v13.108 (PROJ with
+// v13.111 puts them within 0.01 mm of the same place) and no grid files. Each is [longitude, latitude, x, y], with x
+// and y as a GeoTIFF stores them. Then, at the centre only, one CRS for each way PROJ passes over an offshore
+// transformation, and one whose transformation rotates longitude by another amount than its prime meridian. They are
+// held to the starting point, not to where PROJ reads it back as the round trip is (tools/proj-roundtrip/README.md,
+// "Which way it measures"); for these, the two are less than 3.5 mm apart. The last centre, EPSG:3069, is where PROJ
+// reads its point back, as PROJ chooses another transformation reading from the CRS.
 
 import proj4 from "proj4";
 import { describe, expect, test } from "vitest";
@@ -38,12 +38,6 @@ const cases: [number, string, Point, Point][] = [
     "translations only",
     [23.935, 38.25, 494163.01236, 4233267.8591],
     [21.7525, 36.5, 298558.98394, 4041468.32238],
-  ],
-  [
-    3035,
-    "a shift of zero",
-    [4.625, 54.665, 3974432.43031, 3519463.68534],
-    [-15.4775, 39.6325, 2167877.61305, 2204113.15025],
   ],
   [
     27572,
@@ -153,6 +147,12 @@ describe("Datum shifts against PROJ", () => {
     const point = projObj.convertCoordinates({ x, y });
     const [l, b] = proj4(projObj.proj4, "+proj=longlat +datum=WGS84 +no_defs").forward([point.x, point.y], true);
     expect(metres(lat, l - lon, b - lat)).toBeLessThan(0.01);
+  });
+
+  // PROJ's own choice for EPSG:24819, "PSAD56 to WGS 84 (13)", is a Molodensky-Badekas transformation, which a
+  // "+towgs84" can't express. The second pass (tools/ask-proj/restrict.sql) gives PROJ's next choice instead.
+  test("EPSG:24819 takes PROJ's next choice where its first can't be written", () => {
+    expect(toProj4({ ProjectedCSTypeGeoKey: 24819 }).proj4).toContain("+towgs84=-295,173,-371");
   });
 
   // EPSG:4805's transformation (EPSG:3966) starts with a longitude rotation of 17°39'46.02" W (EPSG:3913), where its

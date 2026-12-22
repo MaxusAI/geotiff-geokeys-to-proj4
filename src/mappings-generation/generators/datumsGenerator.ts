@@ -3,16 +3,12 @@ import { mappingGenerator } from "@/mappings-generation/generators/mappingGenera
 import type { WithEpsgId } from "@/mappings-generation/types/misc";
 import { meridiansGenerator } from "@/mappings-generation/generators/meridiansGenerator";
 import { ellipsoidsGenerator } from "@/mappings-generation/generators/ellipsoidsGenerator";
-import {
-  boxOfDatum,
-  chooseShift,
-  primeMeridian,
-  shiftsGenerator,
-} from "@/mappings-generation/generators/shiftsGenerator";
+import { primeMeridian, projShift } from "@/mappings-generation/generators/projShifts";
 
 /**
  * Each datum's prime meridian in degrees, as EPSG gives it. A CRS writes it as its "+pm" where the shift it takes has
- * no longitude rotation of its own: the datum's string carries the rotation of the shift for the datum's whole area.
+ * no longitude rotation of its own: the datum's string carries the rotation of the datum's shift, the one PROJ uses at
+ * the centre of the area of the datum's first geographic 2D CRS.
  */
 export const datumMeridians: Record<string, string | undefined> = {};
 
@@ -58,7 +54,7 @@ export const datumsGenerator = mappingGenerator<Row, string>(() => {
       ORDER BY member.datum_sequence DESC
     `,
 
-    dependencies: [meridiansGenerator, ellipsoidsGenerator, shiftsGenerator],
+    dependencies: [meridiansGenerator, ellipsoidsGenerator],
 
     onStart: () => (addedIds = {}),
 
@@ -79,9 +75,8 @@ export const datumsGenerator = mappingGenerator<Row, string>(() => {
         str += ellipsoidsGenerator.state[ellipsoid]!;
       }
 
-      // The shift to WGS 84 that PROJ uses at the centre of the datum's area. CRS choose their own for their area.
-      const box = boxOfDatum(id);
-      const shift = box ? chooseShift(Number(id), box) : undefined;
+      // The shift to WGS 84 that PROJ uses for the datum's geographic 2D CRS. CRS take their own.
+      const shift = projShift("datum", id);
       datumMeridians[id] =
         meridian !== null && meridian in meridiansGenerator.state
           ? String(meridiansGenerator.state[meridian])

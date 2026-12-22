@@ -47,9 +47,10 @@ describe("Proj4 syntax", () => {
   test("every +towgs84 has 3 or 7 numbers", () => {
     const invalid = strings
       .map(([code, proj4]) => [code, /\+towgs84=(\S*)/.exec(proj4)?.[1]] as const)
-      .filter(
-        ([, t]) => t !== undefined && ![3, 7].includes(t.split(",").filter((v) => v !== "" && isFinite(+v)).length),
-      )
+      .filter(([, t]) => {
+        const values = t?.split(",");
+        return values && !([3, 7].includes(values.length) && values.every((v) => v.trim() !== "" && isFinite(+v)));
+      })
       .map(([code, t]) => `EPSG:${code}: +towgs84=${t}`);
 
     expect(invalid).toEqual([]);

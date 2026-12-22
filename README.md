@@ -303,6 +303,53 @@ Vertical datums are not supported at all because mappings are needed.
 
 If you have at least some mappings, please post them in an issue. They'll be integrated into the library.
 
+### One datum shift per CRS
+
+A Proj4 string holds one `+towgs84`, so this library writes the transformation [PROJ](https://proj.org/) uses (as
+`cs2cs` does, without grid files) at the centre of the bounding box of the CRS's largest area of use. Where PROJ uses
+another transformation, or none, in part of that area, the string doesn't match PROJ there. PROJ picks by each
+transformation's bounding box (in the CRS's own coordinates for a projected CRS), so the parts below are approximate
+near their edges.
+
+For example, PROJ uses no transformation at the centre of these CRSs, so their strings have no `+towgs84`, although an
+earlier version of this library wrote one for them. If your data is where PROJ shifts, add its shift:
+
+| CRS | Where PROJ shifts | Transformation | Shift |
+|---|---|---|---|
+| 4675 Guam 1963 | Guam | EPSG:1070 | `+towgs84=-100,-248,259` |
+| 2155 and 2194 American Samoa 1962 / American Samoa Lambert (both deprecated; 3102 replaces them and has this shift) | Tutuila, Aunu'u, Ofu, Olesega and Ta'u | EPSG:1577 | `+towgs84=-115,118,426` |
+| 26193 Merchich / Sahara (deprecated), 26194 Merchich / Sahara Nord | north of about 27.5°N | EPSG:1166 | `+towgs84=31,146,47` |
+| 4806 Monte Mario (Rome), 26591 Monte Mario (Rome) / Italy zone 1 (deprecated; 3003 replaces it) | Sardinia | EPSG:8175 | `+towgs84=-225,-65,9` |
+| 4620 Point 58 | Burkina Faso (central) and Niger (south-west), near 12°N | EPSG:1880 | `+towgs84=-106,-129,165` |
+| 22235 Cape / UTM zone 35S | south of about 22.1°S: south-east Botswana, Gaborone included (EPSG:1128 is South Africa's, but its box reaches there) | EPSG:1128 | `+towgs84=-136,-108,-292` |
+| 4224 Chua | Paraguay, north of 22°S | EPSG:1131 | `+towgs84=-134,229,-29` |
+| | Brazil, Distrito Federal | EPSG:4834 | `+towgs84=-144.35,242.88,-33.2` |
+| 3148 Indian 1960 / UTM zone 48N | Vietnam, onshore between 14°N and 18°N | EPSG:1542 | `+towgs84=198,881,317` |
+| | south of 11.15°N and east of 106.54°E: the Cuu Long and north-west Nam Con Son basins, Ho Chi Minh City and Vung Tau | EPSG:8532 | `+towgs84=199,931,318.9,0,0,0.814,-0.38` (its two steps summed) |
+| | the west tip of Con Son Island | EPSG:1543 | `+towgs84=182,915,344` |
+| 23036 ED50 / UTM zone 36N, 23037 ED50 / UTM zone 37N | Türkiye | EPSG:1784 | `+towgs84=-84.1,-101.8,-129.7,0,0,0.468,1.05` |
+| | Jordan | EPSG:1087 | `+towgs84=-112,-110.3,-140.2` |
+| | north of 62°N | EPSG:1612 | `+towgs84=-116.641,-56.931,-110.559,0.893,0.921,-0.917,-3.52` |
+| 23036 ED50 / UTM zone 36N | Israel, offshore | EPSG:1075 | `+towgs84=-89.05,-87.03,-124.56` |
+
+Beijing 1954 (4214) and 63 of its 75 projected CRSs have no `+towgs84` for the same reason. PROJ uses five regional
+transformations for it, and none elsewhere: EPSG:15936 (Ordos basin; EPSG:15918 covers the same area, but PROJ picks
+15936), 15921 (Tarim basin, south and west), 15919 (Yellow Sea), 15920 (Pearl River basin) and 15935 (Gulf of Tonkin).
+The other 12 (2403-2405, 2424-2426, 21414, 21415, 21454, 21455, 21474 and 21475) have the Tarim basin's
+`+towgs84=15.8,-154.4,-82.3`, because the centre of their area is in that basin; PROJ uses no transformation in the rest
+of their area.
+
+The list isn't complete. Palestine 1923 (4281), for example, has no `+towgs84` either: PROJ shifts in Israel and
+Palestine, but not at the centre of its area, in Jordan.
+
+### Some of PROJ's transformations can't be written as `+towgs84`
+
+A `+towgs84` holds three translations, three rotations and a scale. Where the transformation PROJ uses for a CRS is of
+another kind, such as a Molodensky-Badekas one, this library writes PROJ's next choice instead, which is often no shift
+at all. Where PROJ uses a transformation with rotations or a scale change in reverse, this library writes no `+towgs84`,
+because changing the signs of a `+towgs84` reverses it only approximately. So these strings can differ from PROJ even at
+the centre of the CRS's area: by 78 m for IG05/12 (EPSG:6990 and 6991), for example.
+
 ## FAQ
 
 ### How is it different from [epsg-index](https://github.com/derhuerst/epsg-index)?
@@ -361,8 +408,10 @@ the updates.
 
 1. **Main source:** [official EPSG database](https://epsg.org). The EPSG Geodetic Parameter Dataset is owned by IOGP
    and used under its [terms of use](https://epsg.org/terms-of-use.html). Generated values are changed only as those
-   terms permit: units are converted, Coordinate Frame rotations are written as Position Vector ones, and the steps of
-   a chain of transformations are summed.
+   terms permit: units are converted, Coordinate Frame rotations are written as Position Vector ones, a transformation
+   with translations only is reversed by negating them, and the steps of a chain of transformations are summed.
+
+1. [PROJ](https://proj.org/)'s choice of transformation for each datum shift (see `tools/ask-proj`).
 
 1. [Community data](EPSG/data/AdditionalCRS.js).
 
