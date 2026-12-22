@@ -95,8 +95,8 @@ none.
 | 4229 | Egypt 1907 | 5.7 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 5167 | Korean 1985 / East Sea Belt | 380 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 5168 | Korean 1985 / Central Belt Jeju | 410 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5169 | Tokyo 1892 / Korea West Belt | 340 m | Tokyo 1892 to Korean 1985 (1) + Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 5170 | Tokyo 1892 / Korea Central Belt | 350 m | Tokyo 1892 to Korean 1985 (1) + Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
+| 5169 | Tokyo 1892 / Korea West Belt | 4.7 m | Tokyo 1892 to Korean 1985 (1) + Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
+| 5170 | Tokyo 1892 / Korea Central Belt | 2.7 m | Tokyo 1892 to Korean 1985 (1) + Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 5173 | Korean 1985 / Modified West Belt | 380 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 5174 | Korean 1985 / Modified Central Belt | 390 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 5175 | Korean 1985 / Modified Central Belt Jeju | 410 m | Korean 1985 to WGS 84 (1) | the same | Molodensky-Badekas (CF geog2D domain) |
@@ -111,7 +111,7 @@ none.
 | 22992 | Egypt 1907 / Red Belt | 5 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 22993 | Egypt 1907 / Purple Belt | 5.5 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 22994 | Egypt 1907 / Extended Purple Belt | 7 m | Egypt 1907 to WGS 84 (4) | the same | Molodensky-Badekas (CF geog2D domain) |
-| 24718 | La Canoa / UTM zone 18N | 420 m | La Canoa to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
+| 24718 | La Canoa / UTM zone 18N | 9.1 m | La Canoa to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 24719 | La Canoa / UTM zone 19N | 420 m | La Canoa to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 24819 | PSAD56 / UTM zone 19N | 9.6 m | PSAD56 to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |
 | 24820 | PSAD56 / UTM zone 20N | 10 m | PSAD56 to WGS 84 (13) | the same | Molodensky-Badekas (CF geog2D domain) |

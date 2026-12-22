@@ -6,17 +6,20 @@ It is opt-in: `npm test` holds only a dozen CRS to PROJ (`src/lib/__tests__/shif
 all.
 
 ```text
-EPSG PostgreSQL scripts ─┬─> PostgreSQL ─> npm run gen:lib ─> src/lib/mappings ─────────────┐
-                         │                                                                   ├─> report, known misses,
-                         └─> PROJ's build_db.py ─> proj.db ─> build-fixture.ts ─> fixture ──┘   KNOWN_ISSUES.md
+EPSG PostgreSQL scripts ─┬─> PROJ's build_db.py ─> proj.db ─┬─> build-fixture.ts ─> fixture ─┐
+                         │                                  │                                ├─> report, known misses,
+                         │                                  └─> ask-proj.py ─> answers ─┐    │   KNOWN_ISSUES.md
+                         └─> PostgreSQL ────────────────────────────> npm run gen:lib <─┘    │
+                                                                      src/lib/mappings ──────┘
 ```
 
 | step | what it does |
 |---|---|
 | `epsg` | takes the scripts in `src/sql/EPSG`, or replaces them with those in `EPSG_ZIP` |
 | `deps` | `npm ci`, then proj4js at `PROJ4JS_VERSION` if that is set |
-| `generate` | imports the scripts into PostgreSQL and generates the mappings (`npm run gen:lib`) |
 | `projdb` | builds PROJ's `proj.db` as PROJ's build does; when the scripts are newer than PROJ's data, it first imports them with PROJ's own `scripts/build_db.py`, and if PROJ rejects them, it uses PROJ's data as it is ([see below](#when-proj-cant-take-an-epsg-version-in)) |
+| `shifts` | asks PROJ which datum shift it uses for each CRS, from that `proj.db` (`tools/ask-proj`, into `out/answers.jsonl`) |
+| `generate` | imports the scripts into PostgreSQL and generates the mappings, with the datum shifts from PROJ's answers (`npm run gen:lib`) |
 | `fixture` | records where PROJ places two points of every CRS, and where it reads them back to WGS 84 (`build-fixture.ts`), with no grids and no network |
 | `report` | how far the library lands from PROJ through proj4js (`report.ts`), and how PROJ reads the library's strings (`proj-reads.ts`) |
 | `test` | compares the placements with `known-misses.json` (a new miss, a CRS that stops being supported, a known miss that got worse, better or fixed, and a listed one PROJ no longer places fail), then runs `npm test` |
@@ -25,6 +28,10 @@ EPSG PostgreSQL scripts ─┬─> PostgreSQL ─> npm run gen:lib ─> src/lib/
 PROJ's `build_db.py` is the script PROJ's maintainers run for each EPSG release. On EPSG v13.108 it gives exactly the
 data PROJ committed for that version (PROJ commit 4f49290). So a new EPSG release can be checked before PROJ takes it
 in.
+
+The library's datum shifts come from PROJ itself, so the round trip doesn't test which one PROJ would choose. It tests
+what's left: that the values are written as proj4js reads them, how far one shift holds away from the centre of a CRS's
+area, and everything else in the strings.
 
 ## Which way it measures
 
@@ -56,7 +63,8 @@ The second command stops the throwaway PostgreSQL. The container installs Linux 
 `tools/proj-roundtrip/out` (`summary.md` first) and the regenerated files in the working tree. It writes as
 `HOST_UID:HOST_GID`, so they stay yours.
 
-The first run builds the image (PROJ's `ghcr.io/osgeo/proj` image, plus Node, Python, sqlite3 and CMake). Without
+The first run builds the image (PROJ's `ghcr.io/osgeo/proj` image, plus Node, Python, pyproj built on that image's
+PROJ, sqlite3 and CMake). Without
 Docker, on a 28-core machine, a whole run took about 4 minutes, plus 3 for importing EPSG scripts into PROJ's data; a
 small CI runner takes longer.
 
@@ -132,7 +140,8 @@ have v13.108; PROJ 9.9.0, the latest release, ships v13.102.
 
 When the import fails and `PROJ_EPSG=auto`, the round trip holds the library to PROJ's own data instead, and goes
 on. The `projdb` step says so, the summary shows PROJ's error, a GitHub Actions run shows a warning, and
-`KNOWN_ISSUES.md` names both EPSG versions. CRSs added to EPSG after PROJ's version aren't measured, and one EPSG has
+`KNOWN_ISSUES.md` names both EPSG versions. CRSs added to EPSG after PROJ's version get no datum shift (PROJ can't be
+asked about them; the `generate` step warns about each) and aren't measured, and one EPSG has
 changed since is measured against PROJ's older definition. `PROJ_EPSG=import` stops at the error instead. Once PROJ's
 maintainers have committed the version to PROJ's data, setting `PROJ_DATA_REF` to that commit compares the same
 version again.
@@ -147,8 +156,8 @@ fell back when it did.
 
 ## Without Docker
 
-`roundtrip.sh` runs anywhere with Node and npm, PROJ's command-line tools, Python 3, sqlite3, CMake and unzip, and a
-PostgreSQL server it may create a schema in. The header of `roundtrip.sh` lists its environment variables. For
+`roundtrip.sh` runs anywhere with Node and npm, PROJ's command-line tools, Python 3 with pyproj, sqlite3, CMake and
+unzip, and a PostgreSQL server it may create a schema in. The header of `roundtrip.sh` lists its environment variables. For
 example:
 
 ```bash
@@ -156,6 +165,13 @@ PROJ_SRC=/path/to/PROJ PROJ_BIN=/path/to/proj/bin PGHOST=localhost PGUSER=me too
 ```
 
 The steps can also be run one at a time, for example `roundtrip.sh projdb fixture report`.
+
+`PYPROJ_PYTHON` names the Python that has pyproj, if it isn't `python3`. A pyproj from PyPI brings a PROJ of its own, so
+build pyproj on the PROJ in `PROJ_BIN` instead:
+
+```bash
+PROJ_DIR=/path/to/proj pip install --no-binary pyproj pyproj
+```
 
 ## In CI
 

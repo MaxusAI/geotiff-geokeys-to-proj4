@@ -10,15 +10,7 @@ import { datumMeridians, datumsGenerator } from "@/mappings-generation/generator
 import { verticalCsGenerator } from "@/mappings-generation/generators/verticalCsGenerator";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
 import { conversionsGenerator } from "@/mappings-generation/generators/conversionsGenerator";
-import { finalizeProj4 } from "@/lib/finalizeProj4";
-import proj4 from "proj4";
-import {
-  type ToCrs,
-  boxOfCrs,
-  chooseShift,
-  primeMeridian,
-  shiftsGenerator,
-} from "@/mappings-generation/generators/shiftsGenerator";
+import { primeMeridian, projShift } from "@/mappings-generation/generators/projShifts";
 
 // Some EPSG GCS are using 3D cartesian coordinate systems.
 // See:
@@ -133,7 +125,7 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
     ORDER BY crs.coord_ref_sys_kind DESC, crs.base_crs_code DESC
   `,
 
-  dependencies: [datumsGenerator, verticalCsGenerator, unitsGenerator, conversionsGenerator, shiftsGenerator],
+  dependencies: [datumsGenerator, verticalCsGenerator, unitsGenerator, conversionsGenerator],
 
   onEach: (row, fetchedCRS) => {
     // Combine compound CRS into a single object
@@ -202,55 +194,9 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
 
     const projObj: Record<string, string | undefined> = { ...proj4ToObj(conversionStr), ...proj4ToObj(datum) };
 
-    // The datum's shift to WGS 84 that PROJ uses for this CRS's area, if any
+    // The datum's shift to WGS 84 that PROJ uses for this CRS, if any
     const datumCode = row.datum ?? row.base_datum;
-    const box = boxOfCrs(row.id);
-    const from2D = row.type === "projected" || row.type === "geographic 2D";
-    // A projected CRS is read in its own coordinates: PROJ tests the point there, without any datum shift
-    let toCrs: ToCrs | undefined;
-
-    if (row.type === "projected") {
-      const geographic: Record<string, string | undefined> = { "+proj": "longlat" };
-
-      for (const key of ["+ellps", "+a", "+b", "+rf", "+R", "+datum"]) {
-        if (projObj[key] !== undefined) {
-          geographic[key] = projObj[key];
-        }
-      }
-
-      const projected = { ...projObj };
-      delete projected["+towgs84"];
-      delete projected["+axis"];
-      // The datum's own prime meridian: the datum string's +pm can be its shift's longitude rotation instead
-      const meridian = datumCode === null ? undefined : datumMeridians[datumCode];
-
-      if (meridian === undefined) {
-        delete projected["+pm"];
-      } else {
-        projected["+pm"] = meridian;
-      }
-
-      // Finalized as the library finalizes its strings, but on the datum's own prime meridian and without the shift:
-      // Polar Stereographic (variants B and C) gets its +lat_0 and variant C its +y_0, and some methods' parameters are
-      // rewritten for proj4js
-      finalizeProj4(projected, { ProjectedCSTypeGeoKey: Number(row.id) }, method, {});
-
-      try {
-        const converter = proj4(objToProj4(geographic), objToProj4(projected));
-        toCrs = (lon, lat) => {
-          try {
-            const [x, y] = converter.forward([lon, lat]);
-            return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : undefined;
-          } catch {
-            return undefined;
-          }
-        };
-      } catch {
-        toCrs = undefined;
-      }
-    }
-
-    const shift = datumCode !== null && box ? chooseShift(datumCode, box, from2D, toCrs) : undefined;
+    const shift = datumCode !== null ? projShift("crs", row.id, datumCode) : undefined;
 
     if (shift?.towgs84) {
       projObj["+towgs84"] = shift.towgs84;

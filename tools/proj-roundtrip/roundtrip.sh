@@ -3,10 +3,11 @@
 #
 #   epsg      the EPSG scripts: those in src/sql/EPSG, or those in EPSG_ZIP, which replace them
 #   deps      npm ci, then proj4js at PROJ4JS_VERSION if that is set
-#   generate  the mappings, from the scripts imported into PostgreSQL (npm run gen:lib)
 #   projdb    PROJ's proj.db: from the same scripts imported with PROJ's build_db.py when they are newer than PROJ's
 #             data (PROJ_EPSG=auto, the default), otherwise from PROJ's data as it is, as also when PROJ rejects the
 #             import
+#   shifts    which datum shift PROJ uses for each CRS, asked from that proj.db (tools/ask-proj), into OUT/answers.jsonl
+#   generate  the mappings, from the scripts imported into PostgreSQL and PROJ's answers (npm run gen:lib)
 #   fixture   where PROJ places every current EPSG projected and 2D geographic CRS (build-fixture.ts)
 #   report    how far the library lands from PROJ through proj4js (report.ts), and how PROJ itself reads the
 #             library's proj4 strings (proj-reads.ts)
@@ -18,7 +19,7 @@
 #             tested-with block and the README's badges have to match; MISSES=write replaces all three
 #
 # It runs in the container of compose.yaml, or anywhere with the same tools: Node and npm, PROJ's command-line tools,
-# python3, sqlite3, cmake, unzip, and a PostgreSQL server it may create a schema in.
+# python3 with pyproj, sqlite3, cmake, unzip, and a PostgreSQL server it may create a schema in.
 #
 # Environment:
 #   EPSG_ZIP         zip of the PostgreSQL scripts from https://epsg.org/download-dataset.html: a path, or a name in
@@ -28,6 +29,8 @@
 #   PROJ_EPSG        auto (default: import scripts newer than PROJ's data, otherwise as-is, or as-is after PROJ rejects
 #                    the import), import (fails if PROJ rejects it) or as-is
 #   PROJ_BIN         folder of PROJ's projinfo, cs2cs and proj, when they aren't on PATH
+#   PYPROJ_PYTHON    Python with pyproj, which the shifts step runs (default: python3); best built on the same PROJ
+#   ASK_PROJ_JOBS    processes the shifts step asks PROJ with (default: one per CPU)
 #   PROJ4JS_VERSION  proj4js version to test with, for example latest, or an npm spec such as
 #                    github:proj4js/proj4js#main (default: the one in package-lock.json)
 #   MISSES           keep (default), write, or regressions: fail only on new misses and known misses that got worse,
@@ -53,7 +56,7 @@ epsg_dir="$repo/src/sql/EPSG"
 export FIXTURE="${FIXTURE:-$out/fixture.json}"
 cd "$repo"
 
-[ $# -gt 0 ] || set -- epsg deps generate projdb fixture report test issues
+[ $# -gt 0 ] || set -- epsg deps projdb shifts generate fixture report test issues
 export PROJ_DATA="$out/proj-db" PROJ_NETWORK=OFF
 
 step_epsg() {
@@ -92,7 +95,8 @@ step_deps() {
 }
 
 step_generate() {
-  local args=(--host "${PGHOST:-localhost}" --port "${PGPORT:-5432}" --user "${PGUSER:-postgres}")
+  local args=(--answers "$out/answers.jsonl")
+  args+=(--host "${PGHOST:-localhost}" --port "${PGPORT:-5432}" --user "${PGUSER:-postgres}")
   args+=(--database "${PGDATABASE:-postgres}" --schema "${SCHEMA:-proj_roundtrip}")
 
   if [ -n "${PGPASSWORD:-}" ]; then
@@ -138,6 +142,13 @@ step_projdb() {
     as-is) "$here/build-proj-db.sh" "$src" "$out/proj-db" ;;
     *) echo "PROJ_EPSG must be auto, import or as-is" >&2 && return 1 ;;
   esac
+}
+
+step_shifts() {
+  local jobs=()
+  [ -z "${ASK_PROJ_JOBS:-}" ] || jobs=(--jobs "$ASK_PROJ_JOBS")
+  "${PYPROJ_PYTHON:-python3}" "$repo/tools/ask-proj/ask-proj.py" "$out/proj-db/proj.db" "$out/answers.jsonl" \
+    ${jobs[@]+"${jobs[@]}"}
 }
 
 step_fixture() {
@@ -301,6 +312,7 @@ summary() {
     section "EPSG scripts" epsg tail -1
     section "proj4js" deps tail -1
     section "proj.db" projdb grep -E "^(EPSG v|PROJ_EPSG|Importing|proj\.db:|PROJ's validation|PROJ can't|build_db\.py)|rror"
+    section "PROJ's datum shifts" shifts grep -E '^(PROJ [0-9]|Answers:)|rror'
     section "PROJ's placements" fixture grep -E '^(Fixture:|Placed differently:|Gone:|[0-9]+ codes listed)'
     section "Through proj4js, and PROJ reading the library's strings" report cat
     section "Against the known misses" misses cat
