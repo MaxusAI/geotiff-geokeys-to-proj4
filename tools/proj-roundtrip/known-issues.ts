@@ -356,7 +356,7 @@ function sameShift(shift: string, params: number[]) {
 }
 
 /**
- * Methods a Proj4 string carries, as the generator takes them (shiftsGenerator.ts): Helmert transformations in its
+ * Methods a Proj4 string carries, as the generator takes them (tools/ask-proj): Helmert transformations in its
  * `+towgs84`, and a longitude rotation in its `+pm`
  */
 const CARRIED =

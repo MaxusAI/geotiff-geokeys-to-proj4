@@ -1,6 +1,6 @@
 # Runs the PROJ round trip (tools/proj-roundtrip) in its containers: the mappings regenerated from the EPSG scripts in
-# src/sql/EPSG, PROJ's proj.db built from the same scripts, PROJ's placements of every CRS, and the library held to
-# them through proj4js and through PROJ. The summary shows on the run's page; the results and regenerated files are
+# src/sql/EPSG and PROJ's choice of each datum shift, PROJ's proj.db built from the same scripts, PROJ's placements of
+# every CRS, and the library held to them through proj4js and through PROJ. The summary shows on the run's page; the results and regenerated files are
 # kept as an artifact.
 
 name: PROJ round trip
@@ -41,6 +41,7 @@ on:
       - src/shared/**
       - package.json
       - package-lock.json
+      - tools/ask-proj/**
       - tools/proj-roundtrip/**
       - KNOWN_ISSUES.md
       - COMPATIBILITY.md
@@ -55,6 +56,7 @@ on:
       - src/shared/**
       - package.json
       - package-lock.json
+      - tools/ask-proj/**
       - tools/proj-roundtrip/**
       - KNOWN_ISSUES.md
       - COMPATIBILITY.md
@@ -91,6 +93,7 @@ jobs:
             tools/proj-roundtrip/out/*.md
             tools/proj-roundtrip/out/*.txt
             tools/proj-roundtrip/out/*.json
+            tools/proj-roundtrip/out/answers.jsonl
             tools/proj-roundtrip/out/proj-db/build_db*.log
             src/lib/mappings/
             tools/proj-roundtrip/known-misses.json
