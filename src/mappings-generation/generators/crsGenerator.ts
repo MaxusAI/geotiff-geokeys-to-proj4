@@ -10,7 +10,11 @@ import { datumMeridians, datumsGenerator } from "@/mappings-generation/generator
 import { verticalCsGenerator } from "@/mappings-generation/generators/verticalCsGenerator";
 import { unitsGenerator } from "@/mappings-generation/generators/unitsGenerator";
 import { conversionsGenerator } from "@/mappings-generation/generators/conversionsGenerator";
-import { primeMeridian, projShift } from "@/mappings-generation/generators/projShifts";
+import projShifts from "@/mappings-generation/predefined-mappings/projShifts.json" with { type: "json" };
+
+// The datum shifts PROJ uses for each CRS, made by tools/ask-proj
+const towgs84: Record<string, string | undefined> = projShifts.towgs84.crs;
+const rotations: Record<string, number | undefined> = projShifts.pm.crs;
 
 // Some EPSG GCS are using 3D cartesian coordinate systems.
 // See:
@@ -180,21 +184,17 @@ export const crsGenerator = mappingGenerator<Row, string | number | CRSObj>({
 
     const projObj: Record<string, string | undefined> = { ...proj4ToObj(conversionStr), ...proj4ToObj(datum) };
 
-    // The datum's shift to WGS 84 that PROJ uses for this CRS, if any
-    const datumCode = row.datum ?? row.base_datum;
-    const shift = datumCode !== null ? projShift("crs", row.id, datumCode) : undefined;
+    // The shift to WGS 84 that PROJ uses for this CRS, not its datum's
+    delete projObj["+towgs84"];
 
-    if (shift?.towgs84) {
-      projObj["+towgs84"] = shift.towgs84;
-    } else {
-      delete projObj["+towgs84"];
+    if (towgs84[row.id]) {
+      projObj["+towgs84"] = towgs84[row.id];
     }
 
-    // The datum's own prime meridian, not its string's, which can carry the rotation of another shift
-    const pm = primeMeridian(datumCode === null ? undefined : datumMeridians[datumCode], shift);
+    const pm = rotations[row.id] ?? datumMeridians[(row.datum ?? row.base_datum)!];
 
     if (pm !== undefined) {
-      projObj["+pm"] = pm;
+      projObj["+pm"] = String(pm);
     }
 
     // Work on the final object

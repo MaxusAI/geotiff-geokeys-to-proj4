@@ -10,7 +10,6 @@ export const ARGS = {
   port: DEFAULT_PORT,
   schema: "epsg",
   mode: "all",
-  answers: "",
   help: false,
 };
 

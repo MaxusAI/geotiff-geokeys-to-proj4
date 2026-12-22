@@ -22,8 +22,6 @@ Options:
   --schema              PostgreSQL schema (default: "epsg")
   --user                PostgreSQL database user (default: "user")
   --password            Password for the user (default: "12345")
-  --answers             PROJ's answers for the datum shifts, made by tools/ask-proj (see README-DEV).
-                        Needed to generate code
 
 Examples:
   update --user some-user password 12345                Import EPSG database and generate code

@@ -10,6 +10,9 @@ import { compressMappings } from "@/mappings-generation/compression/compressMapp
 import { writePredefinedMappings } from "@/mappings-generation/writers/writePredefinedMappings";
 import { writeCompressionDict } from "@/mappings-generation/writers/writeCompressionDict";
 import { dedupeProj4 } from "@/mappings-generation/transformations/dedupeProj4";
+import { ARGS } from "@/cli/args";
+import { query } from "@/mappings-generation/db";
+import projShifts from "@/mappings-generation/predefined-mappings/projShifts.json" with { type: "json" };
 
 const generators: Generator<any>[] = [
   conversionsGenerator,
@@ -21,7 +24,22 @@ const generators: Generator<any>[] = [
   verticalCsGenerator,
 ];
 
+/** Warns if the datum shifts were made from another EPSG version than the database's */
+async function checkShiftsVersion() {
+  const [{ version }] = await query<{ version: string }>(
+    `SELECT version_number AS version FROM ${ARGS.schema}.epsg_versionhistory ORDER BY version_date DESC LIMIT 1`,
+  );
+
+  if (projShifts.epsg !== "v" + version) {
+    console.warn(
+      `projShifts.json is from EPSG ${projShifts.epsg}, and the database is v${version}. ` +
+        "Make it again with tools/ask-proj (see README-DEV), or new CRSs will have no +towgs84.",
+    );
+  }
+}
+
 export async function generateMappings() {
+  await checkShiftsVersion();
   await Promise.all(generators.map((gen) => gen.generate()));
   dedupeProj4();
   generators.forEach((gen) => gen.backup());

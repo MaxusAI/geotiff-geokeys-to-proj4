@@ -1,6 +1,6 @@
-"""Asks PROJ which operation it uses from each EPSG CRS to WGS 84, and turns it into "+towgs84".
+"""Asks PROJ which operation it uses from each EPSG CRS to WGS 84, and writes it as "+towgs84" for the generators.
 
-Run: python ask-proj.py <proj.db> <answers.jsonl> [--jobs N]
+Run: python ask-proj.py <proj.db> [--jobs N]
 
 It asks about every EPSG geodetic and projected CRS, and each EPSG datum at one of its CRSs (requests.sql), what
 `cs2cs EPSG:<code> EPSG:<target>` does at the centre of the bounding box of the CRS's largest area of use: create the
@@ -8,13 +8,15 @@ transformation, transform the point, and take the operation PROJ used. The targe
 (4326, 4979 or 4978). Where a "+towgs84" can't express that operation, it asks again on a copy of proj.db without
 most of the transformations a "+towgs84" can't express (restrict.sql says which), and keeps that answer.
 
-Output, one JSON object per line:
-  {"key":..,"status":..,"op":..,"v":[dX,dY,dZ,rX,rY,rZ,dS] or null,"pm":deg or null,"lon":..,"lat":..}
-  key: crs:<code> or datum:<code>
-  status: ok (Helmert steps summed), ballpark (PROJ shifts nothing), nostep (no shift: same datum),
-          unexpressible (a step +towgs84 can't express exactly: only geocentric translations, Position Vector and
-          Coordinate Frame Helmerts and longitude rotations can), inexact-inverse (a reversed rotation or scale,
-          which isn't written either), fail (no area of use, or PROJ can't transform the CRS)
+Output: src/mappings-generation/predefined-mappings/projShifts.json, which the generators read. By EPSG code of the CRS
+or datum, it has:
+  towgs84: the "+towgs84" value. A CRS or datum that PROJ shifts nothing for, or not in a way a "+towgs84" can express,
+           isn't in there
+  pm:      the longitude rotation of PROJ's transformation in degrees, where it isn't the datum's prime meridian
+           (EPSG:3913, "MGI (Ferro) to MGI 1901 (1)", rotates by 17°39'46.02" W where Ferro is at 17°40' W)
+
+Values are written as PROJ reads them from EPSG: units are converted, Coordinate Frame rotations are written as Position
+Vector ones, a chain's steps are summed, and a transformation is reversed only where that's exact.
 """
 
 import argparse
@@ -63,30 +65,45 @@ WHERE u.object_table_name IN ('geodetic_crs', 'projected_crs') AND u.object_auth
   AND u.object_code = ? AND e.south_lat IS NOT NULL
 ORDER BY s.scope NOT LIKE '%large scale%', u.auth_name, u.code"""
 
+# ok: a shift; ballpark: PROJ shifts nothing; nostep: no shift, as it's the same datum; unexpressible: a step that a
+# "+towgs84" can't express; inexact-inverse: a reversed rotation or scale; fail: no area of use, or PROJ can't transform
+# the CRS
 Status = Literal["ok", "ballpark", "nostep", "unexpressible", "inexact-inverse", "fail"]
 
 # The answers a "+towgs84" can write: a shift, or no shift
 EXPRESSIBLE: set[Status] = {"ok", "ballpark", "nostep"}
 
+# Where the generators read the shifts
+OUTPUT = Path(__file__).parents[2] / "src/mappings-generation/predefined-mappings/projShifts.json"
+
+Kind = Literal["crs", "datum"]
+
 
 class Request(NamedTuple):
     """One line of requests.sql"""
 
-    key: str
-    code: int
+    kind: Kind
+    code: int  # EPSG's code of the CRS or datum
+    crs: int  # The CRS to ask PROJ about: the same one, or one of the datum's
     target: int
+    datum: int
 
 
-class Answer(TypedDict):
-    """One line of the answers"""
+class Answer(NamedTuple):
+    """PROJ's answer to a request, as a Proj4 string takes it"""
 
-    key: str
     status: Status
-    op: str
-    v: list[float] | None
-    pm: float | None
-    lon: float
-    lat: float
+    towgs84: str | None = None
+    pm: float | None = None
+
+
+class Shifts(TypedDict):
+    """The file the generators read"""
+
+    proj: str
+    epsg: str
+    towgs84: dict[Kind, dict[int, str]]
+    pm: dict[Kind, dict[int, float]]
 
 
 @dataclass
@@ -147,7 +164,7 @@ def towgs84(op: CoordinateOperation, code: int) -> list[float] | None:
     if not {*ROTATION, SCALE} <= si.keys():
         return None
     sign = -1.0 if code in COORDINATE_FRAME else 1.0
-    rotation = [sign * (si[c] / ARC_SECOND) + 0.0 for c in ROTATION]  # + 0.0: no negative zero, as PROJ
+    rotation = [sign * (si[c] / ARC_SECOND) for c in ROTATION]
     return [*translation, *rotation, si[SCALE] / 1e-6]
 
 
@@ -205,53 +222,49 @@ def steps_of(op: Transformer, src: CRS, tgt: CRS) -> list[CoordinateOperation]:
 
 
 def ask(request: Request) -> Answer:
-    """PROJ's answer for one CRS"""
-    sums = Sums()
-    lon, lat = 0.0, 0.0
-
-    # Reads lon and lat when it's called: 0, 0 until the centre is found
-    def answer(status: Status, op: str = "") -> Answer:
-        return {
-            "key": request.key,
-            "status": status,
-            "op": op,
-            "v": sums.v if status == "ok" else None,
-            "pm": sums.pm if sums.rotation else None,
-            "lon": lon,
-            "lat": lat,
-        }
-
+    """PROJ's answer to one request"""
     try:
-        src, tgt = CRS(f"EPSG:{request.code}"), CRS(f"EPSG:{request.target}")
-        if not (found := centre(request.code)):
-            return answer("fail")
-        lon, lat = found
+        src, tgt = CRS(f"EPSG:{request.crs}"), CRS(f"EPSG:{request.target}")
+        if not (point := centre(request.crs)):
+            return Answer("fail")
+        lon, lat = point
         if src.datum is None:  # EPSG's geodetic and projected CRSs all have one, but GeographicCRS() below needs it
-            return answer("fail")
+            return Answer("fail")
         # The point in the source CRS's coordinates: from a lon/lat CRS in degrees on the same datum
         pm = src.prime_meridian
         # float(): pyproj's type hints call this factor a str
         pm_deg = pm.longitude * float(pm.unit_conversion_factor) * 180.0 / math.pi if pm else 0.0
         to_src = Transformer.from_crs(GeographicCRS(name="lonlat", datum=src.datum), src)
-        point = to_src.transform(lon - pm_deg, lat, 0.0, math.inf, errcheck=False)  # As cs2cs: no time
-        if not math.isfinite(point[0]):
-            return answer("fail")
+        source = to_src.transform(lon - pm_deg, lat, 0.0, math.inf, errcheck=False)  # As cs2cs: no time
+        if not math.isfinite(source[0]):
+            return Answer("fail")
         # ONLY_BEST=NO, as PROJ's own proj.ini sets it: leave out the operations whose grid file is missing
         to_wgs84 = Transformer.from_crs(src, tgt, only_best=False)
-        if not math.isfinite(to_wgs84.transform(*point, errcheck=False)[0]):
-            return answer("fail")
+        if not math.isfinite(to_wgs84.transform(*source, errcheck=False)[0]):
+            return Answer("fail")
         try:
             op = to_wgs84.get_last_used_operation()
         except ProjError:  # pyproj doesn't run an operation that changes nothing ("noop"), so PROJ records none
             op = to_wgs84
     except (CRSError, ProjError):
-        return answer("fail")
+        return Answer("fail")
     if not (steps := steps_of(op, src, tgt)):
-        print(f"{request.key}: can't read the operation PROJ uses", file=sys.stderr)
-        return answer("fail", op.description)
+        print(f"EPSG:{request.crs}: can't read the operation PROJ uses, {op.description}", file=sys.stderr)
+        return Answer("fail")
+    sums = Sums()
     for step in steps:
         add_step(step, sums)
-    return answer(status_of(sums), op.description)
+    status = status_of(sums)
+    if status not in EXPRESSIBLE:
+        return Answer(status)
+    # The same angle given in another unit can differ in its last digits: only a real difference counts
+    rotated = sums.rotation and abs(sums.pm - pm_deg) > 1e-9
+    return Answer(status, proj4_value(sums.v) if status == "ok" else None, sums.pm if rotated else None)
+
+
+def proj4_value(v: list[float]) -> str:
+    """The "+towgs84" value: 3 numbers if there's no rotation or scale, else 7"""
+    return ",".join(str(x).removesuffix(".0") for x in (v if any(v[3:]) else v[:3]))
 
 
 def ask_all(folder: Path, requests: list[Request], jobs: int | None) -> list[Answer]:
@@ -266,7 +279,6 @@ def ask_all(folder: Path, requests: list[Request], jobs: int | None) -> list[Ans
 def main() -> None:
     parser = argparse.ArgumentParser(description="Asks PROJ for each EPSG CRS's datum shift (see README-DEV)")
     parser.add_argument("proj_db", type=Path, help="proj.db made from the EPSG version of src/sql/EPSG")
-    parser.add_argument("answers", type=Path, help="the file to write, one JSON answer per line")
     parser.add_argument("--jobs", type=int, help="processes asking PROJ (default: one per CPU)")
     args = parser.parse_args()
     proj_db: Path = args.proj_db.absolute()
@@ -274,8 +286,6 @@ def main() -> None:
         sys.exit(f"PROJ reads only a file named proj.db, not {proj_db.name}")
     if not proj_db.is_file():
         sys.exit(f"No such file: {proj_db}")
-    if not args.answers.parent.is_dir():
-        sys.exit(f"No such folder: {args.answers.parent}")
 
     # closing(): sqlite3's own "with" ends a transaction, but doesn't close the database
     with closing(sqlite3.connect(proj_db.as_uri() + "?mode=ro", uri=True)) as own_db:
@@ -303,17 +313,32 @@ def main() -> None:
 
         print(f"Asking PROJ about {len(requests)} CRSs and datums, in parallel", file=sys.stderr)
         answers = ask_all(own, requests, args.jobs)
-        again = [i for i, answer in enumerate(answers) if answer["status"] not in EXPRESSIBLE]
+        again = [i for i, answer in enumerate(answers) if answer.status not in EXPRESSIBLE]
         print(f"Asking again about {len(again)}, without most of what a +towgs84 can't express", file=sys.stderr)
         for i, answer in zip(again, ask_all(restricted, [requests[i] for i in again], args.jobs), strict=True):
             answers[i] = answer
 
-    counts = Counter(answer["status"] for answer in answers)
+    counts = Counter(answer.status for answer in answers)
     print("Answers: " + ", ".join(f"{n} {status}" for status, n in counts.most_common()), file=sys.stderr)
-    lines = [
-        json.dumps(answer, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n" for answer in answers
-    ]
-    args.answers.write_text("".join(lines), encoding="utf-8", newline="\n")
+
+    shifts: Shifts = {
+        "proj": pyproj.proj_version_str,
+        "epsg": epsg,
+        "towgs84": {"crs": {}, "datum": {}},
+        "pm": {"crs": {}, "datum": {}},
+    }
+    answered = list(zip(requests, answers, strict=True))
+    datums = {request.code: answer for request, answer in answered if request.kind == "datum"}
+    for request, answer in answered:
+        # A CRS PROJ can't run (it has no PROJ string for a few methods, such as Polar Stereographic variant C) or that
+        # has no area of use takes its datum's shift
+        if answer.status == "fail":
+            answer = datums[request.datum]
+        if answer.towgs84 is not None:
+            shifts["towgs84"][request.kind][request.code] = answer.towgs84
+        if answer.pm is not None:
+            shifts["pm"][request.kind][request.code] = answer.pm
+    OUTPUT.write_text(json.dumps(shifts, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
