@@ -97,6 +97,7 @@ only one benchmark as to quickly preview the performance changes.
 ### Testing against PROJ
 
 `src/lib/__tests__/shifts.test.ts` checks CRSs against where [PROJ](https://proj.org/) (what pyproj, GDAL and QGIS use)
-puts them, one for each way PROJ chooses the datum shift: 14 at two points each, 5 at the centre of their area only, and
-two for a prime meridian taken from a longitude rotation. The points come with the CRSs, so the test doesn't need PROJ.
-If a CRS stops landing within 1 cm, its description says which of PROJ's rules it checks.
+puts them, one for each way PROJ chooses the datum shift: 14 at two points each, 7 at the centre of their area only
+(two of these because their string differs from their datum's), and two for a prime meridian taken from a longitude
+rotation. The points come with the CRSs, so the test doesn't need PROJ. If a CRS stops landing within 1 cm, its
+description says what it checks.

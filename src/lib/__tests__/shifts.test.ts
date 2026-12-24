@@ -3,7 +3,8 @@
 // way from its south-west corner, put through `cs2cs EPSG:4326 EPSG:<code>` by PROJ 9.9.0 with EPSG v13.108 (PROJ with
 // v13.111 puts them within 0.01 mm of the same place) and no grid files. Each is [longitude, latitude, x, y], with x
 // and y as a GeoTIFF stores them. Then, at the centre only, one CRS for each way PROJ passes over an offshore
-// transformation, and one whose transformation rotates longitude by another amount than its prime meridian.
+// transformation, two whose shift or prime meridian differs from their datum's, and one whose transformation rotates
+// longitude by another amount than its prime meridian.
 
 import proj4 from "proj4";
 import { describe, expect, test } from "vitest";
@@ -125,6 +126,12 @@ const atCentre: [number, string, Point][] = [
     26759,
     "the Gulf of Mexico's offshore transformations don't replace the onshore one",
     [-82.235, 27.935, 424075.72319, 1308979.90981],
+  ],
+  [3148, "no shift, although its datum has one", [105.07, 15.865, 507493.39254, 1753863.16063]],
+  [
+    31281,
+    "the prime meridian Ferro itself, although its datum's string has the one from a longitude rotation",
+    [10.685, 47.19, 26674.95464, 5227959.91258],
   ],
 ];
 

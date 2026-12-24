@@ -27,7 +27,7 @@ const generators: Generator<any>[] = [
 /** Warns if the datum shifts were made from another EPSG version than the database's */
 async function checkShiftsVersion() {
   const [{ version }] = await query<{ version: string }>(
-    `SELECT version_number AS version FROM ${ARGS.schema}.epsg_versionhistory ORDER BY version_date DESC LIMIT 1`,
+    `SELECT version_number AS version FROM ${ARGS.schema}.epsg_versionhistory ORDER BY version_history_code DESC LIMIT 1`,
   );
 
   if (projShifts.epsg !== "v" + version) {

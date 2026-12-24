@@ -251,6 +251,11 @@ There's seemingly no document that mentions which geokeys should take precedence
 
 This library does what seems to be logical, but this might be wrong.
 
+For example, the datum key (`GeogGeodeticDatumGeoKey`, or `GeodeticDatumGeoKey` in GeoTIFF 1.1) takes precedence over
+the CRS's code: the datum's `+towgs84` replaces [the CRS's own](#one-datum-shift-per-crs), which is usually closer to
+PROJ. To keep the CRS's own, remove the datum key before calling `toProj4()`. Don't do this if the CRS's code is 32767
+(user-defined), because the datum key is needed then.
+
 If you know anything about it then please create an issue and tell whether current behavior is wrong (and how to fix it)
 or right (so this text will be removed).
 
@@ -311,6 +316,11 @@ uses another one north of about 40°N between 19°E and 169°W: all of Russia, b
 Beijing. The string is 1 to 4 m off there. For data there, use
 `+towgs84=0.36300022369,-0.426000976958,-1.12200007364,-0.0023,0.00354,0.02579,0.108000051984` (computed like
 [these](#some-towgs84-values-are-computed-not-epsgs)).
+
+Two CRSs on the same datum can have different shifts. Converting directly between them is then off by the difference:
+2 m from ED50 / UTM zone 31N (23031) to ED50 (4230), but 458 m from Indian 1960 / UTM zone 48N (3148) to Indian 1960
+(4131). For such a conversion only, remove `+towgs84` from both strings. For the datums MGI (Ferro) and Tokyo 1892,
+remove `+pm` from both too.
 
 ### Some of PROJ's transformations can't be written as `+towgs84`
 
