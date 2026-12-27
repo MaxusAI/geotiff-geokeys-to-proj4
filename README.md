@@ -342,7 +342,7 @@ values are computed by this library, so please don't attribute them to EPSG:
   is recomputed for that.
 - **Reversed:** PROJ uses the transformation against the direction EPSG gives it. The values are those of PROJ's reverse.
 
-| Kind | Datums (with EPSG v13.111) |
+| Kind | Datums (with EPSG v13.108) |
 |---|---|
 | Molodensky-Badekas | Egypt 1907, Korean 1985, Luxembourg Reference Frame, Macao 1920; for some projected CRSs only: La Canoa (24718, 24719), Ocotepeque 1935 (5456, 5457), PSAD56 (2317, 24819, 24820), Tokyo 1892 (5169, 5170) |
 | Reversed | CR-SIRGAS epoch 2014.59, IG05/12 Intermediate, IGD05/12, ITRF90, PZ-90.11, SRGI2013, Xrail84 |
