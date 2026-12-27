@@ -24,16 +24,16 @@ const generators: Generator<any>[] = [
   verticalCsGenerator,
 ];
 
-/** Warns if the datum shifts were made from another EPSG version than the database's */
+/** Warns if the database is newer than the datum shifts. EPSG's version numbers sort as text since 10.001 */
 async function checkShiftsVersion() {
   const [{ version }] = await query<{ version: string }>(
     `SELECT version_number AS version FROM ${ARGS.schema}.epsg_versionhistory ORDER BY version_history_code DESC LIMIT 1`,
   );
 
-  if (projShifts.epsg !== "v" + version) {
+  if (projShifts.epsg < "v" + version) {
     console.warn(
-      `projShifts.json is from EPSG ${projShifts.epsg}, and the database is v${version}. ` +
-        "Make it again with tools/ask-proj (see README-DEV), or new CRSs will have no +towgs84.",
+      `projShifts.json is from EPSG ${projShifts.epsg}, and the database is v${version}: ` +
+        "the newest CRSs may have no +towgs84 yet (see README-DEV).",
     );
   }
 }

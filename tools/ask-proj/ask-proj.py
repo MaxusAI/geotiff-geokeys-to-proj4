@@ -1,6 +1,6 @@
 """Asks PROJ which operation it uses from each EPSG CRS to WGS 84, and writes it as "+towgs84" for the generators.
 
-Run: python ask-proj.py <proj.db> [--jobs N]
+Run: python ask-proj.py [--jobs N]
 
 It asks about every EPSG geodetic and projected CRS, and each EPSG datum at one of its CRSs (requests.sql), what
 `cs2cs EPSG:<code> EPSG:<target>` does at the centre of the bounding box of the CRS's largest area of use: create the
@@ -31,7 +31,6 @@ import sys
 import tempfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from contextlib import closing
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, NamedTuple, TypedDict
@@ -126,7 +125,8 @@ def add_step(op: CoordinateOperation, sums: Sums) -> None:
     if op.type_name == "Conversion":
         return
     # PROJ reverses a translation or a longitude rotation exactly, as a new operation with negated values; a Helmert
-    # with rotations it wraps, keeping the forward values, with the method's authority "INVERSE(EPSG)"
+    # with rotations it wraps, keeping the forward values, with the method's authority "INVERSE(EPSG)". PROJ 9.9.1
+    # negates some of those too, and calls that "approx. inversion"
     wrapped = (op.method_auth_name or "").startswith("INVERSE(")
     code = int(op.method_code) if (op.method_code or "").isdigit() else 0
     if op.name.startswith("Ballpark") or "Ballpark" in (op.method_name or ""):
@@ -148,8 +148,11 @@ def add_step(op: CoordinateOperation, sums: Sums) -> None:
 def towgs84(op: CoordinateOperation, code: int, reverse: bool) -> list[float]:
     """The values as +towgs84 takes them, of the transformation or of PROJ's reverse of it
 
-    Forward ones, except Molodensky-Badekas, are as PROJ's proj_coordoperation_get_towgs84_values() gives them (pyproj's
-    CoordinateOperation.towgs84 returns them in the transformation's own units and sign convention).
+    pyproj's op.towgs84 isn't enough: it returns the transformation's own values. It doesn't convert their units, change
+    the signs of Coordinate Frame rotations, reverse the transformation or use Molodensky-Badekas's rotation point.
+
+    From PROJ 9.9.1 on, BoundCRS("EPSG:4326", "EPSG:4326", op).to_proj4() has PROJ's own +towgs84, but it raises an
+    error for Molodensky-Badekas. If a later PROJ supports that too, it can replace this function.
     """
     si = {int(p.code): float(p.value) * p.unit_conversion_factor for p in op.params if p.code.isdigit()}
     # Methods without a rotation, a scale or a point have none of its parameters
@@ -274,24 +277,19 @@ def proj4_value(v: list[float]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Asks PROJ for each EPSG CRS's datum shift (see README-DEV)")
-    parser.add_argument("proj_db", type=Path, help="proj.db made from the EPSG version of src/sql/EPSG")
     parser.add_argument("--jobs", type=int, help="processes asking PROJ (default: one per CPU)")
     args = parser.parse_args()
-    proj_db: Path = args.proj_db.absolute()
-    if proj_db.name != "proj.db":
-        sys.exit(f"PROJ reads only a file named proj.db, not {proj_db.name}")
-    if not proj_db.is_file():
-        sys.exit(f"No such file: {proj_db}")
 
-    # closing(): sqlite3's own "with" ends a transaction, but doesn't close the database
-    with closing(sqlite3.connect(proj_db.as_uri() + "?mode=ro", uri=True)) as own_db:
-        epsg = own_db.execute("SELECT value FROM metadata WHERE key = 'EPSG.VERSION'").fetchone()[0]
-        requests = [Request(*row) for row in own_db.execute(Path(__file__).with_name("requests.sql").read_text())]
-    # Where PROJ can't read a proj.db, pyproj only warns and keeps its own
-    pyproj.datadir.set_data_dir(str(proj_db.parent))
-    if epsg != (read := get_database_metadata("EPSG.VERSION")):
-        sys.exit(f"PROJ doesn't read {proj_db}: it reads EPSG {read}")
+    proj_db = Path(pyproj.datadir.get_data_dir(), "proj.db")
+    epsg = get_database_metadata("EPSG.VERSION")
+    if not epsg:
+        sys.exit(f"PROJ can't read {proj_db}")
     print(f"PROJ {pyproj.proj_version_str}, EPSG {epsg}", file=sys.stderr)
+    # An older one would lose the shifts of newer CRSs. EPSG's version numbers sort as text since v10.001
+    if epsg < (last := json.loads(OUTPUT.read_text(encoding="utf-8"))["epsg"]):
+        sys.exit(f"{OUTPUT.name} is from EPSG {last}, which is newer. It stays as it is (see README-DEV)")
+    sql = Path(__file__).with_name("requests.sql").read_text()
+    requests = [Request(*row) for row in sqlite3.connect(proj_db).execute(sql)]
 
     # ignore_cleanup_errors: Windows can't delete a file that's still open, and that shouldn't fail a finished run
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:

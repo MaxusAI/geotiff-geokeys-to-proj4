@@ -49,34 +49,34 @@ Run `npm run gen:lib:db`.
 The `+towgs84` values come from [PROJ](https://proj.org/) itself. `tools/ask-proj/ask-proj.py` asks PROJ which
 transformation it uses to take each CRS to WGS 84, and writes the shifts to
 `src/mappings-generation/predefined-mappings/projShifts.json`, which the generators read. The file is committed, so you
-only need this when the EPSG version changes. The generators warn if the file and the database have different versions.
+only need this when the EPSG version changes.
 
-1. Install Python 3.12 or newer with pyproj 3.8.0 (`pip install pyproj==3.8.0`, best in a virtual environment). pyproj
-   brings its own PROJ, 9.8.1 in pyproj 3.8.0. An older PROJ can fail on a newer `proj.db`. pyproj built on PROJ 9.9.0
-   gives the same shifts, except that EPSG:4347 (GDA94, 3D) has none instead of `0,0,0`.
+PROJ comes with pyproj, and has its own copy of the EPSG database. That copy can be older than `src/sql/EPSG`. Then the
+newest CRSs may have no `+towgs84` yet, and the generators warn about it. That's fine: do these steps again when there's
+a pyproj with a newer EPSG version.
 
-1. Make a `proj.db` from the same EPSG version as `src/sql/EPSG` (pyproj 3.8.0's own `proj.db` holds EPSG v12.029).
-   These shifts used PROJ's source at commit 4f49290 with EPSG v13.111. In PROJ's source:
-   - copy `PostgreSQL_Table_Script.sql` and `PostgreSQL_Data_Script.sql` from `src/sql/EPSG` to `scripts/`, and run
-     `python3 build_db.py` in `scripts/`;
-   - set the EPSG version in `data/sql/metadata.sql`;
-   - build the `generate_proj_db` target. The first build stops on purpose and prints the new checksum: put it in
-     `data/sql/proj.db.sql.expected.md5` and build again.
+1. Install [Miniforge](https://conda-forge.org/download/), which comes with conda. Then install pyproj in a terminal (on
+   Windows, in the "Miniforge Prompt"):
+
+   ```bash
+   conda create -n ask-proj -c conda-forge pyproj
+   conda activate ask-proj
+   ```
+
+   pip's pyproj works too, unless its EPSG version is older than the file's. On 27 December 2026 it is: pip has v12.029
+   (PROJ 9.8.1), and conda-forge has v13.108 (PROJ 9.9.1). The script needs Python 3.12 or newer.
 
 1. Ask PROJ:
 
    ```bash
-   python tools/ask-proj/ask-proj.py path/to/proj.db
+   python tools/ask-proj/ask-proj.py
    ```
 
-   It asks about all EPSG geodetic and projected CRSs, and each datum at one of its CRSs, in as many processes as there
-   are CPUs (`--jobs` sets another number). PROJ reads a copy of `proj.db` in a folder of its own, without the network,
-   so its answers don't depend on which grid files are installed. With 8 processes it took 2 to 2½ minutes with pyproj
-   3.8.0, and about 1 with pyproj built on PROJ 9.9.0. It stops if PROJ can't read that `proj.db`. Check what it prints:
-   - first, the PROJ and EPSG versions it uses: the EPSG version has to be that of `src/sql/EPSG`;
-   - at the end, how many answers it got of each kind. "fail" means PROJ couldn't transform the CRS or it has no area of
-     use, so the CRS takes its datum's shift instead: 45 for these shifts with pyproj 3.8.0, and 43 with PROJ 9.9.0.
-     "unexpressible" means a `+towgs84` can't express PROJ's choice, so the CRS gets no shift: 25 and 26.
+   If pyproj's EPSG version is older than the file's, the script stops, and the file stays as it is. Otherwise it takes
+   a few minutes, and uses all CPUs (`--jobs 4` uses 4). At the end, it prints how many answers it got of each kind.
+   About 45 "fail" and 25 "unexpressible" are normal:
+   - "fail": PROJ couldn't transform the CRS, or it has no area of use. The CRS takes its datum's shift instead.
+   - "unexpressible": a `+towgs84` can't express PROJ's choice. The CRS gets no shift.
 
 1. Generate the mappings with `npm run gen:lib`, or `npm run gen:lib:code` if the database has that version already.
 
