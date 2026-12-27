@@ -1,0 +1,53 @@
+# Follows README-DEV's "Datum shifts from PROJ" on each system, and compares the shifts with the committed ones
+
+name: ask-proj on macOS and Windows
+
+on:
+  push:
+    branches: [test-ask-proj-os]
+
+permissions:
+  contents: read
+
+jobs:
+  ask-proj:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Miniforge and run the script (macOS, Linux)
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/miniforge.sh" "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+          bash "$RUNNER_TEMP/miniforge.sh" -b -p "$RUNNER_TEMP/miniforge3"
+          . "$RUNNER_TEMP/miniforge3/etc/profile.d/conda.sh"
+          conda create -y -n ask-proj -c conda-forge pyproj
+          conda activate ask-proj
+          python .github/compare-shifts.py --empty
+          python tools/ask-proj/ask-proj.py
+          python .github/compare-shifts.py
+
+      # activate.bat is what the "Miniforge Prompt" runs
+      - name: Install Miniforge and run the script (Windows, cmd)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          curl -fsSLo "%RUNNER_TEMP%\miniforge.exe" https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Windows-x86_64.exe || exit /b 1
+          start /wait "" "%RUNNER_TEMP%\miniforge.exe" /InstallationType=JustMe /RegisterPython=0 /S /D=%RUNNER_TEMP%\miniforge3
+          call "%RUNNER_TEMP%\miniforge3\Scripts\activate.bat" || exit /b 1
+          call conda create -y -n ask-proj -c conda-forge pyproj || exit /b 1
+          call conda activate ask-proj || exit /b 1
+          python .github/compare-shifts.py --empty || exit /b 1
+          python tools/ask-proj/ask-proj.py || exit /b 1
+          python .github/compare-shifts.py || exit /b 1
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: projShifts-${{ matrix.os }}
+          path: src/mappings-generation/predefined-mappings/projShifts.json
